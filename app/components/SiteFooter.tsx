@@ -25,7 +25,7 @@ export default function SiteFooter({ items = defaultLinks, tagline = 'Websites, 
     <footer className="mifi-site-footer">
       <div className="mifi-footer-main">
         <div className="mifi-footer-brand">
-          <Link href="/" className="mifi-footer-wordmark" aria-label="MifiTech home"><span>Mifi</span>Tech<span className="mifi-footer-period">.</span></Link>
+          <Link href="/" className="mifi-footer-wordmark" aria-label="MifiTech home"><img src="/brand/logo-b-mark-on-dark.svg" alt="" width={56} height={30} /><span className="mifi-footer-wordmark-text"><span>Mifi</span>Tech<span className="mifi-footer-period">.</span></span></Link>
           <p>{tagline}</p>
           <div className="mifi-footer-contact"><a href="mailto:officialsafebase@gmail.com">officialsafebase@gmail.com</a><a href="https://wa.me/2349067859200" target="_blank" rel="noreferrer">WhatsApp: +234 906 785 9200</a></div>
         </div>

@@ -18,7 +18,7 @@ export default async function NotFound() {
       <main className="mf-not-found">
         <div className="mf-not-found-inner">
           <Link href="/" className="mf-not-found-brand" aria-label="MifiTech home">
-            <span className="mf-not-found-mark">M</span><span>MifiTech<span className="mf-not-found-dot">.</span></span>
+            <img src="/brand/logo-b-mark-on-dark.svg" alt="" width={46} height={25} /><span><span className="mf-not-found-mifi">Mifi</span>Tech<span className="mf-not-found-dot">.</span></span>
           </Link>
           <div className="mf-not-found-number" aria-hidden="true">404</div>
           <p className="mf-not-found-kicker">PAGE NOT FOUND</p>
@@ -33,8 +33,8 @@ export default async function NotFound() {
         <div className="mf-site-footer-main">
           <div className="mf-site-footer-brand-column">
             <Link href="/" className="mf-site-footer-logo" aria-label="MifiTech homepage">
-              <img src="/brand/logo-b-mark.svg" alt="" width={46} height={25} />
-              <span>MifiTech<span>.</span></span>
+              <img src="/brand/logo-b-mark-on-dark.svg" alt="" width={46} height={25} />
+              <span><span className="mf-site-footer-mifi">Mifi</span>Tech<span>.</span></span>
             </Link>
             <p className="mf-site-footer-intro">A hands-on digital studio building thoughtful websites, online stores and business software for real-world work.</p>
             <a className="mf-site-footer-email" href="mailto:officialsafebase@gmail.com">officialsafebase@gmail.com <span aria-hidden="true">↗</span></a>
@@ -79,7 +79,7 @@ export default async function NotFound() {
         .mf-not-found-inner{width:min(100%,760px);padding:clamp(30px,7vw,76px);border:1px solid #344345;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#26383a 0,transparent 54%),#172326;display:flex;flex-direction:column;align-items:center;text-align:center}
         .mf-not-found-brand{display:inline-flex;align-items:center;justify-content:center;gap:11px;color:#f4f3ed;text-decoration:none;font-size:22px;font-weight:800;letter-spacing:-1px}
         .mf-not-found-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#c7f36b;color:#15201c;font-size:22px}
-        .mf-not-found-dot{color:#c7f36b}
+        .mf-not-found-dot{color:#e75b35}.mf-not-found-mifi{color:#e75b35}
         .mf-not-found-number{margin:clamp(38px,7vw,64px) 0 12px;color:#c7f36b;font-size:clamp(88px,17vw,156px);font-weight:800;line-height:.82;letter-spacing:-.09em}
         .mf-not-found-kicker{margin:18px 0 14px;color:#c7f36b;font-size:11px;font-weight:800;letter-spacing:2px}
         .mf-not-found h1{max-width:620px;margin:0 auto;color:#f4f3ed;font-size:clamp(38px,7vw,70px);line-height:1;letter-spacing:-3.5px}
@@ -92,7 +92,7 @@ export default async function NotFound() {
         .mf-site-footer-main{width:min(100%,1160px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(150px,.65fr) minmax(280px,1fr);gap:clamp(36px,6vw,88px);padding-bottom:58px}
         .mf-site-footer-logo{display:inline-flex;align-items:center;gap:12px;color:#f4f3ed;text-decoration:none;font-size:25px;font-weight:800;letter-spacing:-1.2px}
         .mf-site-footer-logo img{display:block;object-fit:contain}
-        .mf-site-footer-logo span span{color:#c7f36b}
+        .mf-site-footer-logo .mf-site-footer-mifi,.mf-site-footer-logo span span:last-child{color:#e75b35}
         .mf-site-footer-intro{max-width:340px;margin:22px 0 20px;color:#98a9a5;font-size:14px;line-height:1.85}
         .mf-site-footer-email{display:inline-flex;align-items:center;gap:10px;color:#e8eee8;text-decoration:none;font-size:14px;font-weight:700}
         .mf-site-footer-email span,.mf-site-footer-socials span{color:#c7f36b}
