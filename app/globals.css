@@ -1426,3 +1426,31 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
 .studio-shell .fact strong{color:#171819}
 .studio-shell .tag-row-new span{border-color:#e6dcd0;color:#68635d}
 @media(max-width:760px){.studio-shell .service-proof-grid{grid-template-columns:1fr}.studio-shell .case-breadcrumbs{font-size:10px;gap:7px}}
+
+
+/* Collapse the primary site navigation before it can collide with the brand
+   on phones whose browser reports a tablet/desktop CSS viewport. */
+@media (max-width: 1024px) {
+  .mifi-primary-header .studio-container { width: calc(100% - 36px); }
+  .mifi-primary-header .studio-nav-inner { min-height: 72px; height: auto; gap: 12px; }
+  .mifi-primary-header .studio-desktop-nav,
+  .mifi-primary-header .studio-nav-actions > a { display: none !important; }
+  .mifi-primary-header .studio-menu-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: 54px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--s-line, #e6dcd0);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--s-ink, #171819);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .mifi-primary-header .studio-brand { min-width: 0; }
+  .mifi-primary-header .studio-brand-copy { min-width: 0; }
+  .mifi-primary-header .studio-mobile-nav { padding-inline: 18px; }
+}
