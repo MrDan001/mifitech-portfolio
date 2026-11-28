@@ -19,10 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: { card: 'summary_large_image', title: String(seo.ogTitle), description: String(seo.ogDescription), images: ['/og-image.jpg'] },
     icons: {
       icon: [
-        { url: '/favicon.svg?v=2', type: 'image/svg+xml', sizes: 'any' },
+        { url: '/favicon.svg?v=3', type: 'image/svg+xml', sizes: 'any' },
         { url: '/brand/logo-512.png', type: 'image/png', sizes: '512x512' },
       ],
-      shortcut: ['/favicon.svg?v=2'],
+      shortcut: ['/favicon.svg?v=3'],
       apple: [{ url: '/brand/logo-512.png', type: 'image/png', sizes: '512x512' }],
     },
   };
