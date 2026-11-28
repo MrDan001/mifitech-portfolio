@@ -24,7 +24,7 @@ export default function LoginForm() {
   return (
     <main className="ad-login">
       <section className="ad-login-art" aria-hidden="true">
-        <img src="/brand/logo-b-horizontal-dark.svg" alt="" />
+        <img src="/brand/logo-b-horizontal-on-dark.svg" alt="" />
         <h2>Run your studio from <em>one place.</em></h2>
         <ul>
           <li><Icon n="check" />Reply to enquiries and track every lead</li>
