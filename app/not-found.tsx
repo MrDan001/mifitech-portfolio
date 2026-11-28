@@ -33,7 +33,7 @@ export default async function NotFound() {
         <div className="mf-site-footer-main">
           <div className="mf-site-footer-brand-column">
             <Link href="/" className="mf-site-footer-logo" aria-label="MifiTech homepage">
-              <img src="/brand/logo-b-mark.svg" alt="" width={34} height={34} />
+              <img src="/brand/logo-b-mark.svg" alt="" width={46} height={25} />
               <span>MifiTech<span>.</span></span>
             </Link>
             <p className="mf-site-footer-intro">A hands-on digital studio building thoughtful websites, online stores and business software for real-world work.</p>

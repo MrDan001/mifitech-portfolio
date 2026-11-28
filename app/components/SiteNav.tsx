@@ -63,7 +63,7 @@ export default function SiteNav({ items = defaultLinks }: { items?: NavItem[] })
     <header className="studio-header mifi-primary-header">
       <div className="studio-container studio-nav-inner">
         <Link className="studio-brand" href="/" aria-label="MifiTech home">
-          <img src="/brand/logo-b-mark.svg" alt="" width={40} height={40} style={{ flex: 'none' }} />
+          <img src="/brand/logo-b-mark.svg" alt="" width={56} height={30} style={{ flex: 'none' }} />
           <span className="studio-brand-copy">
             <strong><span className="brand-mifi">Mifi</span>Tech<span className="brand-period">.</span></strong>
             <small>Websites · Apps · Digital Solutions</small>

@@ -1263,7 +1263,7 @@ a { text-decoration-color: var(--mifi-orange); }
 @media (min-width:761px) and (max-width:1100px){
  .studio-nav-inner{gap:12px}
  .studio-brand{gap:7px}
- .studio-brand img{width:34px;height:34px}
+ .studio-brand img{width:46px;height:25px}
  .studio-brand-copy small{font-size:8px}
  .studio-desktop-nav{gap:9px}
  .studio-desktop-nav a{font-size:10px}
