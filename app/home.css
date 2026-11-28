@@ -311,34 +311,3 @@
 .mh .mh-offer-card a{margin-top:auto;padding-top:22px;color:#c94a2b;font-size:13px;font-weight:800;text-decoration:none}
 .mh .mh-offer-card a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){.mh .mh-offer{padding-top:54px;padding-bottom:54px}.mh .mh-offer-grid{grid-template-columns:1fr}.mh .mh-offer-card{min-height:0;padding:22px}.mh .mh-offer-card a{padding-top:16px}}
-
-
-/* Responsive fallback for phones using a desktop-width browser viewport.
-   Keep the homepage in a single readable column on narrow physical screens. */
-@media (max-width: 1024px) {
-  .mh .mh-wrap { width: 100%; max-width: 100%; }
-  .mh .mh-hero { padding: 48px 0 44px; }
-  .mh .mh-hero .mh-wrap {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "copy" "picker" "stage";
-    row-gap: 0;
-  }
-  .mh .mh-copy, .mh .mh-picker, .mh .mh-stage { min-width: 0; width: 100%; }
-  .mh h1 { max-width: 15ch; font-size: clamp(42px, 8vw, 72px); line-height: 1.04; letter-spacing: -.035em; overflow-wrap: break-word; }
-  .mh .mh-lead { max-width: 65ch; font-size: clamp(16px, 2.2vw, 19px); line-height: 1.65; }
-  .mh .mh-cta { align-items: stretch; gap: 12px; }
-  .mh .mh-picker { margin-top: 30px; }
-  .mh .mh-tabs { flex-wrap: wrap; }
-  .mh .mh-stage { margin-top: 34px; }
-  .mh .mh-phone { width: min(330px, 100%); }
-}
-@media (max-width: 540px) {
-  .mh .mh-wrap { padding-inline: 18px; }
-  .mh .mh-hero { padding: 38px 0 36px; }
-  .mh h1 { max-width: 100%; font-size: clamp(40px, 10.5vw, 54px); letter-spacing: -.04em; }
-  .mh .mh-lead { max-width: 100%; font-size: 15px; }
-  .mh .mh-cta { flex-direction: column; align-items: stretch; }
-  .mh .mh-cta .mh-btn { width: 100%; text-align: center; }
-  .mh .mh-tabs button { padding: 9px 13px; font-size: 14px; }
-}
