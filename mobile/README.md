@@ -11,7 +11,7 @@ This initial mobile shell uses a WebView to load https://mifitech.top so existin
 
 ## Next steps
 
-- Add app icon and splash assets
+- Add app icon and splash assets (done)
 - Configure Expo/EAS project identity
 - Verify WebView navigation, external links and connectivity on Android
 - Replace high-value pages with native screens progressively

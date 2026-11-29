@@ -6,9 +6,12 @@
     "orientation": "portrait",
     "scheme": "mifitech",
     "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
     "newArchEnabled": true,
     "splash": {
-      "backgroundColor": "#f5f1e8"
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#fbf6ee"
     },
     "ios": {
       "supportsTablet": true,
@@ -16,7 +19,12 @@
     },
     "android": {
       "package": "top.mifitech.app",
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "monochromeImage": "./assets/adaptive-icon-monochrome.png",
+        "backgroundColor": "#FBF6EE"
+      }
     },
     "plugins": [
       "expo-router"
@@ -30,6 +38,9 @@
       "eas": {
         "projectId": "34c79277-e028-430f-a27f-2bb458d92765"
       }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
     }
   }
 }
