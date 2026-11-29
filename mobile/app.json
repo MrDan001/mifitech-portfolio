@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "MifiTech",
-    "slug": "mifitech-mobile",
+    "slug": "mifi-tech",
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "mifitech",
@@ -27,6 +27,8 @@
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "owner": "mifitech-team",
+    "githubUrl": "https://github.com/MrDan001/mifitech-portfolio"
   }
 }
