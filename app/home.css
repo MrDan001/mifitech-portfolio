@@ -42,9 +42,9 @@
 .mh .mh-picker{grid-area:picker;margin-top:40px;align-self:start}
 .mh .mh-stage{grid-area:stage;display:grid;place-items:center}
 .mh h1{font-size:clamp(44px,7vw,84px);font-weight:800}
-.mh .mh-lead{font-size:19px;max-width:46ch;margin:24px 0 32px;color:#cdd8d0}
+.mh .mh-lead{font-size:19px;max-width:46ch;margin:24px 0 32px;color:#d5d2d0}
 .mh .mh-cta{display:flex;flex-wrap:wrap;gap:12px}
-.mh .mh-picker p{font-size:14px;color:#9fb0a6;margin-bottom:10px}
+.mh .mh-picker p{font-size:14px;color:#ada8a2;margin-bottom:10px}
 .mh .mh-tabs{display:flex;flex-wrap:wrap;gap:8px}
 .mh .mh-tabs button{font:500 15px var(--body);padding:9px 16px;border-radius:99px;border:1px solid #ffffff30;background:transparent;color:#fff;cursor:pointer}
 .mh .mh-tabs button[aria-selected=true]{background:var(--lime);color:var(--ink);border-color:var(--lime);font-weight:700}
@@ -63,7 +63,7 @@
 .mh .mh-s-item span{color:#666;font-size:13px}
 .mh .mh-s-item strong{white-space:nowrap}
 .mh .mh-s-cta{margin:0 16px 16px;padding:14px;border-radius:12px;text-align:center;font-weight:700;color:#fff;background:var(--c);font-size:15px}
-.mh .mh-note{margin-top:16px;font-size:13px;color:#9fb0a6;text-align:center}
+.mh .mh-note{margin-top:16px;font-size:13px;color:#ada8a2;text-align:center}
 
 /* proof */
 .mh .mh-proof{padding:56px 0;border-bottom:1px solid var(--line)}
@@ -86,7 +86,7 @@
 /* demos */
 .mh .mh-demos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .mh .mh-demo{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;padding:20px;border-radius:14px;overflow:hidden;color:#fff;text-decoration:none;background-color:var(--ink2);background-size:cover;background-position:center;transition:transform .15s}
-.mh .mh-demo::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,26,23,.1) 20%,rgba(15,26,23,.88))}
+.mh .mh-demo::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,19,.1) 20%,rgba(22,20,19,.88))}
 .mh .mh-demo:hover{transform:translateY(-3px)}
 .mh .mh-demo>*{position:relative}
 .mh .mh-demo h3{font-size:22px;font-weight:800}
@@ -108,7 +108,7 @@
 .mh .mh-proj-main>div:first-child{display:flex;flex-direction:column;gap:14px}
 .mh .mh-proj h3{font-size:30px;font-weight:800}
 .mh .mh-proj p{color:var(--mute)}
-.mh .mh-proj-main p{color:#cdd8d0}
+.mh .mh-proj-main p{color:#d5d2d0}
 .mh .mh-tag{font-size:14px;font-weight:700;color:var(--teal)}
 .mh .mh-proj-main .mh-tag{color:var(--lime)}
 .mh .mh-stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding:0;list-style:none}
@@ -145,25 +145,25 @@
 .mh .mh-faq details p{margin-top:10px;color:var(--mute);max-width:60ch}
 .mh .mh-aside{color:var(--mute);margin-top:16px}
 .mh .mh-contact .mh-two{align-items:start}
-.mh .mh-contact .mh-sub{color:#cdd8d0;margin:20px 0;max-width:42ch}
+.mh .mh-contact .mh-sub{color:#d5d2d0;margin:20px 0;max-width:42ch}
 .mh .mh-mail{color:var(--lime);font-weight:700}
 .mh .mh-wa{display:block;margin-top:14px;font-weight:700}
-.mh .mh-note-line{margin-top:20px;font-size:14px;color:#9fb0a6}
+.mh .mh-note-line{margin-top:20px;font-size:14px;color:#ada8a2}
 
 /* the existing ContactForm is styled by .studio-form-card in globals.css; these lines retune it for this page */
 .mh .mh-form{background:var(--ink2);padding:28px;border-radius:16px;border:1px solid #ffffff18;box-shadow:none}
 .mh .mh-form .contact-form label>span{font-size:14px;font-weight:700;color:#fff}
-.mh .mh-form .contact-form input,.mh .mh-form .contact-form select,.mh .mh-form .contact-form textarea{background:#0b1411;border-color:#ffffff30;border-radius:10px;font-size:16px}
+.mh .mh-form .contact-form input,.mh .mh-form .contact-form select,.mh .mh-form .contact-form textarea{background:#10100f;border-color:#ffffff30;border-radius:10px;font-size:16px}
 .mh .mh-form .contact-form input:focus,.mh .mh-form .contact-form textarea:focus,.mh .mh-form .contact-form select:focus{border-color:var(--lime);box-shadow:0 0 0 3px #e75b3520}
 .mh .mh-form .form-submit{background:var(--lime);color:var(--ink);border-radius:10px;font-size:16px;font-weight:700;min-height:50px}
 .mh .mh-form .form-submit:hover{background:#f4d5c9}
-.mh .mh-form .form-footnote{font-size:13px;color:#9fb0a6}
+.mh .mh-form .form-footnote{font-size:13px;color:#ada8a2}
 .mh .mh-form .form-footnote a,.mh .mh-form .form-success a{color:var(--lime)}
-.mh .mh-form .form-success{background:#0b1411;border-color:#ffffff25}
+.mh .mh-form .form-success{background:#10100f;border-color:#ffffff25}
 .mh .mh-form .form-success p{font-size:15px}
 
 /* footer */
-.mh .mh-footer{padding:32px 0;font-size:14px;color:#9fb0a6;border-top:1px solid #ffffff18}
+.mh .mh-footer{padding:32px 0;font-size:14px;color:#ada8a2;border-top:1px solid #ffffff18}
 .mh .mh-footer .mh-wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .mh .mh-footer a{margin-right:18px;text-decoration:none}
 .mh .mh-footer a:hover{color:#fff}
