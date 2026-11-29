@@ -10,17 +10,10 @@ export default function ContactForm({ email = 'officialsafebase@gmail.com' }: Co
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [message, setMessage] = useState('');
   const [countryCode, setCountryCode] = useState<string>(DEFAULT_COUNTRY.code);
-  const [countrySearch, setCountrySearch] = useState(`${DEFAULT_COUNTRY.name} (+${DEFAULT_COUNTRY.dial})`);
   const openedAt = useRef(Date.now());
   const selectedCountry = PHONE_COUNTRIES.find((country) => country.code === countryCode) ?? DEFAULT_COUNTRY;
-  function chooseCountry(value: string) {
-    setCountrySearch(value);
-    const match = PHONE_COUNTRIES.find((country) => `${country.name} (+${country.dial})` === value);
-    if (match) setCountryCode(match.code);
-  }
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setMessage('');
-    if (countrySearch !== `${selectedCountry.name} (+${selectedCountry.dial})`) { setStatus('error'); setMessage('Please choose a country from the suggestions so we can use the correct calling code.'); return; }
     setStatus('sending');
     const form = event.currentTarget; const data = new FormData(form);
     const localPhone = String(data.get('whatsapp_number') || '').replace(/[^\d]/g, '');
@@ -45,10 +38,7 @@ export default function ContactForm({ email = 'officialsafebase@gmail.com' }: Co
       <label><span>Business name</span><input name="business" type="text" placeholder="Your business" autoComplete="organization" /></label>
       <label><span>What do you need?</span><select name="project_type" defaultValue="Business website"><option>Business website</option><option>Online store or catalogue</option><option>Booking or enquiry website</option><option>Custom web application</option><option>Redesign an existing website</option><option>Not sure yet</option></select></label>
     </div>
-    <div className="form-row">
-      <label><span>Search country / calling code</span><input list="mifitech-phone-countries" value={countrySearch} onChange={(event) => chooseCountry(event.target.value)} placeholder="Search country or +code" required /><datalist id="mifitech-phone-countries">{PHONE_COUNTRIES.map((country) => <option key={country.code} value={`${country.name} (+${country.dial})`} />)}</datalist></label>
-      <label><span>WhatsApp number</span><div className="phone-number-field"><span>+{selectedCountry.dial}</span><input name="whatsapp_number" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="Phone number" minLength={6} maxLength={18} pattern="[0-9 ()-]{6,18}" required /></div></label>
-    </div>
+    <label><span>WhatsApp number</span><div className="phone-number-field"><select aria-label="Select country and calling code" value={countryCode} onChange={(event) => setCountryCode(event.target.value)} required>{PHONE_COUNTRIES.map((country) => <option key={country.code} value={country.code}>{country.name} (+{country.dial})</option>)}</select><input name="whatsapp_number" type="tel" inputMode="tel" autoComplete="tel-national" placeholder="Enter phone number" minLength={6} maxLength={18} pattern="[0-9 ()-]{6,18}" required /></div></label>
     <label><span>Tell us a little about it</span><textarea name="project_details" rows={5} minLength={10} placeholder="What does your business do, and what would you like your website to help with?" required /></label>
     <button className="form-submit" type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending enquiry…' : 'Send project enquiry'} <span></span></button>
     {status === 'error' && <p className="form-error" role="alert">{message} You can also <a href={whatsappLink(WA_FALLBACK)} target="_blank" rel="noreferrer">message us on WhatsApp</a> or email <a href={'mailto:' + email}>{email}</a>.</p>}
