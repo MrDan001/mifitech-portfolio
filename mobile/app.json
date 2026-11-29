@@ -29,6 +29,11 @@
       "typedRoutes": true
     },
     "owner": "mifitech-team",
-    "githubUrl": "https://github.com/MrDan001/mifitech-portfolio"
+    "githubUrl": "https://github.com/MrDan001/mifitech-portfolio",
+    "extra": {
+      "eas": {
+        "projectId": "34c79277-e028-430f-a27f-2bb458d92765"
+      }
+    }
   }
 }
