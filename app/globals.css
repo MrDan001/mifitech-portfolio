@@ -1429,3 +1429,10 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
 
 /* Combined international WhatsApp input */
 .phone-number-field{display:flex;align-items:center;gap:0;width:100%;min-width:0;border:1px solid #b9b5aa;border-radius:8px;background:#fffefa;overflow:hidden}.phone-number-field:focus-within{outline:2px solid #e75b35;outline-offset:1px}.phone-number-field>select{flex:0 1 46%;width:46%;min-width:0;max-width:54%;height:48px;padding:0 9px;border:0;border-right:1px solid #d8d0c5;border-radius:0;background:transparent;color:#171819;font:inherit;font-size:13px;box-shadow:none}.phone-number-field>input{flex:1;min-width:0;width:0;height:48px;padding:0 12px;border:0!important;border-radius:0!important;background:transparent!important;color:#171819;box-shadow:none!important;outline:none}.phone-number-field>input:focus,.phone-number-field>select:focus{outline:none}
+
+
+/* Match the combined WhatsApp control to the contact form's other dark fields. */
+.studio-form-card .phone-number-field{background:#2f2c2a!important;border-color:#69645e!important}
+.studio-form-card .phone-number-field>select,.studio-form-card .phone-number-field>input{background:#2f2c2a!important;color:#fff!important}
+.studio-form-card .phone-number-field>select{border-right-color:#69645e!important}
+.studio-form-card .phone-number-field>input::placeholder{color:#a7a19b!important;opacity:1}
