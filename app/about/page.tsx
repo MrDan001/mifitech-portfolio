@@ -132,34 +132,34 @@ export default async function AboutPage() {
         .mf-about-page .case-section{margin-top:clamp(3.5rem,7vw,6rem)}
         .mf-about-gap{max-width:850px}
         .mf-about-gap>p:not(.section-label){max-width:760px}
-        .mf-about-focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line,#d8dcd5);border:1px solid var(--line,#d8dcd5);margin-top:2rem}
+        .mf-about-focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line,#e6dcd0);border:1px solid var(--line,#e6dcd0);margin-top:2rem}
         .mf-about-focus article{background:var(--surface,#fff);padding:clamp(1.3rem,3vw,2rem)}
-        .mf-about-focus article>span{display:block;color:var(--accent,#8bbd38);font-size:.8rem;font-weight:800;letter-spacing:.12em;margin-bottom:2.4rem}
+        .mf-about-focus article>span{display:block;color:var(--accent,#e75b35);font-size:.8rem;font-weight:800;letter-spacing:.12em;margin-bottom:2.4rem}
         .mf-about-focus h3{font-size:.86rem;letter-spacing:.08em;margin:0 0 .7rem}
-        .mf-about-focus p,.mf-about-founder-copy>p:not(.section-label){color:var(--muted,#68716c);line-height:1.8}
+        .mf-about-focus p,.mf-about-founder-copy>p:not(.section-label){color:var(--muted,#68635d);line-height:1.8}
         .mf-about-founder{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,5rem);align-items:center}
-        .mf-about-founder-visual{position:relative;min-height:390px;background:#172326;overflow:hidden;border-radius:4px}
+        .mf-about-founder-visual{position:relative;min-height:390px;background:#1f2022;overflow:hidden;border-radius:4px}
         .mf-about-founder-visual>img{width:100%;height:100%;min-height:390px;object-fit:cover;display:block}
-        .mf-about-initials{min-height:390px;display:grid;place-items:center;color:#c7f36b;font-size:clamp(7rem,16vw,12rem);font-weight:800;letter-spacing:-.1em}
-        .mf-about-founder-caption{position:absolute;left:1rem;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.3rem;padding:1rem 1.1rem;background:rgba(12,21,23,.91);color:#f4f3ed}
-        .mf-about-founder-caption span,.mf-about-mini-label{font-size:.68rem;font-weight:800;letter-spacing:.13em;color:#85a18e}
+        .mf-about-initials{min-height:390px;display:grid;place-items:center;color:#e75b35;font-size:clamp(7rem,16vw,12rem);font-weight:800;letter-spacing:-.1em}
+        .mf-about-founder-caption{position:absolute;left:1rem;right:1rem;bottom:1rem;display:flex;flex-direction:column;gap:.3rem;padding:1rem 1.1rem;background:rgba(23,24,25,.91);color:#fffefa}
+        .mf-about-founder-caption span,.mf-about-mini-label{font-size:.68rem;font-weight:800;letter-spacing:.13em;color:#ff9976}
         .mf-about-founder-caption strong{font-size:1.2rem}
-        .mf-about-founder-caption small{color:#b6c3c0}
+        .mf-about-founder-caption small{color:#b3aca4}
         .mf-about-founder-copy h2{margin:.2rem 0 1rem}
-        .mf-about-founder-headline{font-size:1.15rem;font-weight:650;color:var(--ink,#172326)!important}
+        .mf-about-founder-headline{font-size:1.15rem;font-weight:650;color:var(--ink,#171819)!important}
         .mf-about-founder-contact{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:1.6rem}
-        .mf-about-founder-contact a{font-size:.9rem;font-weight:750;color:var(--ink,#172326);text-decoration:none;border-bottom:1px solid #a4c96b;padding-bottom:.35rem}
-        .mf-about-resume{padding:clamp(1.4rem,4vw,3rem);background:#111d20;color:#f4f3ed;border-radius:5px}
+        .mf-about-founder-contact a{font-size:.9rem;font-weight:750;color:var(--ink,#171819);text-decoration:none;border-bottom:1px solid #e75b35;padding-bottom:.35rem}
+        .mf-about-resume{padding:clamp(1.4rem,4vw,3rem);background:#171819;color:#fffefa;border-radius:5px}
         .mf-about-resume-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-        .mf-about-resume-heading h2{max-width:650px;color:#f4f3ed;margin:.5rem 0 0}
-        .mf-about-resume-tag{border:1px solid #465b50;color:#c7f36b;padding:.5rem .7rem;font-size:.65rem;letter-spacing:.12em;white-space:nowrap}
+        .mf-about-resume-heading h2{max-width:650px;color:#fffefa;margin:.5rem 0 0}
+        .mf-about-resume-tag{border:1px solid #4b4540;color:#ff9976;padding:.5rem .7rem;font-size:.65rem;letter-spacing:.12em;white-space:nowrap}
         .mf-about-resume-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:1rem;margin-top:2rem}
-        .mf-about-resume-grid article,.mf-about-experience{padding:1.35rem;border:1px solid #354648;background:#172629}
-        .mf-about-mini-label{margin:0 0 1rem;color:#c7f36b}
-        .mf-about-education h3{font-size:1.3rem;margin:0 0 .6rem;color:#f4f3ed}
-        .mf-about-education p:last-child,.mf-about-experience>p:last-child{font-size:.9rem;line-height:1.8;color:#b6c3c0;margin:0}
+        .mf-about-resume-grid article,.mf-about-experience{padding:1.35rem;border:1px solid #3a3b3d;background:#1f2022}
+        .mf-about-mini-label{margin:0 0 1rem;color:#ff9976}
+        .mf-about-education h3{font-size:1.3rem;margin:0 0 .6rem;color:#fffefa}
+        .mf-about-education p:last-child,.mf-about-experience>p:last-child{font-size:.9rem;line-height:1.8;color:#b3aca4;margin:0}
         .mf-about-skills>div{display:flex;flex-wrap:wrap;gap:.55rem}
-        .mf-about-skills span{padding:.55rem .7rem;border:1px solid #405253;border-radius:2px;color:#e0e8df;font-size:.8rem}
+        .mf-about-skills span{padding:.55rem .7rem;border:1px solid #3a3b3d;border-radius:2px;color:#e6dcd0;font-size:.8rem}
         .mf-about-experience{margin-top:1rem}
         @media(max-width:760px){.mf-about-focus{grid-template-columns:1fr}.mf-about-focus article>span{margin-bottom:1rem}.mf-about-founder{grid-template-columns:1fr}.mf-about-founder-visual,.mf-about-founder-visual>img,.mf-about-initials{min-height:340px}.mf-about-resume-grid{grid-template-columns:1fr}.mf-about-resume-heading{flex-direction:column}}
         @media(prefers-reduced-motion:reduce){.mf-about-page *{scroll-behavior:auto!important}}
