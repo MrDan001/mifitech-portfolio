@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "MifiTech",
+    "slug": "mifi-tech",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "mifitech",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#f5f1e8"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "top.mifitech.app"
+    },
+    "android": {
+      "package": "top.mifitech.app",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "owner": "mifitech-team",
+    "githubUrl": "https://github.com/MrDan001/mifitech-portfolio",
+    "extra": {
+      "eas": {
+        "projectId": "34c79277-e028-430f-a27f-2bb458d92765"
+      }
+    }
+  }
+}
