@@ -60,6 +60,7 @@ export default async function Home() {
               <div className="mh-cta">
                 <a className="mh-btn mh-btn-lime" href="#contact">Start a project</a>
                 <a className="mh-btn mh-btn-line" href="#demos">See website demos</a>
+                <Link className="mh-btn mh-btn-line" href="/download">Download Android app</Link>
               </div>
             </div>
             <HeroPhone />
