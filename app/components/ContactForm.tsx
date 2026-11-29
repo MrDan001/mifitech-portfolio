@@ -19,7 +19,9 @@ export default function ContactForm({ email = 'officialsafebase@gmail.com' }: Co
     if (match) setCountryCode(match.code);
   }
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setStatus('sending'); setMessage('');
+    event.preventDefault(); setMessage('');
+    if (countrySearch !== `${selectedCountry.name} (+${selectedCountry.dial})`) { setStatus('error'); setMessage('Please choose a country from the suggestions so we can use the correct calling code.'); return; }
+    setStatus('sending');
     const form = event.currentTarget; const data = new FormData(form);
     const localPhone = String(data.get('whatsapp_number') || '').replace(/[^\d]/g, '');
     const whatsappNumber = `+${selectedCountry.dial}${localPhone.replace(/^0+/, '')}`;
