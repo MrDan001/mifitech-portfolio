@@ -5,6 +5,7 @@ create table if not exists public.leads (
   name text not null,
   email text not null,
   business text,
+  whatsapp_number text,
   project_type text,
   details text not null,
   source_url text,
@@ -13,6 +14,8 @@ create table if not exists public.leads (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.leads add column if not exists whatsapp_number text;
 
 create table if not exists public.proposals (
   id uuid primary key default gen_random_uuid(),
