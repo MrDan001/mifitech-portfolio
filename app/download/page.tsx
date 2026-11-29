@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const APK_URL = 'https://bfhgvfe1ot7xijb4.public.blob.vercel-storage.com/android/mifitech-android-v1.0.1.apk';
+const APK_URL = '/mifitech-android.apk';
 
 export default function DownloadPage() {
   return (
