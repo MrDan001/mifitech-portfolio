@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-const APK_URL = 'https://bfhgvfe1ot7xijb4.public.blob.vercel-storage.com/android/mifitech-android-v1.0.0.apk';
+const APK_URL = 'https://bfhgvfe1ot7xijb4.public.blob.vercel-storage.com/android/mifitech-android-v1.0.1.apk';
 
 export default function DownloadPage() {
   return (
@@ -38,7 +38,7 @@ export default function DownloadPage() {
             <a className="download-button" href={APK_URL}>
               <span>Download Android app</span><span aria-hidden="true">↓</span>
             </a>
-            <p className="file-meta">Android APK <span>·</span> 66 MB <span>·</span> Version 1.0.0</p>
+            <p className="file-meta">Android APK <span>·</span> 30 MB <span>·</span> Version 1.0.0</p>
 
             <div className="install-guide">
               <h3>How to install</h3>
