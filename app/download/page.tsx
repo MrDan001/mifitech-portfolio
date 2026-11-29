@@ -54,7 +54,7 @@ export default function DownloadPage() {
         </section>
         <p className="page-footer">MifiTech <span>·</span> Websites · Apps · Digital Solutions</p>
       </div>
-      <style jsx>{`
+      <style>{`
         * { box-sizing: border-box; }
         .download-page { min-height: 100vh; padding: 42px 24px 30px; background: #f5f1e8; color: #171717; }
         .download-shell { width: 100%; max-width: 1120px; margin: 0 auto; }
