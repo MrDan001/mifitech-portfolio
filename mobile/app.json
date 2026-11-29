@@ -7,7 +7,6 @@
     "scheme": "mifitech",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "icon": "./assets/icon.png",
     "splash": {
       "backgroundColor": "#f5f1e8"
     },
@@ -17,9 +16,6 @@
     },
     "android": {
       "package": "top.mifitech.app",
-      "adaptiveIcon": {
-        "backgroundColor": "#f5f1e8"
-      },
       "edgeToEdgeEnabled": true
     },
     "plugins": [
