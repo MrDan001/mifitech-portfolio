@@ -1426,3 +1426,6 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
 .studio-shell .fact strong{color:#171819}
 .studio-shell .tag-row-new span{border-color:#e6dcd0;color:#68635d}
 @media(max-width:760px){.studio-shell .service-proof-grid{grid-template-columns:1fr}.studio-shell .case-breadcrumbs{font-size:10px;gap:7px}}
+
+/* International WhatsApp number input */
+.phone-number-field{display:flex;align-items:stretch;gap:8px}.phone-number-field>span{display:flex;align-items:center;justify-content:center;padding:0 13px;border:1px solid #b9b5aa;border-radius:8px;background:#f2eee6;color:#171819;font-weight:700;white-space:nowrap}.phone-number-field>input{min-width:0;flex:1;width:100%}
