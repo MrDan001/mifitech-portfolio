@@ -25,20 +25,20 @@ export default function DownloadPage() {
             <p className="brand-wordmark"><span>Mifi</span>Tech</p>
             <h1 id="download-title">Your digital world. One tap away.</h1>
             <p className="brand-copy">Take MifiTech with you. Access our digital solutions and services from an app installed directly on your Android phone.</p>
-            <div className="platform-note"><span className="android-mark">●</span><span><strong>Made for Android</strong><small>Native APK installer · Version 1.0.2</small></span></div>
+            <div className="platform-note"><span className="android-mark">●</span><span><strong>Made for Android</strong><small>Native APK installer · Version 1.0.3</small></span></div>
           </div>
 
           <div className="download-panel">
             <div className="panel-heading">
               <span className="small-label">GET THE APP</span>
-              <span className="version-pill">v1.0.2</span>
+              <span className="version-pill">v1.0.3</span>
             </div>
             <h2>Download MifiTech</h2>
             <p className="panel-copy">Install the official Android application. This is the actual APK—not a browser shortcut or a web-app installation.</p>
             <a className="download-button" href={APK_URL}>
               <span>Download Android app</span><span aria-hidden="true">↓</span>
             </a>
-            <p className="file-meta">Android APK <span>·</span> 29.5 MB <span>·</span> Version 1.0.2</p>
+            <p className="file-meta">Android APK <span>·</span> 29.5 MB <span>·</span> Version 1.0.3</p>
 
             <div className="install-guide">
               <h3>How to install</h3>
