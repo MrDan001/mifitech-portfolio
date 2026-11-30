@@ -56,7 +56,7 @@ export default function DownloadPage() {
       </div>
       <style>{`
         * { box-sizing: border-box; }
-        .download-page { flex: 1 0 auto; min-height: 0; padding: 42px 24px 0; background: #fbf6ee; color: #171819; }
+        .download-page { flex: 0 0 auto; min-height: 0; padding: 42px 24px 0; background: #fbf6ee; color: #171819; }
         .download-shell { width: 100%; max-width: 1120px; margin: 0 auto; }
         .back-link { display: inline-flex; color: #45413d; font-size: 14px; font-weight: 700; text-decoration: none; }
         .back-link:hover { color: #d94f25; }
@@ -106,7 +106,7 @@ export default function DownloadPage() {
           .brand-copy { margin-top: 13px; font-size: 14px; }
           .platform-note { margin-top: 26px; padding-top: 18px; }
           .download-panel { padding: 30px 25px 32px; }
-          .page-footer { margin-top: 22px; }
+          .page-footer { margin-top: 10px; }
           .download-panel h2 { font-size: 30px; }
         }
         @media (prefers-reduced-motion: reduce) { .download-button { transition: none; } .download-button:hover { transform: none; } }
