@@ -3,7 +3,7 @@ import ServiceLandingPage, { type ServicePageContent } from '../components/Servi
 import { SITE_URL } from '@/lib/contact';
 
 export const metadata: Metadata = {
-  title: 'E-commerce Website Development | MifiTech',
+  title: 'E-commerce Website Development',
   description: 'MifiTech builds ecommerce websites and online stores with product catalogues, checkout, payment integrations and order workflows for businesses worldwide.',
   alternates: { canonical: '/ecommerce-website-development' },
   openGraph: { title: 'E-commerce Website Development | MifiTech', description: 'Online stores designed around your products, customers, payments and fulfilment process.', type: 'website' },
