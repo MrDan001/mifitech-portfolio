@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
+  Animated,
   BackHandler,
+  Easing,
   Image,
   Platform,
   Pressable,
@@ -20,6 +22,81 @@ const ORANGE = "#E87535";
 function isOffline(state: NetInfoState) {
   return state.isConnected === false || state.isInternetReachable === false;
 }
+
+function LaunchScreen() {
+  const rotation = useRef(new Animated.Value(0)).current;
+  const pulse = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    const spin = Animated.loop(
+      Animated.timing(rotation, {
+        toValue: 1,
+        duration: 1700,
+        easing: Easing.linear,
+        useNativeDriver: true,
+      })
+    );
+    const breathe = Animated.loop(
+      Animated.sequence([
+        Animated.timing(pulse, { toValue: 1, duration: 850, easing: Easing.out(Easing.cubic), useNativeDriver: true }),
+        Animated.timing(pulse, { toValue: 0, duration: 850, easing: Easing.inOut(Easing.cubic), useNativeDriver: true }),
+      ])
+    );
+    spin.start();
+    breathe.start();
+    return () => {
+      spin.stop();
+      breathe.stop();
+    };
+  }, [pulse, rotation]);
+
+  const spinStyle = {
+    transform: [{ rotate: rotation.interpolate({ inputRange: [0, 1], outputRange: ["0deg", "360deg"] }) }],
+  };
+  const logoStyle = {
+    opacity: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.88, 1] }),
+    transform: [{ scale: pulse.interpolate({ inputRange: [0, 1], outputRange: [0.96, 1.04] }) }],
+  };
+
+  return (
+    <View style={styles.launchScreen}>
+      <View style={styles.launchCenter}>
+        <View style={styles.logoStage}>
+          <Animated.View style={[styles.loadingOrbit, spinStyle]}>
+            <View style={styles.orbitAccent} />
+          </Animated.View>
+          <Animated.Image
+            source={require("../assets/icon.png")}
+            resizeMode="contain"
+            style={[styles.launchLogo, logoStyle]}
+          />
+        </View>
+        <Text style={styles.launchWordmark}><Text style={styles.launchMifi}>Mifi</Text>Tech</Text>
+        <Text style={styles.launchTagline}>WEBSITES · APPS · DIGITAL SOLUTIONS</Text>
+        <View style={styles.loadingTrack}><View style={styles.loadingTrackFill} /></View>
+        <Text style={styles.launchStatus}>Getting things ready…</Text>
+      </View>
+      <View style={styles.launchFooter}><View style={styles.footerLine} /><Text style={styles.footerText}>MADE WITH CARE BY MIFITECH</Text></View>
+    </View>
+  );
+}
+
+const APP_ONLY_DOWNLOAD_GUARD = `
+(function () {
+  document.documentElement.setAttribute('data-mifitech-app', 'true');
+  var styleId = 'mifitech-app-download-visibility';
+  function applyAppStyles() {
+    if (document.getElementById(styleId)) return;
+    var style = document.createElement('style');
+    style.id = styleId;
+    style.textContent = 'a[href="/download"],a[href^="/download?"],a[href="/mifitech.apk"],a[href^="/mifitech.apk?"]{display:none!important;visibility:hidden!important;pointer-events:none!important}';
+    (document.head || document.documentElement).appendChild(style);
+  }
+  applyAppStyles();
+  new MutationObserver(applyAppStyles).observe(document.documentElement, { childList: true, subtree: true });
+  true;
+})();
+`;
 
 export default function Home() {
   const web = useRef<WebView>(null);
@@ -112,11 +189,14 @@ export default function Home() {
         <WebView
           ref={web}
           source={{ uri: "https://mifitech.top" }}
+          injectedJavaScriptBeforeContentLoaded={APP_ONLY_DOWNLOAD_GUARD}
+          injectedJavaScript={APP_ONLY_DOWNLOAD_GUARD}
           javaScriptEnabled
           domStorageEnabled
           sharedCookiesEnabled
           cacheEnabled
           startInLoadingState
+          renderLoading={() => <LaunchScreen />}
           allowsBackForwardNavigationGestures
           onError={() => setPageFailed(true)}
           onHttpError={(event) => {
@@ -133,6 +213,19 @@ export default function Home() {
 const styles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: CREAM },
   webView: { flex: 1, backgroundColor: CREAM },
+  launchScreen: { ...StyleSheet.absoluteFillObject, zIndex: 10, backgroundColor: CREAM, alignItems: "center", justifyContent: "center", paddingHorizontal: 28 },
+  launchCenter: { alignItems: "center", justifyContent: "center", flex: 1 },
+  logoStage: { width: 164, height: 164, alignItems: "center", justifyContent: "center" },
+  loadingOrbit: { position: "absolute", width: 148, height: 148, borderRadius: 74, borderWidth: 2, borderColor: "#E9DCCB", borderRightColor: ORANGE, borderTopColor: ORANGE },
+  orbitAccent: { position: "absolute", top: 9, right: 19, width: 8, height: 8, borderRadius: 4, backgroundColor: ORANGE },
+  launchLogo: { width: 104, height: 104, borderRadius: 27 },
+  launchWordmark: { marginTop: 23, color: INK, fontSize: 29, fontWeight: "900", letterSpacing: -1.5 },
+  launchMifi: { color: ORANGE },
+  launchTagline: { marginTop: 8, color: "#93887C", fontSize: 8, fontWeight: "800", letterSpacing: 1.8 },
+  loadingTrack: { width: 126, height: 3, marginTop: 34, borderRadius: 3, backgroundColor: "#E9DFD3", overflow: "hidden" },
+  loadingTrackFill: { width: "42%", height: 3, borderRadius: 3, backgroundColor: ORANGE, alignSelf: "center" },
+  launchStatus: { marginTop: 13, color: "#91877B", fontSize: 11, letterSpacing: 0.2 },
+  launchFooter: { position: "absolute", bottom: 27, alignItems: "center", gap: 12 },
   offlinePage: { flex: 1, backgroundColor: CREAM, paddingHorizontal: 28, paddingTop: 18, paddingBottom: 18 },
   brandRow: { flexDirection: "row", alignItems: "center", gap: 11 },
   brandLogo: { width: 42, height: 42, borderRadius: 12 },
