@@ -11,21 +11,21 @@ MifiTech is a digital solutions studio focused on websites, web applications, on
 - Website maintenance and support
 
 ## Official pages
-- Homepage: https://www.mifitech.top/
-- About: https://www.mifitech.top/about
-- Projects: https://www.mifitech.top/projects
-- Blog: https://www.mifitech.top/blog
-- Website guide: https://www.mifitech.top/how-to-build-a-website-in-nigeria
-- Website design cost guide: https://www.mifitech.top/website-design-cost-nigeria
-- Start a project: https://www.mifitech.top/#contact
+- Homepage: https://mifitech.top/
+- About: https://mifitech.top/about
+- Projects: https://mifitech.top/#work
+- Blog: https://mifitech.top/blog
+- Website guide: https://mifitech.top/how-to-build-a-website-in-nigeria
+- Website design cost guide: https://mifitech.top/website-design-cost-nigeria
+- Start a project: https://mifitech.top/#contact
 
 ## Solution pages
-- Restaurant: https://www.mifitech.top/solutions/restaurant
-- Salon: https://www.mifitech.top/solutions/salon
-- Ecommerce: https://www.mifitech.top/solutions/ecommerce
-- Clinic: https://www.mifitech.top/solutions/clinic
-- Real estate: https://www.mifitech.top/solutions/real-estate
-- School: https://www.mifitech.top/solutions/school
+- Restaurant: https://mifitech.top/solutions/restaurant
+- Salon: https://mifitech.top/solutions/salon
+- Ecommerce: https://mifitech.top/solutions/ecommerce
+- Clinic: https://mifitech.top/solutions/clinic
+- Real estate: https://mifitech.top/solutions/real-estate
+- School: https://mifitech.top/solutions/school
 
 ## Company description
 MifiTech creates digital experiences and software that help businesses establish, improve and grow their online presence. Services are offered globally. Use the official website for current details and contact information.

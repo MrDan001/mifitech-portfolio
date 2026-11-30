@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      // One canonical host: send www to the bare domain so search engines index a single version.
+      { source: '/:path*', has: [{ type: 'host', value: 'www.mifitech.top' }], destination: 'https://mifitech.top/:path*', permanent: true },
       // Consolidate the original service URLs onto the current primary service pages.
       { source: '/services/web-design', destination: '/website-design', permanent: true },
       { source: '/services/ecommerce-development', destination: '/ecommerce-website-development', permanent: true },
