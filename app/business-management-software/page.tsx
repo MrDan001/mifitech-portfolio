@@ -43,6 +43,7 @@ const page: ServicePageContent = {
     { question: 'How much does custom business software cost?', answer: 'Pricing depends on modules, workflows, user roles, integrations, data migration and reporting. MifiTech defines the scope with you before preparing a proposal.' },
   ],
   related: [
+    { label: 'Inventory management software', href: '/inventory-management-software', description: 'Explore stock control, movement history and staff permissions.' },
     { label: 'Garrison Market case study', href: '/projects/garrison-market', description: 'Explore an inventory and business operations product built for owners and staff.' },
     { label: 'Custom web applications', href: '/web-application-development', description: 'See how portals, dashboards and browser-based systems are developed.' },
     { label: 'E-commerce website development', href: '/ecommerce-website-development', description: 'Connect an online sales channel with catalogue and order workflows.' },
