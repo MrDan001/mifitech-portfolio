@@ -1,3 +1,4 @@
+// Path: app/download/page.tsx
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
@@ -9,107 +10,166 @@ export const metadata: Metadata = {
 };
 
 const APK_URL = '/mifitech.apk';
+const APP_VERSION = '1.0.3';
+const APK_SIZE = '29.5 MB';
+
+const steps = [
+  { title: 'Download', text: 'Tap the button and let the file finish downloading.' },
+  { title: 'Open the file', text: 'Find MifiTech.apk in your Downloads folder and tap it.' },
+  { title: 'Allow the install', text: 'If Android asks, let your browser or file manager install apps.' },
+  { title: 'Install and open', text: 'Tap Install, then open MifiTech from your home screen.' },
+];
+
+const faqs = [
+  {
+    q: 'Why does Android show a warning?',
+    a: 'Android shows this for any app installed outside the Play Store. The file comes straight from mifitech.top, so you can continue.',
+  },
+  {
+    q: 'Which phones does it work on?',
+    a: 'Android 7.0 or newer, on both 64-bit and 32-bit phones. There is no iPhone version yet.',
+  },
+  {
+    q: 'What does the app do?',
+    a: 'It opens the full MifiTech site inside an app, so our services, demos and contact options are one tap from your home screen.',
+  },
+];
 
 export default function DownloadPage() {
   return (
-    <main className="download-page">
-      <div className="download-shell">
-        <Link href="/" className="back-link">← Back to MifiTech</Link>
+    <main className="dl">
+      <div className="dl-wrap">
+        <Link href="/" className="dl-back">Back to MifiTech</Link>
 
-        <section className="download-layout" aria-labelledby="download-title">
-          <div className="brand-panel">
-            <div className="eyebrow"><span className="status-dot" /> OFFICIAL ANDROID APP</div>
-            <div className="app-icon" aria-label="MifiTech app mark">
-              <img src="/brand/logo-b-mark.svg" alt="" width={64} height={34} />
+        <section className="dl-hero" aria-labelledby="dl-title">
+          <div className="dl-copy">
+            <div className="dl-icon">
+              <img src="/brand/logo-b-mark.svg" alt="" width={56} height={30} />
             </div>
-            <p className="brand-wordmark"><span>Mifi</span>Tech</p>
-            <h1 id="download-title">Your digital world. One tap away.</h1>
-            <p className="brand-copy">Take MifiTech with you. Access our digital solutions and services from an app installed directly on your Android phone.</p>
-            <div className="platform-note"><span className="android-mark">●</span><span><strong>Made for Android</strong><small>Native APK installer · Version 1.0.3</small></span></div>
+            <h1 id="dl-title">MifiTech, on your phone.</h1>
+            <p className="dl-lead">
+              The official Android app for MifiTech. Browse our services, try the website demos and message us from your home screen.
+            </p>
+
+            <a className="dl-button" href={APK_URL} download>Download for Android</a>
+
+            <dl className="dl-facts">
+              <div><dt>Version</dt><dd>{APP_VERSION}</dd></div>
+              <div><dt>Size</dt><dd>{APK_SIZE}</dd></div>
+              <div><dt>Needs</dt><dd>Android 7.0+</dd></div>
+            </dl>
           </div>
 
-          <div className="download-panel">
-            <div className="panel-heading">
-              <span className="small-label">GET THE APP</span>
-              <span className="version-pill">v1.0.3</span>
+          <div className="dl-stage" aria-hidden="true">
+            <div className="dl-phone">
+              <div className="dl-status"><span>9:41</span><i /></div>
+              <img src="/brand/app-preview.jpg" alt="" width={390} height={780} />
             </div>
-            <h2>Download MifiTech</h2>
-            <p className="panel-copy">Install the official Android application. This is the actual APK—not a browser shortcut or a web-app installation.</p>
-            <a className="download-button" href={APK_URL}>
-              <span>Download Android app</span><span aria-hidden="true">↓</span>
-            </a>
-            <p className="file-meta">Android APK <span>·</span> 29.5 MB <span>·</span> Version 1.0.3</p>
-
-            <div className="install-guide">
-              <h3>How to install</h3>
-              <ol>
-                <li><span>1</span><p>Tap the download button and allow the file to finish downloading.</p></li>
-                <li><span>2</span><p>Open the APK from your phone’s Downloads folder.</p></li>
-                <li><span>3</span><p>If prompted, allow your browser or file manager to install this app.</p></li>
-                <li><span>4</span><p>Tap <strong>Install</strong>, then open MifiTech.</p></li>
-              </ol>
+            <div className="dl-qr">
+              <img src="/brand/download-qr.svg" alt="" width={84} height={84} />
+              <p>Scan to get the app on your phone</p>
             </div>
-            <p className="security-note">Only install the APK provided through the official MifiTech website.</p>
           </div>
         </section>
-        <p className="page-footer">MifiTech <span>·</span> Websites · Apps · Digital Solutions</p>
+
+        <section className="dl-section" aria-labelledby="dl-install">
+          <h2 id="dl-install">Install in four steps</h2>
+          <ol className="dl-steps">
+            {steps.map((s, i) => (
+              <li key={s.title}>
+                <span className="dl-num">{i + 1}</span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="dl-section dl-faq" aria-labelledby="dl-faq-title">
+          <h2 id="dl-faq-title">Before you install</h2>
+          <div>
+            {faqs.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <p className="dl-foot">Only install the APK from mifitech.top.</p>
       </div>
+
       <style>{`
-        * { box-sizing: border-box; }
-        .download-page { flex: 1 0 auto; min-height: 0; padding: 42px 24px 0; background: #fbf6ee; color: #171819; }
-        .download-shell { width: 100%; max-width: 1120px; margin: 0 auto; }
-        .back-link { display: inline-flex; color: #45413d; font-size: 14px; font-weight: 700; text-decoration: none; }
-        .back-link:hover { color: #d94f25; }
-        .download-layout { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); margin-top: 28px; overflow: hidden; border: 1px solid #e6dcd0; border-radius: 30px; background: #fffefa; box-shadow: 0 22px 70px rgba(25,25,20,.08); }
-        .brand-panel { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 650px; padding: clamp(34px, 5vw, 68px); background: #171819; color: #fffefa; }
-        .eyebrow, .small-label { font-size: 11px; font-weight: 800; letter-spacing: .16em; }
-        .eyebrow { display: flex; align-items: center; gap: 10px; color: #ff9976; }
-        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #e75b35; box-shadow: 0 0 0 5px rgba(231,91,53,.2); }
-        .app-icon { display: flex; align-items: center; justify-content: center; width: 104px; height: 104px; margin-top: 56px; border-radius: 28px; background: #fbf6ee; box-shadow: 0 16px 45px rgba(231,91,53,.25); }
-        .app-icon img { display: block; width: 62%; height: auto; }
-        .brand-wordmark { margin: 25px 0 0; font-size: 23px; font-weight: 800; letter-spacing: -.06em; color: #fffefa; }
-        .brand-wordmark span { color: #e75b35; }
-        .brand-panel h1 { max-width: 470px; margin: 24px 0 0; font-size: clamp(36px, 4.2vw, 54px); line-height: 1.04; letter-spacing: -.055em; }
-        .brand-copy { max-width: 430px; margin: 20px 0 0; color: #c9c2ba; font-size: 16px; line-height: 1.75; }
-        .platform-note { display: flex; align-items: center; gap: 13px; margin-top: 42px; padding-top: 23px; border-top: 1px solid rgba(255,255,255,.16); width: 100%; }
-        .android-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(231,91,53,.16); color: #e75b35; font-size: 19px; }
-        .platform-note strong, .platform-note small { display: block; }
-        .platform-note strong { font-size: 13px; }
-        .platform-note small { margin-top: 4px; color: #a8a29b; font-size: 12px; }
-        .download-panel { padding: clamp(30px, 4.5vw, 58px); padding-bottom: 34px; }
-        .panel-heading { display: flex; align-items: center; justify-content: space-between; }
-        .small-label { color: #d94f25; }
-        .version-pill { padding: 7px 11px; border-radius: 99px; background: #fde7dd; color: #b4401d; font-size: 12px; font-weight: 800; }
-        .download-panel h2 { margin: 22px 0 0; font-size: clamp(29px, 3vw, 38px); line-height: 1.1; letter-spacing: -.045em; }
-        .panel-copy { margin: 14px 0 0; color: #68635d; font-size: 15px; line-height: 1.7; }
-        .download-button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 60px; margin-top: 26px; padding: 0 22px; border-radius: 14px; background: #e75b35; color: #fffefa; font-size: 15px; font-weight: 850; text-decoration: none; transition: transform .18s ease, background .18s ease; }
-        .download-button:hover { transform: translateY(-2px); background: #d94f25; }
-        .download-button span:last-child { font-size: 24px; }
-        .file-meta { margin: 12px 0 0; color: #68635d; font-size: 12px; }
-        .file-meta span { margin: 0 5px; color: #b9b2aa; }
-        .install-guide { margin-top: 34px; padding-top: 26px; border-top: 1px solid #e6dcd0; }
-        .install-guide h3 { margin: 0; font-size: 18px; }
-        .install-guide ol { display: grid; gap: 17px; margin: 20px 0 0; padding: 0; list-style: none; }
-        .install-guide li { display: flex; align-items: flex-start; gap: 12px; }
-        .install-guide li > span { display: grid; flex: 0 0 27px; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #fde7dd; color: #b4401d; font-size: 12px; font-weight: 800; }
-        .install-guide li p { margin: 2px 0 0; color: #68635d; font-size: 13px; line-height: 1.6; }
-        .security-note { margin: 25px 0 0; color: #8a847d; font-size: 11px; line-height: 1.6; }
-        .page-footer { margin: 10px 0 0; color: #777; text-align: center; font-size: 12px; }
-        .page-footer span { margin: 0 5px; }
-        @media (max-width: 760px) {
-          .download-page { padding: 25px 15px 0; }
-          .download-layout { grid-template-columns: 1fr; margin-top: 22px; border-radius: 23px; }
-          .brand-panel { min-height: auto; padding: 34px 27px 32px; }
-          .app-icon { width: 76px; height: 76px; margin-top: 31px; border-radius: 21px; }
-          .brand-wordmark { margin-top: 18px; font-size: 20px; }
-          .brand-panel h1 { margin-top: 18px; font-size: 37px; }
-          .brand-copy { margin-top: 13px; font-size: 14px; }
-          .platform-note { margin-top: 26px; padding-top: 18px; }
-          .download-panel { padding: 30px 25px 32px; }
-          .page-footer { margin-top: 10px; }
-          .download-panel h2 { font-size: 30px; }
+        .dl, .dl * { box-sizing: border-box; }
+        .dl { flex: 1 0 auto; min-height: 0; padding: 36px 24px 40px; background: #fbf6ee; color: #171819; }
+        .dl-wrap { width: 100%; max-width: 1120px; margin: 0 auto; }
+        .dl-back { display: inline-block; color: #45413d; font-size: 14px; font-weight: 700; text-decoration: none; }
+        .dl-back:hover { color: #c94a2b; }
+
+        .dl-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 28px; }
+        .dl-copy { padding: 8px 0; }
+        .dl-icon { display: grid; place-items: center; width: 84px; height: 84px; border-radius: 24px; background: #fffefa; border: 1px solid #e6dcd0; box-shadow: 0 10px 30px rgba(231,91,53,.14); }
+        .dl-icon img { display: block; width: 58%; height: auto; }
+        .dl .dl-copy h1 { margin: 30px 0 0; max-width: 11ch; font-size: clamp(44px, 6vw, 76px); line-height: .98; letter-spacing: -.055em; color: #171819; }
+        .dl-lead { max-width: 440px; margin: 22px 0 0; color: #68635d; font-size: 17px; line-height: 1.7; }
+        .dl-button { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; margin-top: 32px; padding: 0 34px; border-radius: 16px; background: #e75b35; color: #fffefa; font-size: 16px; font-weight: 800; text-decoration: none; transition: background .18s ease, transform .18s ease; }
+        .dl-button:hover { background: #c94a2b; transform: translateY(-2px); }
+        .dl-button:focus-visible, .dl-back:focus-visible, .dl details summary:focus-visible { outline: 3px solid #171819; outline-offset: 3px; }
+        .dl-facts { display: flex; flex-wrap: wrap; gap: 0; margin: 30px 0 0; padding: 0; }
+        .dl-facts div { padding: 0 24px; border-left: 1px solid #e6dcd0; }
+        .dl-facts div:first-child { padding-left: 0; border-left: 0; }
+        .dl-facts dt { color: #68635d; font-size: 13px; }
+        .dl-facts dd { margin: 3px 0 0; font-size: 17px; font-weight: 800; }
+
+        .dl-stage { position: relative; display: grid; place-items: center; min-height: 600px; border-radius: 36px; background: #e75b35; overflow: hidden; }
+        .dl-stage::before { content: ''; position: absolute; left: 50%; top: 58%; width: 130%; aspect-ratio: 1; border-radius: 50%; background: #ee7a56; transform: translate(-50%, 0); }
+        .dl-phone { position: relative; width: 262px; padding: 9px; border-radius: 42px; background: #171819; box-shadow: 0 30px 60px rgba(23,24,25,.35); transform: rotate(4deg); margin-top: 56px; margin-bottom: -70px; }
+        .dl-phone img { display: block; width: 100%; height: auto; border-radius: 0 0 33px 33px; }
+        .dl-status { display: flex; align-items: center; justify-content: space-between; height: 26px; padding: 0 18px; border-radius: 33px 33px 0 0; background: #fbf6ee; color: #171819; font-size: 11px; font-weight: 700; }
+        .dl-status i { width: 30px; height: 9px; border-radius: 3px; background: #171819; opacity: .75; }
+        .dl-qr { position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 14px; max-width: 250px; padding: 14px; border-radius: 20px; background: #fffefa; box-shadow: 0 14px 34px rgba(23,24,25,.2); }
+        .dl-qr img { flex: none; width: 84px; height: 84px; }
+        .dl-qr p { margin: 0; color: #45413d; font-size: 13px; line-height: 1.45; font-weight: 700; }
+
+        .dl-section { margin-top: 72px; }
+        .dl .dl-section h2 { margin: 0; font-size: clamp(28px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -.045em; }
+        .dl-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin: 30px 0 0; padding: 0; list-style: none; }
+        .dl-steps li { position: relative; padding-top: 22px; border-top: 2px solid #171819; }
+        .dl-num { display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 14px; border-radius: 50%; background: #e75b35; color: #fffefa; font-size: 14px; font-weight: 800; }
+        .dl .dl-steps h3 { margin: 0; font-size: 18px; letter-spacing: -.02em; }
+        .dl-steps p { margin: 8px 0 0; color: #68635d; font-size: 15px; line-height: 1.6; }
+
+        .dl-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 56px; align-items: start; }
+        .dl details { padding: 20px 0; border-top: 1px solid #e6dcd0; }
+        .dl details:last-child { border-bottom: 1px solid #e6dcd0; }
+        .dl summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; font-size: 17px; font-weight: 800; }
+        .dl summary::-webkit-details-marker { display: none; }
+        .dl summary::after { content: '+'; flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #f3e9dd; color: #c94a2b; font-size: 18px; line-height: 1; }
+        .dl details[open] summary::after { content: '\\2212'; background: #e75b35; color: #fffefa; }
+        .dl details p { max-width: 560px; margin: 12px 0 0; color: #68635d; font-size: 15px; line-height: 1.7; }
+        .dl-foot { margin: 56px 0 0; color: #68635d; font-size: 13px; line-height: 1.6; }
+
+        @media (max-width: 900px) {
+          .dl-hero { grid-template-columns: 1fr; gap: 36px; }
+          .dl-qr { display: none; }
+          .dl-stage { min-height: 520px; }
+          .dl-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .dl-faq { grid-template-columns: 1fr; gap: 24px; }
         }
-        @media (prefers-reduced-motion: reduce) { .download-button { transition: none; } .download-button:hover { transform: none; } }
+        @media (max-width: 560px) {
+          .dl { padding: 22px 16px 32px; }
+          .dl-icon { width: 68px; height: 68px; border-radius: 20px; }
+          .dl .dl-copy h1 { margin-top: 22px; font-size: 44px; }
+          .dl-lead { font-size: 16px; }
+          .dl-button { width: 100%; }
+          .dl-facts div { padding: 0 16px; }
+          .dl-stage { min-height: 470px; border-radius: 28px; }
+          .dl-phone { width: 232px; }
+          .dl-section { margin-top: 52px; }
+          .dl-steps { grid-template-columns: 1fr; gap: 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .dl-button { transition: none; } .dl-button:hover { transform: none; } }
       `}</style>
     </main>
   );
