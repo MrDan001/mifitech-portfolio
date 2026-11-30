@@ -11,7 +11,7 @@ import {
   View,
 } from "react-native";
 import NetInfo, { NetInfoState } from "@react-native-community/netinfo";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { WebView } from "react-native-webview";
 
 const CREAM = "#FBF6EE";
@@ -99,6 +99,7 @@ const APP_ONLY_DOWNLOAD_GUARD = `
 `;
 
 export default function Home() {
+  const insets = useSafeAreaInsets();
   const web = useRef<WebView>(null);
   const [offline, setOffline] = useState(false);
   const [pageFailed, setPageFailed] = useState(false);
@@ -143,9 +144,9 @@ export default function Home() {
   }, []);
 
   return (
-    <SafeAreaView style={styles.safeArea} edges={["top", "bottom"]}>
+    <SafeAreaView style={styles.safeArea} edges={["top"]}>
       {offline || pageFailed ? (
-        <View style={styles.offlinePage}>
+        <View style={[styles.offlinePage, { paddingBottom: 18 + insets.bottom }]}>
           <View style={styles.brandRow}>
             <Image source={require("../assets/icon.png")} style={styles.brandLogo} resizeMode="contain" />
             <View>
