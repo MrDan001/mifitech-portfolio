@@ -54,7 +54,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
     publisher: { '@id': SITE_URL + '/#business' },
     url: canonicalUrl,
     image: new URL(project.image, SITE_URL).toString(),
-    keywords: project.stack.join(', '),
+    keywords: normalizeProjectSlug(project.slug) === 'garrison-market' ? 'inventory management software, stock management app, retail operations software, business operations app, staff permissions, sales workflows, MifiTech' : project.stack.join(', '),
     ...(websiteUrl ? { sameAs: websiteUrl } : {}),
   };
   const breadcrumbSchema = {
@@ -99,6 +99,14 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
         {study && study.flyer && <section className="case-section case-flyer">
           <div><p className="section-label">PROJECT FLYER</p><h2>Share the project.</h2><p>A branded project overview you can save and share.</p><a className="button button-dark" href={study.flyer} download>Download project flyer ↓</a></div>
           <a className="case-flyer-preview" href={study.flyer} target="_blank" rel="noreferrer" aria-label={'Open ' + project.name + ' project flyer'}><img src={study.flyer} alt={project.name + ' promotional flyer'} loading="lazy" /></a>
+        </section>}
+        {canonicalSlug === 'garrison-market' && <section className="case-section">
+          <p className="section-label">RELATED MIFITECH SERVICES</p><h2>Explore inventory and business software development.</h2>
+          <p>Need a stock-control system or a wider operations platform for your team? See how MifiTech approaches these types of builds.</p>
+          <div className="hero-actions">
+            <Link className="button button-dark" href="/inventory-management-software">Inventory management software</Link>
+            <Link className="button button-light" href="/business-management-software">Business management software</Link>
+          </div>
         </section>}
         <section className="case-section case-cta"><div><p className="section-label">YOUR NEXT BUILD</p><h2>Have a project in mind?</h2></div><div className="hero-actions"><a className="button button-dark" href="/#contact">Start a conversation</a></div></section>
       </main>
