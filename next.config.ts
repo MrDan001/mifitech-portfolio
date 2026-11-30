@@ -4,7 +4,15 @@ import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
-    return [{ source: '/mifitech-android.apk', destination: '/mifitech.apk', permanent: false }];
+    return [
+      // Consolidate the original service URLs onto the current primary service pages.
+      { source: '/services/web-design', destination: '/website-design', permanent: true },
+      { source: '/services/ecommerce-development', destination: '/ecommerce-website-development', permanent: true },
+      { source: '/services/custom-web-applications', destination: '/web-application-development', permanent: true },
+      { source: '/services/business-software', destination: '/business-management-software', permanent: true },
+      { source: '/services/seo-growth', destination: '/seo-services', permanent: true },
+      { source: '/mifitech-android.apk', destination: '/mifitech.apk', permanent: false },
+    ];
   },
 };
 
