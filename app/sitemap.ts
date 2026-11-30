@@ -24,8 +24,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   const paths = Array.from(new Set([
     '', '/about', '/download', '/privacy', '/services/web-design', '/services/ecommerce-development', '/services/custom-web-applications', '/services/business-software', '/services/seo-growth', '/services/website-care', '/how-to-build-a-website-in-nigeria', '/website-design-cost-nigeria', '/choose-website-design-company-nigeria',
-    '/website-design-nigeria', '/ecommerce-website-development-nigeria',
-    '/custom-web-application-development-nigeria', '/business-management-software-nigeria',
+    '/website-design-nigeria', '/ecommerce-website-development-nigeria', '/ecommerce-website-development',
+    '/web-application-development', '/custom-web-application-development-nigeria', '/business-management-software-nigeria',
     ...solutionPaths,
     '/blog',
     ...blogPosts.map((post) => '/blog/' + post.slug),
