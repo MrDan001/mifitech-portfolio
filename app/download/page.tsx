@@ -106,6 +106,7 @@ export default function DownloadPage() {
           .brand-copy { margin-top: 13px; font-size: 14px; }
           .platform-note { margin-top: 26px; padding-top: 18px; }
           .download-panel { padding: 30px 25px 32px; }
+          .page-footer { margin-top: 22px; }
           .download-panel h2 { font-size: 30px; }
         }
         @media (prefers-reduced-motion: reduce) { .download-button { transition: none; } .download-button:hover { transform: none; } }
