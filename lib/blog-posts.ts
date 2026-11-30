@@ -252,6 +252,59 @@ export const blogPosts: BlogPost[] = [
     ]
   }
 
+  ,
+  {
+    slug: 'website-vs-web-application-what-businesses-need',
+    title: 'Website vs web application: what does your business actually need?',
+    description: 'Understand the difference between a business website and a web application, with examples, decision points and practical guidance for choosing the right digital solution.',
+    category: 'Digital strategy',
+    publishedAt: '2026-11-30',
+    updatedAt: '2026-11-30',
+    readTime: '7 min read',
+    intro: 'A business website and a web application can both run in a browser, but they solve different problems. A website mainly helps people discover, understand and contact a business. A web application lets users sign in, work with information or complete tasks through an interactive system. Some projects need one; others benefit from combining both.',
+    sections: [
+      { heading: 'What a business website is designed to do', paragraphs: [
+        'A business website presents information to visitors. It commonly includes pages about the company, its services, products, location, portfolio, pricing approach and contact options. Its job is to help the right people understand the offer and take a next step such as making an enquiry, booking a call or purchasing a product.',
+        'A website may include forms, a blog, a catalogue or a checkout. Those features do not automatically make the whole project a custom web application. The important question is whether visitors mainly consume information or need to use a system that manages individual accounts, records and workflows.'
+      ]},
+      { heading: 'What a web application does differently', paragraphs: [
+        'A web application provides interactive functionality around users, data and tasks. People may sign in, see information specific to their account, create or update records, manage bookings, approve requests or monitor activity. The system usually has application logic and a database behind the interface.',
+        'Examples include customer portals, staff dashboards, booking platforms, inventory systems, project workspaces and internal business tools. Access rules matter because different users may need different permissions and views.'
+      ]},
+      { heading: 'Examples: which type of project fits?', paragraphs: [
+        'A service business that needs to explain its packages, show completed work and receive enquiries may need a well-structured website. A retailer that wants to display products and accept orders may need an ecommerce website with store-management features.',
+        'A company that needs staff to record stock movements, track expenses and review operational reports may need a web application. A membership organisation that gives each member a private account and access to their own records may need a portal. These examples can overlap, so define the required tasks before choosing the technology.'
+      ], bullets: [
+        'Business website: service information, company profile, portfolio, FAQs and enquiry forms.',
+        'Ecommerce website: product catalogue, cart, checkout, payment and order management.',
+        'Web application: sign-in, user-specific records, dashboards, permissions and workflows.',
+        'Combined platform: public marketing pages connected to a private customer or staff application.'
+      ]},
+      { heading: 'Questions to help choose the right solution', paragraphs: [
+        'Start with the people who will use the project and what they need to accomplish. Will most visitors read information and contact the business, or will users return regularly to complete tasks and manage records? Does each user need a private account? Must the system remember changes and show different information to different roles?',
+        'Also consider integrations, data sensitivity, reporting, expected usage and who will maintain the solution. These requirements influence the architecture, testing and ongoing operating costs.'
+      ]},
+      { heading: 'Avoid building more than the business needs', paragraphs: [
+        'A custom application is not automatically better than an established product. If a hosted booking service, ecommerce platform or business tool already handles the required process, configuring it may be faster and simpler. Compare limitations, subscription costs, data access, integrations and support before deciding.',
+        'Custom development is worth evaluating when important workflows do not fit existing products, systems need to work together in a specific way or manual workarounds have become costly. Start with the smallest useful scope and validate it with the people who will use it.'
+      ]},
+      { heading: 'Sometimes the best answer is both', paragraphs: [
+        'A public website can explain a service and attract visitors, while a connected application handles what happens after someone becomes a customer. For example, a training company might use public pages to describe courses and a private portal for enrolment, learning materials and progress. A service company might use its website for enquiries and a secure workspace for clients to track jobs.',
+        'When both parts are needed, plan the customer journey and the shared data carefully. Make it clear which pages are public, which actions require an account and how information moves between the website and application.'
+      ]},
+      { heading: 'How MifiTech can help scope the project', paragraphs: [
+        'MifiTech designs and develops business websites, ecommerce experiences and custom web applications. The right recommendation depends on the outcome you need, the people involved and the tasks the digital product must support.',
+        'If you are unsure which direction to take, describe what customers or staff should be able to do. MifiTech can help turn that workflow into a practical project scope before development begins.'
+      ]}
+    ],
+    related: [
+      { label: 'Custom web application development', href: '/custom-web-application-development-nigeria', description: 'Explore portals, dashboards and browser-based business systems.' },
+      { label: 'Website design and development', href: '/website-design-nigeria', description: 'Explore business websites designed to inform visitors and generate enquiries.' },
+      { label: 'E-commerce website development', href: '/ecommerce-website-development-nigeria', description: 'Plan an online store with catalogue, checkout and order workflows.' },
+      { label: 'Discuss your digital project', href: '/#contact', description: 'Explain what your customers or team need to accomplish.' }
+    ]
+  }
+
 ];
 
 export function getBlogPost(slug: string) {
