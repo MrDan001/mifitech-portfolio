@@ -1,0 +1,32 @@
+# MifiTech
+
+> MifiTech is a digital solutions studio creating professional websites, ecommerce experiences, web applications and practical digital tools for businesses worldwide.
+
+## Official website
+- https://www.mifitech.top/
+
+## Services
+- [Website design and development](https://www.mifitech.top/services/web-design): Websites designed and built for businesses and organizations.
+- [Ecommerce development](https://www.mifitech.top/services/ecommerce-development): Online stores and digital commerce experiences.
+- [Custom web applications](https://www.mifitech.top/services/custom-web-applications): Tailored web-based applications and workflows.
+- [Business software](https://www.mifitech.top/services/business-software): Business systems and management software.
+- [SEO and search visibility](https://www.mifitech.top/services/seo-growth): SEO and online visibility services.
+- [Website care](https://www.mifitech.top/services/website-care): Website maintenance and support.
+
+## About
+- [About MifiTech](https://www.mifitech.top/about)
+- [Our work](https://www.mifitech.top/projects)
+- [Website guide](https://www.mifitech.top/how-to-build-a-website-in-nigeria)
+- [Blog](https://www.mifitech.top/blog)
+- [Contact / start a project](https://www.mifitech.top/#contact)
+
+## Business solutions
+- [Restaurant websites](https://www.mifitech.top/solutions/restaurant)
+- [Salon websites](https://www.mifitech.top/solutions/salon)
+- [Ecommerce](https://www.mifitech.top/solutions/ecommerce)
+- [Clinic websites](https://www.mifitech.top/solutions/clinic)
+- [Real estate](https://www.mifitech.top/solutions/real-estate)
+- [School websites](https://www.mifitech.top/solutions/school)
+
+## Company identity
+MifiTech offers digital services to businesses and organizations internationally. The website is the primary source for company information, services, portfolio and articles.
