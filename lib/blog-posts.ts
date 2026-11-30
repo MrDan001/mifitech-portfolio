@@ -94,6 +94,56 @@ export const blogPosts: BlogPost[] = [
       { label: 'Discuss your online store', href: '/#contact', description: 'Tell MifiTech about your products and workflow.' }
     ]
   }
+  ,
+  {
+    slug: 'when-your-business-needs-custom-software',
+    title: 'When does a business need custom software instead of spreadsheets?',
+    description: 'Learn the signs that spreadsheets and disconnected apps are holding a business back, what custom business software can solve, and how to plan a useful first version.',
+    category: 'Business software',
+    publishedAt: '2026-11-30',
+    updatedAt: '2026-11-30',
+    readTime: '8 min read',
+    intro: 'Spreadsheets are useful tools, especially when a business is starting out. But as orders, stock, customers and staff activity increase, information can become scattered across files and messaging apps. The right time to consider custom software is when the way information is managed starts creating avoidable work, errors or blind spots.',
+    sections: [
+      { heading: 'Signs your current tools are no longer enough', paragraphs: [
+        'A growing business may have several people updating separate spreadsheets, copying the same information into different systems or relying on one person to explain how a process works. This makes it difficult to know which record is current and who changed it.',
+        'Other warning signs include repeated stock-count differences, missed follow-ups, slow reporting, unclear responsibility for tasks and difficulty reviewing activity across branches or teams. These are workflow problems, not simply a reason to buy more software.'
+      ], bullets: [
+        'The same customer, order or product information is entered more than once.',
+        'Staff cannot easily see the latest status of an order, payment or stock movement.',
+        'Owners spend too much time collecting updates before making routine decisions.',
+        'Important processes depend on one person remembering undocumented steps.',
+        'Access to sensitive records is difficult to control consistently.'
+      ]},
+      { heading: 'What custom business software can bring together', paragraphs: [
+        'A tailored system can connect the records and actions that belong to one business process. Depending on the operation, this might include sales, inventory, purchasing, customer records, staff accounts, expenses, bookings, approvals and management reports.',
+        'The value is not the number of modules. It is whether the system gives each person the right information and a clear way to complete their work. A small, well-designed workflow can be more useful than a large platform full of features nobody uses.'
+      ]},
+      { heading: 'Custom software or an off-the-shelf product?', paragraphs: [
+        'Off-the-shelf software is often the sensible starting point when it already supports the process, integrations and level of control a business needs. It may be faster to adopt and less expensive to maintain than commissioning a new system.',
+        'Custom development becomes worth exploring when important workflows do not fit available products, the business needs specific integrations or permissions, or the cost and limitations of workarounds have become significant. Compare the full cost of setup, subscriptions, training, data migration, support and future changes—not only the initial price.'
+      ]},
+      { heading: 'Plan the first version around one real workflow', paragraphs: [
+        'Start by describing one process from beginning to end. For example, explain how a sale is recorded, how stock changes, who handles a return and what the owner needs to see at the end of the day. Identify the people involved, the information they need and the decisions they make.',
+        'Then define a first release that solves the most expensive or frequent problem. Agree user roles, data fields, reports, integrations, security requirements and what is deliberately outside the first scope. This keeps the project testable and makes future improvements easier to prioritise.'
+      ]},
+      { heading: 'Do not overlook data, access and support', paragraphs: [
+        'Business software often contains customer, financial or operational information. Plan who can view, add, edit or export each type of record. Use individual accounts, appropriate permissions, reliable backups and a clear process for removing access when someone leaves the organisation.',
+        'Also decide who owns the data, how it can be exported, who maintains the system and how problems will be reported. A useful handover should cover access, important workflows and ongoing operating costs.'
+      ]},
+      { heading: 'How MifiTech approaches business software projects', paragraphs: [
+        'MifiTech plans custom web applications and business software around the workflows a business needs to improve. That can include connected inventory, sales, staff roles, customer records and reporting, with the first release scoped around the most important operational needs.',
+        'For a practical example, explore the Garrison Market project, which focuses on inventory and day-to-day business operations. If spreadsheets or disconnected tools are slowing your team down, describe the process you want to improve and start a conversation with MifiTech.'
+      ]}
+    ],
+    related: [
+      { label: 'Business management software', href: '/business-management-software-nigeria', description: 'Explore software for sales, inventory, customers, staff and reporting.' },
+      { label: 'Custom web application development', href: '/custom-web-application-development-nigeria', description: 'See how tailored browser-based systems are planned and built.' },
+      { label: 'Garrison Market case study', href: '/projects/garrison-market', description: 'Explore an inventory and business operations product.' },
+      { label: 'Discuss a software project', href: '/#contact', description: 'Tell MifiTech about the workflow you want to improve.' }
+    ]
+  }
+
 ];
 
 export function getBlogPost(slug: string) {
