@@ -56,7 +56,7 @@ export default async function Home() {
           <div className="mh-wrap">
             <div className="mh-copy">
               <h1>Your business, open on every phone.</h1>
-              <p className="mh-lead">We build websites and online stores that help customers find you, trust you and message you, designed for the way people in Nigeria browse: on their phones.</p>
+              <p className="mh-lead">MifiTech designs and builds business websites, online stores and custom digital products for organisations in Nigeria and around the world — with clear customer journeys and experiences that work beautifully on phones.</p>
               <div className="mh-cta">
                 <a className="mh-btn mh-btn-lime" href={whatsappLink(WA_MESSAGE)} target="_blank" rel="noreferrer">Get a quote on WhatsApp</a>
                 <a className="mh-btn mh-btn-line" href="#demos">See website demos</a>
@@ -116,11 +116,11 @@ export default async function Home() {
                 {content.services.map((service, index) => <li key={service.name + index}><h3>{service.name}</h3><p>{service.body}</p></li>)}
               </ul>
               <p className="mh-service-detail-links">
-                <Link href="/services/web-design">Website design & development <span aria-hidden="true">↗</span></Link>
-                <Link href="/services/ecommerce-development">E-commerce development <span aria-hidden="true">↗</span></Link>
-                <Link href="/services/custom-web-applications">Custom web applications <span aria-hidden="true">↗</span></Link>
+                <Link href="/website-design">Website design & development <span aria-hidden="true">↗</span></Link>
+                <Link href="/ecommerce-website-development">E-commerce development <span aria-hidden="true">↗</span></Link>
+                <Link href="/web-application-development">Custom web applications <span aria-hidden="true">↗</span></Link>
                 <Link href="/services/business-software">Business management software <span aria-hidden="true">↗</span></Link>
-                <Link href="/services/seo-growth">SEO &amp; search visibility <span aria-hidden="true">↗</span></Link>
+                <Link href="/seo-services">SEO &amp; search visibility <span aria-hidden="true">↗</span></Link>
                 <Link href="/services/website-care">Website maintenance &amp; support <span aria-hidden="true">↗</span></Link>
               </p>
               <p className="mh-demo-note">Looking for a local provider? <Link href="/website-design-nigeria">Explore our website design services in Nigeria</Link>.</p>
