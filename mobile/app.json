@@ -2,7 +2,7 @@
   "expo": {
     "name": "MifiTech",
     "slug": "mifi-tech",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "scheme": "mifitech",
     "userInterfaceStyle": "light",
@@ -11,7 +11,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#fbf6ee"
+      "backgroundColor": "#FBF6EE"
     },
     "ios": {
       "supportsTablet": true,
@@ -24,7 +24,8 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "monochromeImage": "./assets/adaptive-icon-monochrome.png",
         "backgroundColor": "#FBF6EE"
-      }
+      },
+      "versionCode": 2
     },
     "plugins": [
       "expo-router",
