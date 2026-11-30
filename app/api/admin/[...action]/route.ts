@@ -40,6 +40,14 @@ function cleanProposalFields(input: Record<string, unknown>): { error: string } 
 }
 
 const HUNT_PREFIX = 'hunt_prospect_';
+const HUNT_GONE_PREFIX = 'hunt_gone_'; // marks a deleted prospect's listing so searches never bring it back
+const LEAD_NOTE_PREFIX = 'lead_note_'; // private notes and follow-up date for one enquiry
+const ID_RE = /^[0-9a-f-]{36}$/i;
+const validDate = (value: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const d = new Date(value + 'T00:00:00Z');
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+};
 type HuntRow = { key: string; value: Record<string, any> };
 async function huntRows(): Promise<HuntRow[]> {
   const rows = await db<HuntRow[]>('site_settings?key=like.' + HUNT_PREFIX + '*&select=key,value&limit=1000');
@@ -49,6 +57,12 @@ async function saveHuntRow(id: string, value: Record<string, any>) {
   await db('site_settings?on_conflict=key', {
     method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
     body: JSON.stringify({ key: HUNT_PREFIX + id, value, updated_at: new Date().toISOString() }),
+  });
+}
+async function saveHuntGone(placeId: string) {
+  await db('site_settings?on_conflict=key', {
+    method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify({ key: HUNT_GONE_PREFIX + placeId, value: { removedAt: new Date().toISOString() }, updated_at: new Date().toISOString() }),
   });
 }
 async function findPublicEmail(name: string, address: string) {
@@ -181,6 +195,8 @@ export async function POST(req: Request, ctx: Ctx) {
       }
       const existing = await huntRows();
       const known = new Set(existing.map((row) => String(row.value.googlePlaceId || '')));
+      const gone = await db<Array<{ key: string }>>('site_settings?key=like.' + HUNT_GONE_PREFIX + '*&select=key&limit=5000');
+      for (const row of gone) known.add(row.key.slice(HUNT_GONE_PREFIX.length));
       const places = allPlaces.filter((place: any) => place.id && !place.websiteUri && place.businessStatus !== 'CLOSED_PERMANENTLY' && !known.has(place.id)).slice(0, 15);
       if (!places.length) return NextResponse.json({ prospects: [], message: 'No new listings without a website link were found for this search. Try another city or category.' });
       const batchId = randomUUID();
@@ -399,7 +415,15 @@ export async function GET(_req: Request, ctx: Ctx) {
       return NextResponse.json({ prospects });
     }
     if (route === 'testimonials') return NextResponse.json({ testimonials: await getTestimonials() });
-    if (route === 'leads') return NextResponse.json({ leads: await db('leads?select=*&order=created_at.desc') });
+    if (route === 'leads') {
+      const leads = await db<Array<Record<string, any>>>('leads?select=*&order=created_at.desc');
+      const notes: Record<string, { notes?: string; followUp?: string }> = {};
+      try {
+        const rows = await db<Array<{ key: string; value: { notes?: string; followUp?: string } }>>('site_settings?key=like.' + LEAD_NOTE_PREFIX + '*&select=key,value&limit=5000');
+        for (const row of rows) notes[row.key.slice(LEAD_NOTE_PREFIX.length)] = row.value || {};
+      } catch { /* enquiries still load without their notes */ }
+      return NextResponse.json({ leads: leads.map((lead) => ({ ...lead, notes: notes[lead.id]?.notes || '', follow_up: notes[lead.id]?.followUp || '' })) });
+    }
     if (route === 'proposals') return NextResponse.json({ proposals: await db('proposals?select=*&order=created_at.desc') });
     if (route === 'seo') {
       const rows = await db<Array<{ value: object }>>('site_settings?key=eq.seo&select=value&limit=1');
@@ -432,6 +456,18 @@ export async function DELETE(req: Request, ctx: Ctx) {
     }
     if (route === 'leads' && body.id) {
       await db('leads?id=eq.' + encodeURIComponent(String(body.id)), { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+      await db('site_settings?key=eq.' + LEAD_NOTE_PREFIX + encodeURIComponent(String(body.id)), { method: 'DELETE', headers: { Prefer: 'return=minimal' } }).catch(() => undefined);
+      return NextResponse.json({ ok: true });
+    }
+    if (route === 'hunt/prospects' && body.id) {
+      const id = String(body.id);
+      const rows = await db<Array<{ value: Record<string, any> }>>('site_settings?key=eq.' + encodeURIComponent(HUNT_PREFIX + id) + '&select=value&limit=1');
+      const prospect = rows[0]?.value;
+      if (!prospect) return NextResponse.json({ error: 'Prospect not found.' }, { status: 404 });
+      if (prospect.status === 'sent') return NextResponse.json({ error: 'Emailed prospects are kept so HUNT never emails the same business twice.' }, { status: 409 });
+      const placeId = String(prospect.googlePlaceId || '');
+      if (placeId) await saveHuntGone(placeId);
+      await db('site_settings?key=eq.' + encodeURIComponent(HUNT_PREFIX + id), { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
       return NextResponse.json({ ok: true });
     }
     if (route === 'proposals' && body.id) {
@@ -494,6 +530,25 @@ export async function PATCH(req: Request, ctx: Ctx) {
       if (['whatsapp_sent','skipped'].includes(String(body.status || ''))) next.status = body.status;
       await saveHuntRow(id, next);
       return NextResponse.json({ ok: true });
+    }
+    if (route === 'leads' && body.id && (body.notes !== undefined || body.followUp !== undefined)) {
+      const id = String(body.id);
+      if (!ID_RE.test(id)) return NextResponse.json({ error: 'Invalid enquiry.' }, { status: 400 });
+      const notes = String(body.notes ?? '').trim();
+      const followUp = String(body.followUp ?? '').trim();
+      if (notes.length > 4000) return NextResponse.json({ error: 'Notes can be up to 4,000 characters.' }, { status: 400 });
+      if (followUp && !validDate(followUp)) return NextResponse.json({ error: 'Choose a valid follow-up date.' }, { status: 400 });
+      const exists = await db<Array<{ id: string }>>('leads?id=eq.' + id + '&select=id&limit=1');
+      if (!exists[0]) return NextResponse.json({ error: 'Enquiry not found.' }, { status: 404 });
+      if (!notes && !followUp) {
+        await db('site_settings?key=eq.' + LEAD_NOTE_PREFIX + id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+      } else {
+        await db('site_settings?on_conflict=key', {
+          method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify({ key: LEAD_NOTE_PREFIX + id, value: { notes, followUp, updatedAt: new Date().toISOString() }, updated_at: new Date().toISOString() }),
+        });
+      }
+      return NextResponse.json({ ok: true, notes, follow_up: followUp });
     }
     if (route === 'leads' && body.id && leadStatuses.includes(body.status)) {
       await db('leads?id=eq.' + encodeURIComponent(body.id), {

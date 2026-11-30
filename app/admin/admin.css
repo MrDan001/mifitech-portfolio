@@ -43,6 +43,7 @@
 .ad-btn.lime{background:var(--lime);color:#fffefa}.ad-btn.lime:hover{background:#d94f25}
 .ad-btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}.ad-btn.ghost:hover{border-color:var(--ink)}
 .ad-btn.danger{background:#fff;color:var(--danger);border-color:#ecc9c5}.ad-btn.danger:hover{background:#fdf0ee}
+a.ad-btn{color:#fff}a.ad-btn.lime{color:#fffefa}a.ad-btn.ghost{color:var(--ink)}a.ad-btn.danger{color:var(--danger)}
 .ad-btn.sm{padding:7px 11px;font-size:13px;border-radius:9px}
 .ad-btn.icon{padding:8px;border-radius:9px}
 .ad-field{display:grid;gap:6px;align-content:start;font-weight:700;font-size:14px}
@@ -90,7 +91,7 @@
 .ad-badge.new{background:#fde7dd;color:#b4401d}.ad-badge.interested{background:#dbe8ff;color:#1c4bb0}.ad-badge.consultation{background:#ebe0ff;color:#5a2fb0}
 .ad-badge.proposal_sent,.ad-badge.sent{background:#fdecc8;color:#7a4b00}.ad-badge.awaiting_payment{background:#ffe0cc;color:#8a3a00}
 .ad-badge.converted,.ad-badge.paid,.ad-badge.completed,.ad-badge.accepted{background:#d9f3d2;color:#1f5a1c}.ad-badge.lost,.ad-badge.declined{background:#efe7db;color:#68635d}
-.ad-badge.in_progress{background:#dbe8ff;color:#1c4bb0}.ad-badge.draft{background:#f3ece2}
+.ad-badge.due{background:#fde1de;color:#b3261e}.ad-badge.in_progress{background:#dbe8ff;color:#1c4bb0}.ad-badge.draft{background:#f3ece2}
 .ad-chips{display:flex;gap:8px;flex-wrap:wrap}
 .ad-chip{padding:7px 13px;border-radius:99px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:13px;display:inline-flex;gap:7px;align-items:center}
 .ad-chip b{font-weight:700;color:var(--mute)}

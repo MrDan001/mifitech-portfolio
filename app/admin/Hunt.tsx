@@ -148,6 +148,13 @@ export default function Hunt() {
     await loadHistory();
   }
 
+  async function remove(p:Prospect){
+    if(!window.confirm('Delete '+p.name+' from HUNT? It will not be suggested again in future searches.'))return;
+    const r=await fetch('/api/admin/hunt/prospects',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:p.id})});
+    const d=await r.json().catch(()=>({}));if(!r.ok){setMessage(d.error||'Could not delete prospect.');return;}
+    await loadHistory();setMessage(p.name+' was deleted.');
+  }
+
   function waLink(p:Prospect){
     const phone=p.phone.replace(/\D/g,'').replace(/^00/,'');
     const text='Hello '+p.name+' team, I came across your business while researching '+p.industry.toLowerCase()+' businesses in '+(p.city||p.region||p.country)+'. I could not find a dedicated website linked to your public listing, so I wanted to introduce MifiTech. A clear website could help customers understand your services, see what you offer and contact you more easily. Would you be open to a quick, no-obligation conversation?';
@@ -201,7 +208,7 @@ export default function Hunt() {
             <button className="ad-btn ghost sm" onClick={()=>saveContact(p)}><Icon n="check"/>Save edits</button>
             <button className="ad-btn lime sm" disabled={sending===p.id||p.status==='sent'} onClick={()=>sendEmail(p)}><Icon n="mail"/>{sending===p.id?'Sending…':'Send email'}</button>
             {waLink(p)&&<a className="ad-btn sm" href={waLink(p)} target="_blank" rel="noreferrer" onClick={()=>{}}><Icon n="message"/>Open WhatsApp</a>}
-            {p.phone&&p.status!=='whatsapp_sent'&&<button className="ad-btn ghost sm" onClick={()=>markWhatsApp(p)}>Mark WhatsApp sent</button>}{p.status==='new'&&<button className="ad-btn ghost sm" onClick={()=>skip(p)}>Skip prospect</button>}
+            {p.phone&&p.status!=='whatsapp_sent'&&<button className="ad-btn ghost sm" onClick={()=>markWhatsApp(p)}>Mark WhatsApp sent</button>}{p.status==='new'&&<button className="ad-btn ghost sm" onClick={()=>skip(p)}>Skip prospect</button>}{p.status!=='sent'&&<button className="ad-btn danger sm" onClick={()=>remove(p)}><Icon n="trash"/>Delete</button>}
           </div>
         </div>}
       </article>;

@@ -123,6 +123,12 @@ export default function AdminPanel() {
     if (r && r.ok) { notify('Status updated.'); return; }
     notify((r && (await r.json().catch(() => ({}))).error) || 'Update failed.', 'err'); load();
   }
+  async function saveLeadNote(id: string, notes: string, followUp: string) {
+    const r = await fetch('/api/admin/leads', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, notes, followUp }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { notify(d.error || 'Could not save the notes.', 'err'); return false; }
+    setLeads((rows) => rows.map((x) => (x.id === id ? { ...x, notes: d.notes, follow_up: d.follow_up } : x))); notify('Notes saved.'); return true;
+  }
   async function deleteLead(id: string) {
     if (!window.confirm('Delete this enquiry permanently? This cannot be undone.')) return;
     const r = await fetch('/api/admin/leads', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
@@ -193,6 +199,8 @@ export default function AdminPanel() {
 
   const go = (t: string) => { setTab(t); setNavOpen(false); setMoreOpen(false); setSearch(''); setNoticeOpen(false); setUserOpen(false); window.scrollTo({ top: 0 }); };
   const newCount = leads.filter((l) => l.status === 'new').length;
+  const todayStr = new Date().toLocaleDateString('en-CA');
+  const dueCount = leads.filter((l) => l.follow_up && l.follow_up <= todayStr && !['converted', 'lost'].includes(l.status)).length;
   const openCount = proposals.filter((p) => ['sent', 'accepted', 'awaiting_payment', 'in_progress'].includes(p.status)).length;
   const navGroups: Array<{ label: string; items: NavItem[] }> = [
     { label: 'WORKSPACE', items: [
@@ -213,7 +221,7 @@ export default function AdminPanel() {
   const results = search.trim() ? allItems.filter((item) => (item.label + ' ' + item.detail).toLowerCase().includes(search.trim().toLowerCase())) : [];
   const [title, sub] = TITLES[tab];
   const pendingTestimonials = testimonials.filter((item) => item.status === 'pending').length;
-  const attention = newCount + pendingTestimonials + proposals.filter((p) => ['draft', 'sent', 'awaiting_payment'].includes(p.status)).length;
+  const attention = newCount + dueCount + pendingTestimonials + proposals.filter((p) => ['draft', 'sent', 'awaiting_payment'].includes(p.status)).length;
 
   useEffect(() => {
     document.body.style.overflow = moreOpen ? 'hidden' : '';
@@ -254,6 +262,7 @@ export default function AdminPanel() {
               </button>
               {noticeOpen && <div className="apd-pop"><p className="apd-pop-title">Needs your attention</p>
                 <button type="button" onClick={() => go('leads')}><span>New enquiries</span><b>{newCount}</b></button>
+                <button type="button" onClick={() => go('leads')}><span>Follow-ups due</span><b>{dueCount}</b></button>
                 <button type="button" onClick={() => go('proposals')}><span>Open proposals</span><b>{openCount}</b></button>
                 <button type="button" onClick={() => go('testimonials')}><span>Testimonials to review</span><b>{pendingTestimonials}</b></button>
                 <button type="button" onClick={() => go('hunt')}><span>Prospecting workspace</span><b>HUNT</b></button>
@@ -273,7 +282,7 @@ export default function AdminPanel() {
           <div className="ad-page">
             {tab === 'hunt' && <Hunt />}
             {tab === 'overview' && <Overview leads={leads} proposals={proposals} testimonials={testimonials} content={content} seo={seo} loading={loading} go={go} />}
-            {tab === 'leads' && <Leads leads={leads} loading={loading} onStatus={(id, s) => setStatus('leads', id, s)} onDelete={deleteLead} onProposal={(l) => { setDraft(l); go('proposals'); }} notify={notify} />}
+            {tab === 'leads' && <Leads leads={leads} loading={loading} onNote={saveLeadNote} onStatus={(id, s) => setStatus('leads', id, s)} onDelete={deleteLead} onProposal={(l) => { setDraft(l); go('proposals'); }} notify={notify} />}
             {tab === 'testimonials' && <Testimonials items={testimonials} loading={loading} onUpdate={updateTestimonial} onDelete={deleteTestimonial} />}
             {tab === 'proposals' && <Proposals proposals={proposals} loading={loading} draft={draft} onCreate={createProposal} onStatus={(id, s) => setStatus('proposals', id, s)} onUpdate={updateProposal} onDelete={deleteProposal} onSend={sendProposal} notify={notify} />}
             {tab === 'content' && <History dirty={dirty} refreshKey={historyKey} notify={notify} onRestored={(next) => { setContent(next); setSaved(JSON.stringify(next)); }} />}
