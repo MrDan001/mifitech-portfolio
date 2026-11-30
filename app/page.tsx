@@ -119,7 +119,7 @@ export default async function Home() {
                 <Link href="/website-design">Website design & development <span aria-hidden="true">↗</span></Link>
                 <Link href="/ecommerce-website-development">E-commerce development <span aria-hidden="true">↗</span></Link>
                 <Link href="/web-application-development">Custom web applications <span aria-hidden="true">↗</span></Link>
-                <Link href="/services/business-software">Business management software <span aria-hidden="true">↗</span></Link>
+                <Link href="/business-management-software">Business management software <span aria-hidden="true">↗</span></Link>
                 <Link href="/seo-services">SEO &amp; search visibility <span aria-hidden="true">↗</span></Link>
                 <Link href="/services/website-care">Website maintenance &amp; support <span aria-hidden="true">↗</span></Link>
               </p>
