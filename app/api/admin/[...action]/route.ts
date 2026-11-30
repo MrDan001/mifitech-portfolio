@@ -1,7 +1,8 @@
 // Path: app/api/admin/[...action]/route.ts
 import { NextResponse } from 'next/server';
 import { randomBytes, randomUUID } from 'node:crypto';
-import { db, deletePublicImage, isAdmin, listPublicImages, passwordOK, sessionValue, seoDefaults, uploadPublicImage } from '@/lib/backend';
+import { db, deletePublicImage, isAdmin, listPublicImages, loginBlocked, loginFailed, loginSucceeded, passwordStatus, revokeAllSessions, savePassword, sessionValue, seoDefaults, uploadPublicImage, verifyPassword } from '@/lib/backend';
+import { getVersion, listVersions, snapshotContent } from '@/lib/content-history';
 import { defaultSiteContent, getSiteContent, type SiteContent } from '@/lib/site-content';
 import { clear, clientIp, isLimited, record } from '@/lib/rate-limit';
 import { draftToHtml } from '@/lib/outreach-email';
@@ -15,7 +16,7 @@ const proposalStatuses = ['draft', 'sent', 'accepted', 'declined', 'awaiting_pay
 const HUNT_PREFIX = 'hunt_prospect_';
 type HuntRow = { key: string; value: Record<string, any> };
 async function huntRows(): Promise<HuntRow[]> {
-  const rows = await db<HuntRow[]>('site_settings?select=key,value&limit=1000');
+  const rows = await db<HuntRow[]>('site_settings?key=like.' + HUNT_PREFIX + '*&select=key,value&limit=1000');
   return rows.filter((row) => row.key.startsWith(HUNT_PREFIX));
 }
 async function saveHuntRow(id: string, value: Record<string, any>) {
@@ -84,15 +85,18 @@ export async function POST(req: Request, ctx: Ctx) {
       return NextResponse.json({ error: 'Set ADMIN_PASSWORD and ADMIN_SESSION_SECRET.' }, { status: 503 });
     }
     const attemptKey = 'login:' + clientIp(req);
-    if (isLimited(attemptKey, 5, 15 * 60_000)) {
+    const ip = clientIp(req);
+    if (isLimited(attemptKey, 5, 15 * 60_000) || await loginBlocked(ip)) {
       return NextResponse.json({ error: 'Too many sign-in attempts. Please wait 15 minutes and try again.' }, { status: 429 });
     }
-    if (!passwordOK(String(body.password || ''))) {
+    if (!await verifyPassword(String(body.password || ''))) {
       record(attemptKey, 15 * 60_000);
+      await loginFailed(ip);
       await new Promise((resolve) => setTimeout(resolve, 700));
       return NextResponse.json({ error: 'Incorrect password.' }, { status: 401 });
     }
     clear(attemptKey);
+    await loginSucceeded(ip);
     const res = NextResponse.json({ ok: true });
     res.cookies.set('mifi_admin', sessionValue(), {
       httpOnly: true, secure: process.env.NODE_ENV === 'production',
@@ -210,6 +214,38 @@ export async function POST(req: Request, ctx: Ctx) {
       return NextResponse.json({ ok: true, resendId: mailResult.id || null, scheduledFor: slot.at.toISOString() });
     }
 
+    if (route === 'password') {
+      const current = String(body.current || '');
+      const next = String(body.next || '');
+      if (!await verifyPassword(current)) return NextResponse.json({ error: 'The current password is not correct.' }, { status: 403 });
+      if (next.length < 12) return NextResponse.json({ error: 'Use at least 12 characters for the new password.' }, { status: 400 });
+      if (next.length > 200) return NextResponse.json({ error: 'The new password is too long.' }, { status: 400 });
+      if (next === current) return NextResponse.json({ error: 'Choose a password that is different from the current one.' }, { status: 400 });
+      await savePassword(next);
+      await revokeAllSessions();
+      const res = NextResponse.json({ ok: true });
+      res.cookies.set('mifi_admin', sessionValue(), { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 604800 });
+      return res;
+    }
+
+    if (route === 'sessions/revoke') {
+      await revokeAllSessions();
+      const res = NextResponse.json({ ok: true });
+      res.cookies.set('mifi_admin', sessionValue(), { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/', maxAge: 604800 });
+      return res;
+    }
+
+    if (route === 'content/restore') {
+      const version = await getVersion(String(body.id || ''));
+      if (!version || !version.content || typeof version.content !== 'object') return NextResponse.json({ error: 'That saved version could not be found.' }, { status: 404 });
+      await snapshotContent('Before restoring a previous version');
+      await db('site_settings?on_conflict=key', {
+        method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ key: 'content', value: version.content, updated_at: new Date().toISOString() }),
+      });
+      return NextResponse.json({ ok: true, content: await getSiteContent() });
+    }
+
     if (route === 'proposals') {
       if (!body.client_name || !body.client_email || !body.business_name || !body.scope || !body.timeline || Number(body.amount) <= 0) {
         return NextResponse.json({ error: 'Complete all proposal fields and enter a valid amount.' }, { status: 400 });
@@ -282,12 +318,14 @@ export async function POST(req: Request, ctx: Ctx) {
       if (content.demos.some((item) => item.href && !safeUrl(item.href, true))) {
         return NextResponse.json({ error: 'Demo links must be a local path, section anchor or http(s) URL.' }, { status: 400 });
       }
+      let versioned = false;
+      try { versioned = await snapshotContent('Before saving changes', content); } catch { /* history is a bonus; never block a save */ }
       await db('site_settings?on_conflict=key', {
         method: 'POST',
         headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: JSON.stringify({ key: 'content', value: content, updated_at: new Date().toISOString() }),
       });
-      return NextResponse.json({ ok: true });
+      return NextResponse.json({ ok: true, versioned });
     }
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'Database request failed.' }, { status: 503 });
@@ -315,6 +353,8 @@ export async function GET(_req: Request, ctx: Ctx) {
       return NextResponse.json({ settings: { ...seoDefaults, ...(rows[0]?.value || {}) } });
     }
     if (route === 'content') return NextResponse.json({ content: await getSiteContent() });
+    if (route === 'content/versions') return NextResponse.json({ versions: await listVersions() });
+    if (route === 'security') return NextResponse.json(await passwordStatus());
     if (route === 'media') return NextResponse.json({ media: await listPublicImages() });
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'Database unavailable.' }, { status: 503 });

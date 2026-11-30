@@ -9,6 +9,8 @@ import Hunt from './Hunt';
 import Media from './Media';
 import Overview from './Overview';
 import Proposals from './Proposals';
+import History from './History';
+import Security from './Security';
 import Seo from './Seo';
 import Testimonials from './Testimonials';
 import { Icon } from './ui';
@@ -24,6 +26,7 @@ const TITLES: Record<string, [string, string]> = {
   content: ['Website content', 'Edit your pages. Nothing goes live until you save.'],
   media: ['Media library', 'Upload and reuse the images on your website.'],
   seo: ['Search & sharing', 'Control how your site looks on Google and WhatsApp.'],
+  security: ['Security', 'Change your password and sign out other devices.'],
   testimonials: ['Client testimonials', 'Review, approve and manage the ratings clients send to MifiTech.'],
 };
 
@@ -49,6 +52,7 @@ export default function AdminPanel() {
   const [draft, setDraft] = useState<Row | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [noticeOpen, setNoticeOpen] = useState(false);
+  const [historyKey, setHistoryKey] = useState(0);
 
   const notify = useCallback((text: string, tone: 'ok' | 'err' = 'ok') => {
     const id = Date.now() + Math.random();
@@ -90,7 +94,7 @@ export default function AdminPanel() {
       const r = await fetch('/api/admin/content', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) { notify(d.error || 'Could not save website content.', 'err'); return; }
-      setSaved(JSON.stringify(content)); notify('Saved. Refresh your public website to see the changes.');
+      setSaved(JSON.stringify(content)); setHistoryKey((k) => k + 1); notify('Saved. Refresh your public website to see the changes.');
     } catch { notify('Could not reach the website content service.', 'err'); }
     finally { setSavingContent(false); }
   }, [content, notify]);
@@ -182,6 +186,7 @@ export default function AdminPanel() {
       { key: 'content', label: 'Website content', icon: 'edit', detail: 'Edit your pages and sections' },
       { key: 'media', label: 'Media library', icon: 'image', detail: 'Images and uploaded files' },
       { key: 'seo', label: 'Search & sharing', icon: 'globe', detail: 'Google, metadata and social previews' },
+      { key: 'security', label: 'Security', icon: 'lock', detail: 'Password and signed-in devices' },
     ]},
   ];
   const allItems = navGroups.flatMap((g) => g.items);
@@ -251,9 +256,11 @@ export default function AdminPanel() {
             {tab === 'leads' && <Leads leads={leads} loading={loading} onStatus={(id, s) => setStatus('leads', id, s)} onDelete={deleteLead} onProposal={(l) => { setDraft(l); go('proposals'); }} notify={notify} />}
             {tab === 'testimonials' && <Testimonials items={testimonials} loading={loading} onUpdate={updateTestimonial} onDelete={deleteTestimonial} />}
             {tab === 'proposals' && <Proposals proposals={proposals} loading={loading} draft={draft} onCreate={createProposal} onStatus={(id, s) => setStatus('proposals', id, s)} notify={notify} />}
+            {tab === 'content' && <History dirty={dirty} refreshKey={historyKey} notify={notify} onRestored={(next) => { setContent(next); setSaved(JSON.stringify(next)); }} />}
             {tab === 'content' && <Content content={content} setContent={setContent} notify={notify} />}
             {tab === 'media' && <Media media={media} loading={loadingMedia} uploading={uploading} content={content} onRefresh={loadMedia} onUpload={uploadFiles} onDelete={deleteMedia} notify={notify} />}
             {tab === 'seo' && <Seo seo={seo} setSeo={setSeo} saving={savingSeo} onSave={saveSeo} />}
+            {tab === 'security' && <Security notify={notify} />}
           </div>
         </main>
       </div>

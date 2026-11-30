@@ -27,6 +27,7 @@ const ICONS: Record<string, string> = {
   spark: 'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',
   star: 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z',
   x: 'M6 6l12 12M18 6L6 18',
+  lock: 'M6 11h12v9H6zM8 11V8a4 4 0 118 0v3M12 15v2',
 };
 export const Icon = ({ n }: { n: string }) => <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[n] || ICONS.spark} /></svg>;
 

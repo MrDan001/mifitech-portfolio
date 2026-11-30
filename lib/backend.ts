@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomBytes, randomUUID, scryptSync, timingSafeEqual } from 'node:crypto';
 import { cookies } from 'next/headers';
 import { SITE_URL } from './contact';
 
@@ -24,16 +24,73 @@ export async function db<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 const secret = () => process.env.ADMIN_SESSION_SECRET || '';
 const sign = (v: string) => createHmac('sha256', secret()).update(v).digest('hex');
+const SESSION_SECONDS = 604800;
 
-export function passwordOK(v: string) {
+async function getSetting<T>(settingKey: string): Promise<T | null> {
+  const rows = await db<Array<{ value: T }>>('site_settings?key=eq.' + encodeURIComponent(settingKey) + '&select=value&limit=1');
+  return rows[0]?.value ?? null;
+}
+async function putSetting(settingKey: string, value: unknown) {
+  await db('site_settings?on_conflict=key', {
+    method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+    body: JSON.stringify({ key: settingKey, value, updated_at: new Date().toISOString() }),
+  });
+}
+
+// ---- Password: a hash saved from the admin Security tab wins; otherwise ADMIN_PASSWORD is used.
+type StoredPassword = { salt: string; hash: string; changedAt: string };
+const PASSWORD_KEY = 'admin_password';
+const hashPassword = (password: string, salt: string) => scryptSync(password, salt, 64).toString('hex');
+
+async function storedPassword(): Promise<StoredPassword | null> {
+  try {
+    const value = await getSetting<StoredPassword>(PASSWORD_KEY);
+    return value && value.salt && value.hash ? value : null;
+  } catch { return null; }
+}
+
+export async function verifyPassword(attempt: string) {
+  const saved = await storedPassword();
+  if (saved) {
+    const a = Buffer.from(hashPassword(attempt, saved.salt), 'hex'), b = Buffer.from(saved.hash, 'hex');
+    return a.length === b.length && timingSafeEqual(a, b);
+  }
   const p = process.env.ADMIN_PASSWORD || '';
-  const a = Buffer.from(v), b = Buffer.from(p);
+  const a = Buffer.from(attempt), b = Buffer.from(p);
   return !!p && a.length === b.length && timingSafeEqual(a, b);
 }
 
+export async function passwordStatus() {
+  const saved = await storedPassword();
+  return { source: saved ? 'database' : 'environment', changedAt: saved?.changedAt || null };
+}
+
+export async function savePassword(next: string) {
+  const salt = randomBytes(16).toString('hex');
+  await putSetting(PASSWORD_KEY, { salt, hash: hashPassword(next, salt), changedAt: new Date().toISOString() });
+}
+
+// ---- Sessions: a cookie is "exp.signature"; it was issued at exp minus seven days.
 export function sessionValue() {
-  const exp = String(Math.floor(Date.now() / 1000) + 604800);
+  const exp = String(Math.floor(Date.now() / 1000) + SESSION_SECONDS);
   return exp + '.' + sign(exp);
+}
+
+const SESSIONS_KEY = 'admin_sessions';
+let validAfterCache = { at: 0, value: 0 };
+async function sessionsValidAfter() {
+  if (Date.now() - validAfterCache.at < 10_000) return validAfterCache.value;
+  let value = 0;
+  try { value = Number((await getSetting<{ validAfter?: number }>(SESSIONS_KEY))?.validAfter) || 0; } catch { value = 0; }
+  validAfterCache = { at: Date.now(), value };
+  return value;
+}
+
+/** Signs out every device. The caller should then set a fresh cookie with sessionValue(). */
+export async function revokeAllSessions() {
+  const validAfter = Math.floor(Date.now() / 1000);
+  await putSetting(SESSIONS_KEY, { validAfter });
+  validAfterCache = { at: Date.now(), value: validAfter };
 }
 
 export async function isAdmin() {
@@ -42,7 +99,46 @@ export async function isAdmin() {
   const [exp, sig] = value.split('.');
   if (!exp || Number(exp) < Math.floor(Date.now() / 1000)) return false;
   const a = Buffer.from(sig || ''), b = Buffer.from(sign(exp));
-  return a.length === b.length && timingSafeEqual(a, b);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return false;
+  return Number(exp) - SESSION_SECONDS >= await sessionsValidAfter();
+}
+
+// ---- Login attempts are counted in the database so the limit holds across servers.
+const GUARD_KEY = 'login_guard';
+const GUARD_MAX = 5;
+const GUARD_WINDOW = 15 * 60_000;
+const guardId = (ip: string) => createHash('sha256').update(ip + '|' + secret()).digest('hex').slice(0, 16);
+type Guard = Record<string, number[]>;
+
+async function readGuard(): Promise<Guard> {
+  const now = Date.now();
+  const raw = (await getSetting<Guard>(GUARD_KEY)) || {};
+  const out: Guard = {};
+  for (const [id, list] of Object.entries(raw)) {
+    const fresh = Array.isArray(list) ? list.filter((t) => now - t < GUARD_WINDOW) : [];
+    if (fresh.length) out[id] = fresh;
+  }
+  return out;
+}
+
+export async function loginBlocked(ip: string) {
+  try { return (await readGuard())[guardId(ip)]?.length >= GUARD_MAX; } catch { return false; }
+}
+export async function loginFailed(ip: string) {
+  try {
+    const guard = await readGuard();
+    const id = guardId(ip);
+    guard[id] = [...(guard[id] || []), Date.now()];
+    const ids = Object.keys(guard);
+    if (ids.length > 200) for (const old of ids.slice(0, ids.length - 200)) delete guard[old];
+    await putSetting(GUARD_KEY, guard);
+  } catch { /* the in-memory limiter still applies */ }
+}
+export async function loginSucceeded(ip: string) {
+  try {
+    const guard = await readGuard();
+    if (guard[guardId(ip)]) { delete guard[guardId(ip)]; await putSetting(GUARD_KEY, guard); }
+  } catch { /* nothing to clear */ }
 }
 
 export const seoDefaults = {
