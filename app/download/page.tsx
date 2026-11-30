@@ -76,7 +76,7 @@ export default function DownloadPage() {
         .platform-note strong, .platform-note small { display: block; }
         .platform-note strong { font-size: 13px; }
         .platform-note small { margin-top: 4px; color: #a8a29b; font-size: 12px; }
-        .download-panel { padding: clamp(30px, 4.5vw, 58px); }
+        .download-panel { padding: clamp(30px, 4.5vw, 58px); padding-bottom: 34px; }
         .panel-heading { display: flex; align-items: center; justify-content: space-between; }
         .small-label { color: #d94f25; }
         .version-pill { padding: 7px 11px; border-radius: 99px; background: #fde7dd; color: #b4401d; font-size: 12px; font-weight: 800; }
@@ -94,7 +94,7 @@ export default function DownloadPage() {
         .install-guide li > span { display: grid; flex: 0 0 27px; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: #fde7dd; color: #b4401d; font-size: 12px; font-weight: 800; }
         .install-guide li p { margin: 2px 0 0; color: #68635d; font-size: 13px; line-height: 1.6; }
         .security-note { margin: 25px 0 0; color: #8a847d; font-size: 11px; line-height: 1.6; }
-        .page-footer { margin: 22px 0 0; color: #777; text-align: center; font-size: 12px; }
+        .page-footer { margin: 10px 0 0; color: #777; text-align: center; font-size: 12px; }
         .page-footer span { margin: 0 5px; }
         @media (max-width: 760px) {
           .download-page { padding: 25px 15px 22px; }
