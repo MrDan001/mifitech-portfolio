@@ -3,7 +3,7 @@ import ServiceLandingPage, { type ServicePageContent } from '../components/Servi
 import { SITE_URL } from '@/lib/contact';
 
 export const metadata: Metadata = {
-  title: 'SEO Services & Search Visibility | MifiTech',
+  title: 'SEO Services & Search Visibility',
   description: 'MifiTech helps businesses strengthen technical SEO, useful website content, site structure and search visibility for customers in relevant markets worldwide.',
   alternates: { canonical: '/seo-services' },
   openGraph: { title: 'SEO Services & Search Visibility | MifiTech', description: 'Build a stronger search foundation with technical improvements, useful content and clear site architecture.', type: 'website' },
