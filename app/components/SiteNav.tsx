@@ -12,6 +12,7 @@ const defaultLinks: NavItem[] = [
   { label: 'E-commerce', href: '/ecommerce-website-development' },
   { label: 'Web applications', href: '/web-application-development' },
   { label: 'Business software', href: '/business-management-software' },
+  { label: 'Inventory software', href: '/inventory-management-software' },
   { label: 'SEO services', href: '/seo-services' },
   { label: 'Demo studio', href: '/#demos' },
   { label: 'Our work', href: '/#work' },
