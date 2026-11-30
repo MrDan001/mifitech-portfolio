@@ -9,10 +9,17 @@ export default function WhatsAppButton({ message }: { message: string }) {
   const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
-    const footer = document.querySelector('.mifi-site-footer');
-    if (!footer) return;
-    const observer = new IntersectionObserver(([entry]) => setFooterVisible(entry.isIntersecting), { rootMargin: '0px 0px 140px 0px', threshold: 0 });
-    observer.observe(footer);
+    const targets = Array.from(document.querySelectorAll('.mifi-site-footer, #contact'));
+    if (targets.length === 0) return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setFooterVisible(visible.size > 0);
+    }, { rootMargin: '0px 0px 140px 0px', threshold: 0 });
+    targets.forEach((target) => observer.observe(target));
     return () => observer.disconnect();
   }, []);
 

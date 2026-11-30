@@ -311,3 +311,16 @@
 .mh .mh-offer-card a{margin-top:auto;padding-top:22px;color:#c94a2b;font-size:13px;font-weight:800;text-decoration:none}
 .mh .mh-offer-card a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){.mh .mh-offer{padding-top:54px;padding-bottom:54px}.mh .mh-offer-grid{grid-template-columns:1fr}.mh .mh-offer-card{min-height:0;padding:22px}.mh .mh-offer-card a{padding-top:16px}}
+
+/* Hero note, demo card titles, mid-page call to action */
+.mh .mh-cta-note{margin:14px 0 0;color:#68635d;font-size:14px}
+.mh .mh-demo h3{color:#fffefa}
+.mh .mh-demo span{color:#fffefa}
+.mh .mh-band{background:#171819;color:#fffefa;padding:56px 0}
+.mh .mh-band .mh-wrap{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.mh .mh-band h2{margin:0;color:#fffefa;font-size:clamp(26px,3.2vw,38px);line-height:1.1;letter-spacing:-.03em}
+.mh .mh-band p{max-width:520px;margin:12px 0 0;color:#c9c2ba;font-size:16px;line-height:1.7}
+.mh .mh-band-actions{display:flex;flex-wrap:wrap;gap:12px}
+.mh .mh-band .mh-btn-line{border-color:#ffffff66;color:#fffefa}
+.mh .mh-band .mh-btn-line:hover{background:#fffefa;color:#171819;border-color:#fffefa}
+@media(max-width:700px){.mh .mh-band{padding:44px 0}.mh .mh-band-actions{width:100%}.mh .mh-band-actions .mh-btn{width:100%;text-align:center}}

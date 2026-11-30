@@ -33,6 +33,7 @@ export default function SiteFooter({ items = defaultLinks, tagline = 'Websites, 
           <p className="mifi-footer-label">EXPLORE MIFITECH</p>
           <nav aria-label="Footer navigation">
             {links.map((item, index) => <Link href={item.href} key={item.href + index}>{item.label}</Link>)}
+            <Link href="/download">Android app</Link>
           </nav>
         </div>
         <div className="mifi-footer-action">

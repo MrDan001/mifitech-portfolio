@@ -22,12 +22,12 @@ export const metadata: Metadata = {
 const VISIBLE_DEMOS = 6;
 const WA_MESSAGE = 'Hello MifiTech, I would like to discuss a website for my business.';
 const INDUSTRY_SOLUTIONS = [
-  { label: 'Restaurant website development', href: '/solutions/restaurant' },
-  { label: 'Salon website design', href: '/solutions/salon' },
-  { label: 'E-commerce website development', href: '/solutions/ecommerce' },
-  { label: 'Clinic website development', href: '/solutions/clinic' },
-  { label: 'Real estate website development', href: '/solutions/real-estate' },
-  { label: 'School website development', href: '/solutions/school' },
+  { label: 'Restaurants', title: 'Restaurant website development', href: '/solutions/restaurant' },
+  { label: 'Salons', title: 'Salon website design', href: '/solutions/salon' },
+  { label: 'Online stores', title: 'E-commerce website development', href: '/solutions/ecommerce' },
+  { label: 'Clinics', title: 'Clinic website development', href: '/solutions/clinic' },
+  { label: 'Real estate', title: 'Real estate website development', href: '/solutions/real-estate' },
+  { label: 'Schools', title: 'School website development', href: '/solutions/school' },
 ];
 
 export default async function Home() {
@@ -56,12 +56,12 @@ export default async function Home() {
           <div className="mh-wrap">
             <div className="mh-copy">
               <h1>Your business, open on every phone.</h1>
-              <p className="mh-lead">We build customer-facing websites, online stores, booking and enquiry systems, and custom business apps — helping businesses attract customers, sell online and run everyday work more smoothly.</p>
+              <p className="mh-lead">We build websites and online stores that help customers find you, trust you and message you, designed for the way people in Nigeria browse: on their phones.</p>
               <div className="mh-cta">
-                <a className="mh-btn mh-btn-lime" href="#contact">Start a project</a>
+                <a className="mh-btn mh-btn-lime" href={whatsappLink(WA_MESSAGE)} target="_blank" rel="noreferrer">Get a quote on WhatsApp</a>
                 <a className="mh-btn mh-btn-line" href="#demos">See website demos</a>
-                <Link className="mh-btn mh-btn-line" href="/download">Download Android app</Link>
               </div>
+              <p className="mh-cta-note">We reply within one working day.</p>
             </div>
             <HeroPhone />
           </div>
@@ -132,7 +132,7 @@ export default async function Home() {
           <div className="mh-wrap">
             <div className="mh-head"><h2>Websites built for your industry.</h2><p>Explore how MifiTech can shape a website around the services, customers and everyday needs of your business.</p></div>
             <div className="mh-service-detail-links">
-              {INDUSTRY_SOLUTIONS.map((item) => <Link key={item.href} href={item.href}>{item.label} <span aria-hidden="true">↗</span></Link>)}
+              {INDUSTRY_SOLUTIONS.map((item) => <Link key={item.href} href={item.href} title={item.title}>{item.label} <span aria-hidden="true">↗</span></Link>)}
             </div>
           </div>
         </section>
@@ -192,6 +192,19 @@ export default async function Home() {
             </div>
           </section>
         )}
+
+        <section className="mh-band" aria-label="Talk to MifiTech">
+          <div className="mh-wrap">
+            <div>
+              <h2>Ready to talk about your website?</h2>
+              <p>Tell us what your business does and what you want the site to achieve. We reply within one working day.</p>
+            </div>
+            <div className="mh-band-actions">
+              <a className="mh-btn mh-btn-lime" href={whatsappLink(WA_MESSAGE)} target="_blank" rel="noreferrer">Get a quote on WhatsApp</a>
+              <a className="mh-btn mh-btn-line" href="#contact">Send an enquiry</a>
+            </div>
+          </div>
+        </section>
 
         <section className="mh-sec mh-testimonials-section" id="testimonials" aria-label="Client feedback and ratings">
           <div className="mh-wrap">

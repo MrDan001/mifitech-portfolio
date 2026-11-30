@@ -8,3 +8,5 @@
 .wa-float{transition:opacity .2s ease,transform .2s ease,background .2s ease}
 .wa-float.wa-footer-visible{opacity:0;pointer-events:none;transform:translateY(12px)}
 @media(max-width:540px){.wa-float{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+
+@media(max-width:540px){.wa-float{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px}.wa-float svg{width:24px;height:24px}}

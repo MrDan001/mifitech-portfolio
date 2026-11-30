@@ -27,6 +27,10 @@ export default function SiteNav({ items = defaultLinks }: { items?: NavItem[] })
   for (const item of defaultLinks) {
     if (!links.some((link) => link.href === item.href)) links.push(item);
   }
+  // The desktop bar shows only the main sections; the mobile menu and footer list everything.
+  const primaryHrefs = ['/#services', '/#demos', '/#work', '/#process', '/about'];
+  const primary = links.filter((link) => primaryHrefs.includes(link.href));
+  const desktopLinks = primary.length >= 3 ? primary : links.slice(0, 5);
 
   useEffect(() => {
     if (!open) return;
@@ -70,7 +74,7 @@ export default function SiteNav({ items = defaultLinks }: { items?: NavItem[] })
           </span>
         </Link>
         <nav className="studio-desktop-nav" aria-label="Main navigation">
-          {links.map((item, index) => {
+          {desktopLinks.map((item, index) => {
             const active = item.href === '/blog' ? pathname === '/blog' || pathname.startsWith('/blog/') : item.href === '/about' ? pathname === '/about' : item.href.startsWith('/#') ? false : pathname === item.href || pathname.startsWith(item.href + '/');
             return <Link href={item.href} key={item.label + index} className={active ? 'active' : undefined}>{item.label}</Link>;
           })}
