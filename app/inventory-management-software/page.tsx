@@ -3,7 +3,7 @@ import ServiceLandingPage, { type ServicePageContent } from '../components/Servi
 import { SITE_URL } from '@/lib/contact';
 
 export const metadata: Metadata = {
-  title: 'Inventory Management Software Development | MifiTech',
+  title: 'Inventory Management Software Development',
   description: 'MifiTech builds inventory management software for retailers and growing businesses, with stock records, movements, staff permissions, sales workflows and reporting.',
   alternates: { canonical: '/inventory-management-software' },
   openGraph: {
