@@ -48,7 +48,7 @@ export const blogPosts: BlogPost[] = [
       ]}
     ],
     related: [
-      { label: 'Website design in Nigeria', href: '/website-design-nigeria', description: 'Explore MifiTech website design and development services.' },
+      { label: 'Website design in Nigeria', href: '/website-design', description: 'Explore MifiTech website design and development services.' },
       { label: 'Website design cost in Nigeria', href: '/website-design-cost-nigeria', description: 'Understand the factors that affect a website project quote.' },
       { label: 'How to build a website in Nigeria', href: '/how-to-build-a-website-in-nigeria', description: 'Plan your domain, content, hosting and launch.' }
     ]
@@ -89,7 +89,7 @@ export const blogPosts: BlogPost[] = [
       ]}
     ],
     related: [
-      { label: 'E-commerce website development', href: '/ecommerce-website-development-nigeria', description: 'See how MifiTech approaches online store projects.' },
+      { label: 'E-commerce website development', href: '/ecommerce-website-development', description: 'See how MifiTech approaches online store projects.' },
       { label: 'Business management software', href: '/business-management-software-nigeria', description: 'Explore tools for connected sales, stock and operations.' },
       { label: 'Discuss your online store', href: '/#contact', description: 'Tell MifiTech about your products and workflow.' }
     ]
@@ -138,7 +138,7 @@ export const blogPosts: BlogPost[] = [
     ],
     related: [
       { label: 'Business management software', href: '/business-management-software-nigeria', description: 'Explore software for sales, inventory, customers, staff and reporting.' },
-      { label: 'Custom web application development', href: '/custom-web-application-development-nigeria', description: 'See how tailored browser-based systems are planned and built.' },
+      { label: 'Custom web application development', href: '/web-application-development', description: 'See how tailored browser-based systems are planned and built.' },
       { label: 'Garrison Market case study', href: '/projects/garrison-market', description: 'Explore an inventory and business operations product.' },
       { label: 'Discuss a software project', href: '/#contact', description: 'Tell MifiTech about the workflow you want to improve.' }
     ]
@@ -189,7 +189,7 @@ export const blogPosts: BlogPost[] = [
       ]}
     ],
     related: [
-      { label: 'E-commerce website development', href: '/ecommerce-website-development-nigeria', description: 'Explore MifiTech online store development services.' },
+      { label: 'E-commerce website development', href: '/ecommerce-website-development', description: 'Explore MifiTech online store development services.' },
       { label: 'Preparing for an e-commerce website', href: '/blog/how-to-prepare-for-an-ecommerce-website-in-nigeria', description: 'Get your products, policies and operations ready for launch.' },
       { label: 'Business management software', href: '/business-management-software-nigeria', description: 'Explore tools that connect sales, stock and business operations.' },
       { label: 'Discuss an online store', href: '/#contact', description: 'Share your catalogue and online selling requirements with MifiTech.' }
@@ -245,7 +245,7 @@ export const blogPosts: BlogPost[] = [
       ]}
     ],
     related: [
-      { label: 'Custom web application development', href: '/custom-web-application-development-nigeria', description: 'Explore MifiTech custom application development.' },
+      { label: 'Custom web application development', href: '/web-application-development', description: 'Explore MifiTech custom application development.' },
       { label: 'Business management software', href: '/business-management-software-nigeria', description: 'See how connected business tools can support daily operations.' },
       { label: 'When to replace spreadsheets with custom software', href: '/blog/when-your-business-needs-custom-software', description: 'Understand the signs that existing tools are holding a workflow back.' },
       { label: 'Discuss a web application', href: '/#contact', description: 'Tell MifiTech about the workflow or customer experience you want to build.' }
@@ -298,9 +298,9 @@ export const blogPosts: BlogPost[] = [
       ]}
     ],
     related: [
-      { label: 'Custom web application development', href: '/custom-web-application-development-nigeria', description: 'Explore portals, dashboards and browser-based business systems.' },
-      { label: 'Website design and development', href: '/website-design-nigeria', description: 'Explore business websites designed to inform visitors and generate enquiries.' },
-      { label: 'E-commerce website development', href: '/ecommerce-website-development-nigeria', description: 'Plan an online store with catalogue, checkout and order workflows.' },
+      { label: 'Custom web application development', href: '/web-application-development', description: 'Explore portals, dashboards and browser-based business systems.' },
+      { label: 'Website design and development', href: '/website-design', description: 'Explore business websites designed to inform visitors and generate enquiries.' },
+      { label: 'E-commerce website development', href: '/ecommerce-website-development', description: 'Plan an online store with catalogue, checkout and order workflows.' },
       { label: 'Discuss your digital project', href: '/#contact', description: 'Explain what your customers or team need to accomplish.' }
     ]
   }
