@@ -6,12 +6,38 @@ import { getVersion, listVersions, snapshotContent } from '@/lib/content-history
 import { defaultSiteContent, getSiteContent, type SiteContent } from '@/lib/site-content';
 import { clear, clientIp, isLimited, record } from '@/lib/rate-limit';
 import { draftToHtml } from '@/lib/outreach-email';
+import { proposalEmail } from '@/lib/proposal-email';
 import { alreadyEmailedViaResend, isDoNotEmail, normalizeEmail, reserveSendSlot } from '@/lib/hunt-guard';
 import { getTestimonials, saveTestimonials } from '@/lib/testimonials';
 
 type Ctx = { params: Promise<{ action: string[] }> };
 const leadStatuses = ['new', 'interested', 'consultation', 'proposal_sent', 'awaiting_payment', 'converted', 'lost'];
 const proposalStatuses = ['draft', 'sent', 'accepted', 'declined', 'awaiting_payment', 'paid', 'in_progress', 'completed'];
+
+// Accepted or paid proposals are the client's agreed terms: they cannot be edited, and only
+// draft, sent or declined ones can be deleted.
+const PROPOSAL_EDIT_LOCKED = ['accepted', 'awaiting_payment', 'paid', 'in_progress', 'completed'];
+const PROPOSAL_DELETABLE = ['draft', 'sent', 'declined'];
+
+function cleanProposalFields(input: Record<string, unknown>): { error: string } | { fields: Record<string, unknown> } {
+  const out: Record<string, unknown> = {};
+  for (const [key, max, required] of [['client_name', 120, true], ['business_name', 160, true], ['scope', 8000, true], ['timeline', 120, true], ['payment_terms', 500, false], ['payment_instructions', 3000, false]] as const) {
+    const value = String(input[key] ?? '').trim();
+    if (required && !value) return { error: 'Fill in every proposal field.' };
+    if (value.length > max) return { error: 'One of the proposal fields is too long.' };
+    out[key] = value;
+  }
+  const email = String(input.client_email ?? '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) return { error: 'Enter a valid client email address.' };
+  out.client_email = email;
+  const amount = Number(input.amount);
+  if (!Number.isFinite(amount) || amount <= 0 || amount > 1e12) return { error: 'Enter a valid amount.' };
+  out.amount = amount;
+  const currency = String(input.currency || 'NGN');
+  if (!['NGN', 'USD', 'GBP', 'EUR'].includes(currency)) return { error: 'Choose NGN, USD, GBP or EUR.' };
+  out.currency = currency;
+  return { fields: out };
+}
 
 const HUNT_PREFIX = 'hunt_prospect_';
 type HuntRow = { key: string; value: Record<string, any> };
@@ -246,6 +272,33 @@ export async function POST(req: Request, ctx: Ctx) {
       return NextResponse.json({ ok: true, content: await getSiteContent() });
     }
 
+    if (route === 'proposals/send') {
+      const id = String(body.id || '');
+      if (!id) return NextResponse.json({ error: 'Choose a proposal to send.' }, { status: 400 });
+      const apiKey = (process.env.RESEND_API_KEY || '').trim();
+      if (!apiKey) return NextResponse.json({ error: 'Email sending is not set up: add RESEND_API_KEY to the Vercel project. You can still use "Open in my email".' }, { status: 503 });
+      const limitKey = 'proposal-send:' + clientIp(req);
+      if (isLimited(limitKey, 30, 60 * 60_000)) return NextResponse.json({ error: 'Too many proposal emails this hour. Please try again later.' }, { status: 429 });
+      const rows = await db<Array<{ id: string; token: string; status: string; client_name: string; client_email: string; business_name: string }>>('proposals?id=eq.' + encodeURIComponent(id) + '&select=id,token,status,client_name,client_email,business_name&limit=1');
+      const proposal = rows[0];
+      if (!proposal) return NextResponse.json({ error: 'Proposal not found.' }, { status: 404 });
+      const mail = proposalEmail(proposal);
+      const response = await fetch('https://api.resend.com/emails', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
+        body: JSON.stringify({ from: (process.env.EMAIL_FROM || process.env.ALERT_EMAIL_FROM || 'MifiTech <hello@mifitech.top>').trim(), to: [proposal.client_email], bcc: [mail.bcc], reply_to: mail.replyTo, subject: mail.subject, text: mail.text, html: mail.html }),
+        cache: 'no-store',
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) return NextResponse.json({ error: result.message || result.error?.message || 'The email service rejected this message.' }, { status: 502 });
+      record(limitKey, 60 * 60_000);
+      let status = proposal.status;
+      if (status === 'draft') {
+        status = 'sent';
+        await db('proposals?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ status, updated_at: new Date().toISOString() }) });
+      }
+      return NextResponse.json({ ok: true, to: proposal.client_email, status });
+    }
+
     if (route === 'proposals') {
       if (!body.client_name || !body.client_email || !body.business_name || !body.scope || !body.timeline || Number(body.amount) <= 0) {
         return NextResponse.json({ error: 'Complete all proposal fields and enter a valid amount.' }, { status: 400 });
@@ -381,6 +434,14 @@ export async function DELETE(req: Request, ctx: Ctx) {
       await db('leads?id=eq.' + encodeURIComponent(String(body.id)), { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
       return NextResponse.json({ ok: true });
     }
+    if (route === 'proposals' && body.id) {
+      const id = encodeURIComponent(String(body.id));
+      const rows = await db<Array<{ status: string }>>('proposals?id=eq.' + id + '&select=status&limit=1');
+      if (!rows[0]) return NextResponse.json({ error: 'Proposal not found.' }, { status: 404 });
+      if (!PROPOSAL_DELETABLE.includes(rows[0].status)) return NextResponse.json({ error: 'Accepted or paid proposals are kept as a record. Change the status instead of deleting.' }, { status: 409 });
+      await db('proposals?id=eq.' + id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
+      return NextResponse.json({ ok: true });
+    }
     if (route === 'media' && typeof body.path === 'string') {
       await deletePublicImage(body.path);
       return NextResponse.json({ ok: true });
@@ -440,6 +501,16 @@ export async function PATCH(req: Request, ctx: Ctx) {
         body: JSON.stringify({ status: body.status, updated_at: new Date().toISOString() }),
       });
       return NextResponse.json({ ok: true });
+    }
+    if (route === 'proposals' && body.id && body.edit && typeof body.edit === 'object') {
+      const id = encodeURIComponent(String(body.id));
+      const rows = await db<Array<{ status: string }>>('proposals?id=eq.' + id + '&select=status&limit=1');
+      if (!rows[0]) return NextResponse.json({ error: 'Proposal not found.' }, { status: 404 });
+      if (PROPOSAL_EDIT_LOCKED.includes(rows[0].status)) return NextResponse.json({ error: 'This proposal has been accepted or paid, so its terms are locked. Duplicate it to make a changed version.' }, { status: 409 });
+      const cleaned = cleanProposalFields(body.edit as Record<string, unknown>);
+      if ('error' in cleaned) return NextResponse.json({ error: cleaned.error }, { status: 400 });
+      await db('proposals?id=eq.' + id, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ ...cleaned.fields, updated_at: new Date().toISOString() }) });
+      return NextResponse.json({ ok: true, proposal: cleaned.fields });
     }
     if (route === 'proposals' && body.id && proposalStatuses.includes(body.status)) {
       await db('proposals?id=eq.' + encodeURIComponent(body.id), {

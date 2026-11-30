@@ -150,6 +150,26 @@ export default function AdminPanel() {
     if (!r.ok) { notify(d.error || 'Could not create the proposal.', 'err'); return null; }
     notify('Proposal created.'); load(); return d.token as string;
   }
+  async function updateProposal(id: string, fields: Record<string, string>) {
+    const r = await fetch('/api/admin/proposals', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, edit: fields }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { notify(d.error || 'Could not save the proposal.', 'err'); return false; }
+    setProposals((rows) => rows.map((x) => (x.id === id ? { ...x, ...d.proposal } : x))); notify('Proposal updated. The client link now shows the new details.'); return true;
+  }
+  async function deleteProposal(id: string) {
+    if (!window.confirm('Delete this proposal permanently? Its private link will stop working.')) return;
+    const r = await fetch('/api/admin/proposals', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { notify(d.error || 'Could not delete the proposal.', 'err'); return; }
+    setProposals((rows) => rows.filter((x) => x.id !== id)); notify('Proposal deleted.');
+  }
+  async function sendProposal(id: string) {
+    const r = await fetch('/api/admin/proposals/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { notify(d.error || 'Could not send the email.', 'err'); return; }
+    if (d.status) setProposals((rows) => rows.map((x) => (x.id === id ? { ...x, status: d.status } : x)));
+    notify('Proposal emailed to ' + (d.to || 'the client') + '.');
+  }
   async function uploadFiles(files: File[]) {
     setUploading(true); let ok = 0;
     for (const file of files) {
@@ -255,7 +275,7 @@ export default function AdminPanel() {
             {tab === 'overview' && <Overview leads={leads} proposals={proposals} testimonials={testimonials} content={content} seo={seo} loading={loading} go={go} />}
             {tab === 'leads' && <Leads leads={leads} loading={loading} onStatus={(id, s) => setStatus('leads', id, s)} onDelete={deleteLead} onProposal={(l) => { setDraft(l); go('proposals'); }} notify={notify} />}
             {tab === 'testimonials' && <Testimonials items={testimonials} loading={loading} onUpdate={updateTestimonial} onDelete={deleteTestimonial} />}
-            {tab === 'proposals' && <Proposals proposals={proposals} loading={loading} draft={draft} onCreate={createProposal} onStatus={(id, s) => setStatus('proposals', id, s)} notify={notify} />}
+            {tab === 'proposals' && <Proposals proposals={proposals} loading={loading} draft={draft} onCreate={createProposal} onStatus={(id, s) => setStatus('proposals', id, s)} onUpdate={updateProposal} onDelete={deleteProposal} onSend={sendProposal} notify={notify} />}
             {tab === 'content' && <History dirty={dirty} refreshKey={historyKey} notify={notify} onRestored={(next) => { setContent(next); setSaved(JSON.stringify(next)); }} />}
             {tab === 'content' && <Content content={content} setContent={setContent} notify={notify} />}
             {tab === 'media' && <Media media={media} loading={loadingMedia} uploading={uploading} content={content} onRefresh={loadMedia} onUpload={uploadFiles} onDelete={deleteMedia} notify={notify} />}
