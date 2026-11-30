@@ -3,7 +3,7 @@ import ServiceLandingPage, { type ServicePageContent } from '../components/Servi
 import { SITE_URL } from '@/lib/contact';
 
 export const metadata: Metadata = {
-  title: 'Business Management Software Development | MifiTech',
+  title: 'Business Management Software Development',
   description: 'MifiTech builds business management software for organisations worldwide, connecting inventory, sales, customers, staff, expenses and operational reporting.',
   alternates: { canonical: '/business-management-software' },
   openGraph: {
