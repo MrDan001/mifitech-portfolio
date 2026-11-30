@@ -1,4 +1,4 @@
-const APK_URL = 'https://bfhgvfe1ot7xijb4.public.blob.vercel-storage.com/android/mifitech.apk';
+const APK_URL = 'https://expo.dev/artifacts/eas/cI3ZZg6woJ1RsP7-khCBZw-Xm9jfVgF5vet88PRSNhg.apk';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
