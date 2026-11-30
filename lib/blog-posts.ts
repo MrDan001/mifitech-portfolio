@@ -90,7 +90,7 @@ export const blogPosts: BlogPost[] = [
     ],
     related: [
       { label: 'E-commerce website development', href: '/ecommerce-website-development', description: 'See how MifiTech approaches online store projects.' },
-      { label: 'Business management software', href: '/business-management-software-nigeria', description: 'Explore tools for connected sales, stock and operations.' },
+      { label: 'Business management software', href: '/business-management-software', description: 'Explore connected tools for sales, stock and everyday operations.' },
       { label: 'Discuss your online store', href: '/#contact', description: 'Tell MifiTech about your products and workflow.' }
     ]
   }
@@ -137,9 +137,10 @@ export const blogPosts: BlogPost[] = [
       ]}
     ],
     related: [
-      { label: 'Business management software', href: '/business-management-software-nigeria', description: 'Explore software for sales, inventory, customers, staff and reporting.' },
+      { label: 'Business management software', href: '/business-management-software', description: 'Explore software for sales, inventory, customers, staff and reporting.' },
       { label: 'Custom web application development', href: '/web-application-development', description: 'See how tailored browser-based systems are planned and built.' },
       { label: 'Garrison Market case study', href: '/projects/garrison-market', description: 'Explore an inventory and business operations product.' },
+      { label: 'Inventory management software', href: '/inventory-management-software', description: 'Explore stock control, movement history and staff permissions.' },
       { label: 'Discuss a software project', href: '/#contact', description: 'Tell MifiTech about the workflow you want to improve.' }
     ]
   }
@@ -191,7 +192,8 @@ export const blogPosts: BlogPost[] = [
     related: [
       { label: 'E-commerce website development', href: '/ecommerce-website-development', description: 'Explore MifiTech online store development services.' },
       { label: 'Preparing for an e-commerce website', href: '/blog/how-to-prepare-for-an-ecommerce-website-in-nigeria', description: 'Get your products, policies and operations ready for launch.' },
-      { label: 'Business management software', href: '/business-management-software-nigeria', description: 'Explore tools that connect sales, stock and business operations.' },
+      { label: 'Business management software', href: '/business-management-software', description: 'Explore tools that connect sales, stock and business operations.' },
+      { label: 'Inventory management software', href: '/inventory-management-software', description: 'Learn about stock records, stock movements and team permissions.' },
       { label: 'Discuss an online store', href: '/#contact', description: 'Share your catalogue and online selling requirements with MifiTech.' }
     ]
   }
@@ -246,7 +248,7 @@ export const blogPosts: BlogPost[] = [
     ],
     related: [
       { label: 'Custom web application development', href: '/web-application-development', description: 'Explore MifiTech custom application development.' },
-      { label: 'Business management software', href: '/business-management-software-nigeria', description: 'See how connected business tools can support daily operations.' },
+      { label: 'Business management software', href: '/business-management-software', description: 'See how connected business tools can support daily operations.' },
       { label: 'When to replace spreadsheets with custom software', href: '/blog/when-your-business-needs-custom-software', description: 'Understand the signs that existing tools are holding a workflow back.' },
       { label: 'Discuss a web application', href: '/#contact', description: 'Tell MifiTech about the workflow or customer experience you want to build.' }
     ]
