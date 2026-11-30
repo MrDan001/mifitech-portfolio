@@ -2,8 +2,8 @@
 
 // Owner & Site Configuration
 export const CONTACT_EMAIL = "officialsafebase@gmail.com";
-// Vercel redirects the apex domain to www; keep every canonical URL on that final host.
-export const SITE_URL = 'https://www.mifitech.top';
+// The apex domain is the primary canonical host for MifiTech.
+export const SITE_URL = 'https://mifitech.top';
 
 // WhatsApp Configuration
 export const WHATSAPP_NUMBER = '2349067859200';
