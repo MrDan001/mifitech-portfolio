@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { PHASE_PRODUCTION_BUILD } from 'next/constants';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -7,4 +8,17 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// On a production build, copy the stock photos the site uses onto our own domain first.
+// The script never throws, and sets a flag so build workers do not repeat the work.
+export default async function config(phase: string): Promise<NextConfig> {
+  if (phase === PHASE_PRODUCTION_BUILD && !process.env.MIFI_IMAGES_DONE) {
+    process.env.MIFI_IMAGES_DONE = '1';
+    try {
+      const { run } = await import('./scripts/localize-images.mjs');
+      await run();
+    } catch (error) {
+      console.log('[images] skipped:', error instanceof Error ? error.message : error);
+    }
+  }
+  return nextConfig;
+}
