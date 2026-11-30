@@ -1162,7 +1162,7 @@ html[data-theme="dark"] .wonders-article-dropcap{color:var(--w-ink)!important}
   --mifi-border: #e6dcd0;
 }
 html, body { background: var(--mifi-ivory); color: var(--mifi-ink); }
-body { --accent: var(--mifi-orange); --primary: var(--mifi-orange); --brand: var(--mifi-orange); }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; --accent: var(--mifi-orange); --primary: var(--mifi-orange); --brand: var(--mifi-orange); }
 a { text-decoration-color: var(--mifi-orange); }
 :where(main, .page-shell, .page-container, .content-shell) {
   color: var(--mifi-ink);
