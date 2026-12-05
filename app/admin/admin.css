@@ -257,3 +257,42 @@ a.ad-btn{color:#fff}a.ad-btn.lime{color:#fffefa}a.ad-btn.ghost{color:var(--ink)}
 .wa-modal-backdrop{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:#17181999}.wa-modal{position:relative;width:min(100%,520px);padding:28px;border-radius:18px;background:#fff;box-shadow:0 24px 70px #0003}.wa-modal h3{margin:8px 0;font:800 25px var(--ad-display),Arial}.wa-modal p,.wa-modal li{color:#5f5a55;font-size:13px;line-height:1.65}.wa-modal ol{padding-left:20px}.wa-modal li{padding:4px 0}.wa-modal-note{padding:12px;border-radius:10px;background:#f8f3ed}.wa-modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:#f3ece2;font-size:22px}.wa-connect.full{width:100%;margin-top:8px}
 @media(max-width:1120px){.wa-inbox{grid-template-columns:minmax(230px,.9fr) minmax(320px,1.3fr)}.wa-contact{grid-column:1/-1;border-top:1px solid #e6dcd0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.wa-contact h3{grid-column:1/-1}.wa-contact-main{padding:4px 0}.wa-interest{margin:4px 0;align-self:center}.wa-assignee{padding:4px 0}.wa-open-hunt{align-self:center}}
 @media(max-width:700px){.wa-heading-row{align-items:flex-start}.wa-heading-actions{width:100%}.wa-inbox{grid-template-columns:1fr;min-height:0}.wa-thread-list{border-right:0;border-bottom:1px solid #e6dcd0}.wa-threads{grid-template-columns:1fr}.wa-chat{border-right:0;min-height:440px}.wa-contact{grid-template-columns:1fr}.wa-contact h3{grid-column:auto}.wa-contact-main{padding:6px 0}.wa-modal{padding:22px}.wa-bubble{max-width:88%}}
+
+
+/* Shared workspace polish: consistent surfaces and responsive controls across every admin module */
+.apd-content .ad-card,.apd-content .ad-kpi,.apd-content .ad-item,.apd-content .ad-tile,.apd-content .ad-testimonial{
+  box-shadow:0 8px 24px #17181908;
+}
+.apd-content .ad-card{border-color:#e6dcd0;border-radius:16px;background:#fff}
+.apd-content .ad-card-head{align-items:flex-start}
+.apd-content .ad-card-head h2{letter-spacing:-.025em}
+.apd-content .ad-sub{line-height:1.65}
+.apd-content .ad-field input,.apd-content .ad-field textarea,.apd-content .ad-field select,.apd-content .ad-in{
+  min-height:44px;border-color:#e6dcd0;border-radius:10px;background:#fff;
+}
+.apd-content .ad-field textarea{min-height:112px}
+.apd-content .ad-btn{min-height:40px;border-radius:10px;transition:transform .15s ease,background .15s ease,border-color .15s ease}
+.apd-content .ad-btn:active{transform:translateY(1px)}
+.apd-content .ad-item{border-radius:14px}
+.apd-content .ad-item-head{min-height:72px}
+.apd-content .ad-empty{border-color:#e3d7c9;background:#fffdfa;border-radius:16px}
+.apd-content .ad-callout{border-radius:12px}
+.apd-content .ad-tabs button,.apd-content .ad-chip{border-radius:10px}
+.apd-content :where(input,textarea,select,button,a):focus-visible{outline-color:#d94f25}
+.apd-content img{max-width:100%}
+@media(max-width:760px){
+  .apd-content .ad-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .apd-content .ad-cols{grid-template-columns:minmax(0,1fr);gap:12px}
+  .apd-content .ad-grid2{grid-template-columns:minmax(0,1fr);gap:11px}
+  .apd-content .ad-card{padding:16px;border-radius:14px}
+  .apd-content .ad-kpi{padding:14px;border-radius:14px}
+  .apd-content .ad-kpi b{font-size:28px}
+  .apd-content .ad-actions{grid-template-columns:minmax(0,1fr)}
+  .apd-content .ad-img-field{grid-template-columns:76px minmax(0,1fr)}
+  .apd-content .ad-img-field .ad-thumb{width:76px;height:64px}
+}
+@media(max-width:420px){
+  .apd-content .ad-kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .apd-content .ad-kpi b{font-size:24px}
+  .apd-content .ad-btn{white-space:normal}
+}
