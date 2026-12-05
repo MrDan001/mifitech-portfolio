@@ -47,10 +47,11 @@ export async function GET(req: Request) {
   record(limitKey, 60 * 60_000);
 
   try {
-    const response = await fetch(\`https://graph.facebook.com/v27.0/\${encodeURIComponent(phoneNumberId)}/messages\`, {
+    const endpoint = 'https://graph.facebook.com/v27.0/' + encodeURIComponent(phoneNumberId) + '/messages';
+    const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
-        Authorization: \`Bearer \${token}\`,
+        Authorization: 'Bearer ' + token,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
