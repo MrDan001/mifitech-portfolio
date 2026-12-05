@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Icon } from './ui';
 
-type Props = { onOpenHunt: () => void };
+
 
 const sampleThreads = [
   { initials: 'HR', name: 'Harbourview Realty', preview: 'Thanks. Can you send me more details?', time: '2m ago', unread: true, category: 'Real estate' },
@@ -11,7 +11,7 @@ const sampleThreads = [
   { initials: 'NE', name: 'Northstar Estates', preview: 'Is the 3-bedroom still available?', time: '1h ago', unread: false, category: 'Real estate' },
 ];
 
-export default function WhatsApp({ onOpenHunt }: Props) {
+export default function WhatsApp() {
   const [showSetup, setShowSetup] = useState(false);
   const [selected, setSelected] = useState(0);
   const [filter, setFilter] = useState('All');
@@ -46,7 +46,7 @@ export default function WhatsApp({ onOpenHunt }: Props) {
         <div className="wa-pills"><span>{sampleThreads[selected].category}</span><span>Website prospect</span></div>
         <span className="wa-interest"><Icon n="star"/>Interested</span>
         <div className="wa-assignee"><label>Assigned to</label><select defaultValue="Glory"><option>Glory</option><option>Rachael</option><option>Unassigned</option></select></div>
-        <button className="wa-open-hunt" onClick={onOpenHunt}><Icon n="ext"/>Open prospect in HUNT</button>
+        {/* HUNT shortcut is intentionally disabled until that module is reactivated. */}
       </aside>
     </div>
     <p className="wa-footnote"><Icon n="info"/> This is a visual preview with sample data. No messages have been sent and no WhatsApp account is connected.</p>
