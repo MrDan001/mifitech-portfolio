@@ -17,8 +17,7 @@ function safeEqual(a: string, b: string) {
   return left.length === right.length && timingSafeEqual(left, right);
 }
 
-// Temporary, authenticated smoke test. It sends Meta's approved hello_world
-// template from the configured WhatsApp Cloud API number to one recipient.
+// Temporary, authenticated smoke test using Meta's approved hello_world template.
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const suppliedKey = url.searchParams.get('key') || '';
@@ -34,8 +33,8 @@ export async function GET(req: Request) {
     return json({ ok: false, error: 'Test limit reached. Try again later.' }, 429);
   }
 
-  const to = (url.searchParams.get('to') || '').replace(/\\D/g, '');
-  if (!/^\\d{8,15}$/.test(to)) {
+  const to = (url.searchParams.get('to') || '').replace(/\D/g, '');
+  if (!/^\d{8,15}$/.test(to)) {
     return json({ ok: false, error: 'Enter the recipient number with country code, digits only.' }, 400);
   }
 
@@ -48,10 +47,10 @@ export async function GET(req: Request) {
   record(limitKey, 60 * 60_000);
 
   try {
-    const response = await fetch(`https://graph.facebook.com/v27.0/${encodeURIComponent(phoneNumberId)}/messages`, {
+    const response = await fetch(\`https://graph.facebook.com/v27.0/\${encodeURIComponent(phoneNumberId)}/messages\`, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${token}`,
+        Authorization: \`Bearer \${token}\`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
