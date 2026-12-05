@@ -5,7 +5,8 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { defaultSiteContent } from '@/lib/site-content-defaults';
 import Content from './Content';
 import Leads from './Leads';
-import Hunt from './Hunt';
+// HUNT is intentionally disabled for now. Keep its implementation in Hunt.tsx for later reactivation.
+// import Hunt from './Hunt';
 import Media from './Media';
 import Overview from './Overview';
 import Proposals from './Proposals';
@@ -21,7 +22,7 @@ type Toast = { id: number; text: string; tone: 'ok' | 'err' };
 type NavItem = { key: string; label: string; icon: string; detail: string; count?: number };
 const TITLES: Record<string, [string, string]> = {
   overview: ['Overview', 'How your studio and website are doing today.'],
-  hunt: ['HUNT', 'Find and contact businesses that could benefit from a website.'],
+  // hunt: ['HUNT', 'Find and contact businesses that could benefit from a website.'], // Temporarily disabled.
   leads: ['Enquiries', 'Everyone who has contacted you through the website.'],
   proposals: ['Proposals', 'Create private proposal links and track payments.'],
   content: ['Website content', 'Edit your pages. Nothing goes live until you save.'],
@@ -207,7 +208,7 @@ export default function AdminPanel() {
   const navGroups: Array<{ label: string; items: NavItem[] }> = [
     { label: 'WORKSPACE', items: [
       { key: 'overview', label: 'Dashboard', icon: 'home', detail: 'Your studio at a glance' },
-      { key: 'hunt', label: 'HUNT', icon: 'search', detail: 'Find businesses to reach' },
+      // { key: 'hunt', label: 'HUNT', icon: 'search', detail: 'Find businesses to reach' }, // Temporarily disabled.
       { key: 'leads', label: 'Enquiries', icon: 'inbox', detail: 'Messages from potential clients', count: newCount },
       { key: 'testimonials', label: 'Testimonials', icon: 'star', detail: 'Client ratings and published feedback', count: testimonials.filter((item) => item.status === 'pending').length },
       { key: 'proposals', label: 'Proposals & Payments', icon: 'doc', detail: 'Quotes, proposals and payment progress', count: openCount },
@@ -270,7 +271,7 @@ export default function AdminPanel() {
                 <button type="button" onClick={() => go('leads')}><span>Follow-ups due</span><b>{dueCount}</b></button>
                 <button type="button" onClick={() => go('proposals')}><span>Open proposals</span><b>{openCount}</b></button>
                 <button type="button" onClick={() => go('testimonials')}><span>Testimonials to review</span><b>{pendingTestimonials}</b></button>
-                <button type="button" onClick={() => go('hunt')}><span>Prospecting workspace</span><b>HUNT</b></button>
+                {/* HUNT notification shortcut is temporarily disabled. */}
               </div>}
             </div>
             <div className="apd-pop-wrap">
@@ -285,8 +286,8 @@ export default function AdminPanel() {
         <div className="apd-page-head"><div><span className="apd-eyebrow">MIFITECH STUDIO</span><h1>{title}</h1><p>{sub}</p></div>{dirty && <button type="button" className="apd-unsaved" onClick={() => go('content')}><i />Unsaved changes</button>}</div>
         <main className="apd-content">
           <div className="ad-page">
-            {tab === 'hunt' && <Hunt />}
-            {tab === 'whatsapp' && <WhatsApp onOpenHunt={() => go('hunt')} />}
+            {/* {tab === 'hunt' && <Hunt />} Temporarily disabled; restore when HUNT is fully configured. */}
+            {tab === 'whatsapp' && <WhatsApp />}
             {tab === 'overview' && <Overview leads={leads} proposals={proposals} testimonials={testimonials} content={content} seo={seo} loading={loading} go={go} />}
             {tab === 'leads' && <Leads leads={leads} loading={loading} onNote={saveLeadNote} onStatus={(id, s) => setStatus('leads', id, s)} onDelete={deleteLead} onProposal={(l) => { setDraft(l); go('proposals'); }} notify={notify} />}
             {tab === 'testimonials' && <Testimonials items={testimonials} loading={loading} onUpdate={updateTestimonial} onDelete={deleteTestimonial} />}
@@ -302,7 +303,7 @@ export default function AdminPanel() {
 
       <nav className="apd-bottom" aria-label="Primary navigation">
         <button type="button" className={tab === 'overview' ? 'is-active' : ''} onClick={() => go('overview')}><Icon n="home" /><span>Home</span></button>
-        <button type="button" className={tab === 'hunt' ? 'is-active' : ''} onClick={() => go('hunt')}><Icon n="search" /><span>HUNT</span></button>
+        {/* HUNT bottom-navigation item is temporarily disabled. */}
         <button type="button" className={tab === 'leads' ? 'is-active' : ''} onClick={() => go('leads')}><Icon n="inbox" /><span>Enquiries</span></button>
         <button type="button" className={tab === 'proposals' ? 'is-active' : ''} onClick={() => go('proposals')}><Icon n="doc" /><span>Proposals</span></button>
         <button type="button" onClick={() => setMoreOpen(true)}><Icon n="more" /><span>More</span></button>
