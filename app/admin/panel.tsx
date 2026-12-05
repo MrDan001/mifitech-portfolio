@@ -13,6 +13,7 @@ import History from './History';
 import Security from './Security';
 import Seo from './Seo';
 import Testimonials from './Testimonials';
+import WhatsApp from './WhatsApp';
 import { Icon } from './ui';
 
 type Row = Record<string, any>;
@@ -28,6 +29,7 @@ const TITLES: Record<string, [string, string]> = {
   seo: ['Search & sharing', 'Control how your site looks on Google and WhatsApp.'],
   security: ['Security', 'Change your password and sign out other devices.'],
   testimonials: ['Client testimonials', 'Review, approve and manage the ratings clients send to MifiTech.'],
+  whatsapp: ['WhatsApp', 'Manage MifiTech conversations and approved outreach in one place.'],
 };
 
 export default function AdminPanel() {
@@ -210,6 +212,9 @@ export default function AdminPanel() {
       { key: 'testimonials', label: 'Testimonials', icon: 'star', detail: 'Client ratings and published feedback', count: testimonials.filter((item) => item.status === 'pending').length },
       { key: 'proposals', label: 'Proposals & Payments', icon: 'doc', detail: 'Quotes, proposals and payment progress', count: openCount },
     ]},
+    { label: 'COMMUNICATIONS', items: [
+      { key: 'whatsapp', label: 'WhatsApp', icon: 'message', detail: 'Business conversations and outreach' },
+    ]},
     { label: 'WEBSITE CONTROL', items: [
       { key: 'content', label: 'Website content', icon: 'edit', detail: 'Edit your pages and sections' },
       { key: 'media', label: 'Media library', icon: 'image', detail: 'Images and uploaded files' },
@@ -281,6 +286,7 @@ export default function AdminPanel() {
         <main className="apd-content">
           <div className="ad-page">
             {tab === 'hunt' && <Hunt />}
+            {tab === 'whatsapp' && <WhatsApp onOpenHunt={() => go('hunt')} />}
             {tab === 'overview' && <Overview leads={leads} proposals={proposals} testimonials={testimonials} content={content} seo={seo} loading={loading} go={go} />}
             {tab === 'leads' && <Leads leads={leads} loading={loading} onNote={saveLeadNote} onStatus={(id, s) => setStatus('leads', id, s)} onDelete={deleteLead} onProposal={(l) => { setDraft(l); go('proposals'); }} notify={notify} />}
             {tab === 'testimonials' && <Testimonials items={testimonials} loading={loading} onUpdate={updateTestimonial} onDelete={deleteTestimonial} />}
