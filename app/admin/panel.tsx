@@ -286,7 +286,7 @@ export default function AdminPanel() {
         <main className="apd-content">
           <div className="ad-page">
             {tab === 'hunt' && <Hunt />}
-            {tab === 'whatsapp' && <WhatsApp />}
+            {tab === 'whatsapp' && <WhatsApp onOpenHunt={() => go('hunt')} />}
             {tab === 'overview' && <Overview leads={leads} proposals={proposals} testimonials={testimonials} content={content} seo={seo} loading={loading} go={go} />}
             {tab === 'leads' && <Leads leads={leads} loading={loading} onNote={saveLeadNote} onStatus={(id, s) => setStatus('leads', id, s)} onDelete={deleteLead} onProposal={(l) => { setDraft(l); go('proposals'); }} notify={notify} />}
             {tab === 'testimonials' && <Testimonials items={testimonials} loading={loading} onUpdate={updateTestimonial} onDelete={deleteTestimonial} />}
