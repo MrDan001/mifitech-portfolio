@@ -3,17 +3,20 @@
 import { useState } from 'react';
 import { Icon } from './ui';
 
+type Props = { onOpenHunt: () => void };
+
 const sampleThreads = [
   { initials: 'HR', name: 'Harbourview Realty', preview: 'Thanks. Can you send me more details?', time: '2m ago', unread: true, category: 'Real estate' },
   { initials: 'OP', name: 'Oakline Properties', preview: 'That sounds great!', time: '12m ago', unread: true, category: 'Property' },
   { initials: 'NE', name: 'Northstar Estates', preview: 'Is the 3-bedroom still available?', time: '1h ago', unread: false, category: 'Real estate' },
 ];
 
-export default function WhatsApp() {
+export default function WhatsApp({ onOpenHunt }: Props) {
   const [showSetup, setShowSetup] = useState(false);
   const [selected, setSelected] = useState(0);
   const [filter, setFilter] = useState('All');
   const [reply, setReply] = useState('');
+  const [query, setQuery] = useState('');
   return <div className="wa-workspace">
     <div className="wa-heading-row">
       <div><span className="wa-eyebrow">COMMUNICATIONS</span><h2>WhatsApp</h2><p>Manage MifiTech conversations and approved outreach in one place.</p></div>
@@ -24,8 +27,8 @@ export default function WhatsApp() {
       <aside className="wa-thread-list">
         <div className="wa-thread-title"><h3>Inbox</h3><button aria-label="Inbox filters"><Icon n="sliders"/></button></div>
         <div className="wa-filters">{['All','Unread','Assigned'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div>
-        <label className="wa-search"><Icon n="search"/><input placeholder="Search contacts…"/></label>
-        <div className="wa-threads">{sampleThreads.map((t,i)=><button key={t.name} onClick={()=>setSelected(i)} className={'wa-thread '+(selected===i?'selected':'')}><i className={'wa-avatar '+(i===0?'orange':'')}>{t.initials}</i><span className="wa-thread-copy"><b>{t.name}</b><small>{t.preview}</small></span><span className="wa-thread-meta"><small>{t.time}</small>{t.unread&&<i/>}</span></button>)}</div>
+        <label className="wa-search"><Icon n="search"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search contacts…"/></label>
+        <div className="wa-threads">{sampleThreads.filter((t)=> (filter==='Unread'?t.unread:true) && (t.name+' '+t.preview).toLowerCase().includes(query.toLowerCase())).map((t)=>sampleThreads.indexOf(t)).map((i)=><button key={t.name} onClick={()=>setSelected(i)} className={'wa-thread '+(selected===i?'selected':'')}><i className={'wa-avatar '+(i===0?'orange':'')}>{t.initials}</i><span className="wa-thread-copy"><b>{t.name}</b><small>{t.preview}</small></span><span className="wa-thread-meta"><small>{t.time}</small>{t.unread&&<i/>}</span></button>)}</div>
         <p className="wa-sample-label">Illustrative sample conversations</p>
       </aside>
       <section className="wa-chat">
@@ -43,7 +46,7 @@ export default function WhatsApp() {
         <div className="wa-pills"><span>{sampleThreads[selected].category}</span><span>Website prospect</span></div>
         <span className="wa-interest"><Icon n="star"/>Interested</span>
         <div className="wa-assignee"><label>Assigned to</label><select defaultValue="Glory"><option>Glory</option><option>Rachael</option><option>Unassigned</option></select></div>
-        <button className="wa-open-hunt"><Icon n="ext"/>Open prospect in HUNT</button>
+        <button className="wa-open-hunt" onClick={onOpenHunt}><Icon n="ext"/>Open prospect in HUNT</button>
       </aside>
     </div>
     <p className="wa-footnote"><Icon n="info"/> This is a visual preview with sample data. No messages have been sent and no WhatsApp account is connected.</p>
