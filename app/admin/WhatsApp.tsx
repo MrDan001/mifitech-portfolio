@@ -1,55 +1,107 @@
 'use client';
 
-import { useState } from 'react';
+import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { Icon } from './ui';
 
-
-
-const sampleThreads = [
-  { initials: 'HR', name: 'Harbourview Realty', preview: 'Thanks. Can you send me more details?', time: '2m ago', unread: true, category: 'Real estate' },
-  { initials: 'OP', name: 'Oakline Properties', preview: 'That sounds great!', time: '12m ago', unread: true, category: 'Property' },
-  { initials: 'NE', name: 'Northstar Estates', preview: 'Is the 3-bedroom still available?', time: '1h ago', unread: false, category: 'Real estate' },
-];
+type WaMessage = { id: string; direction: 'in' | 'out'; type: string; text: string; status: string; timestamp: string };
+type WaConversation = { phone: string; name: string; messages: WaMessage[]; lastMessage: string; lastMessageAt: string; lastDirection: 'in' | 'out' };
+const formatTime = (value: string) => { const date = new Date(value); return Number.isNaN(date.getTime()) ? '' : date.toLocaleString([], { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }); };
+const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase() || 'WA';
 
 export default function WhatsApp() {
-  const [showSetup, setShowSetup] = useState(false);
-  const [selected, setSelected] = useState(0);
-  const [filter, setFilter] = useState('All');
-  const [reply, setReply] = useState('');
-  const [query, setQuery] = useState('');
+  const [conversations, setConversations] = useState<WaConversation[]>([]);
+  const [selectedPhone, setSelectedPhone] = useState('');
+  const [search, setSearch] = useState('');
+  const [newPhone, setNewPhone] = useState('');
+  const [draft, setDraft] = useState('');
+  const [mode, setMode] = useState<'template' | 'text'>('template');
+  const [loading, setLoading] = useState(true);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+
+  const refresh = useCallback(async () => {
+    try {
+      const response = await fetch('/api/admin/whatsapp', { cache: 'no-store' });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Could not load WhatsApp inbox.');
+      const items = Array.isArray(data.conversations) ? data.conversations as WaConversation[] : [];
+      setConversations(items);
+      setSelectedPhone((current) => current || items[0]?.phone || '');
+      setError('');
+    } catch (err) { setError(err instanceof Error ? err.message : 'Could not load WhatsApp inbox.'); }
+    finally { setLoading(false); }
+  }, []);
+
+  useEffect(() => {
+    void refresh();
+    const timer = window.setInterval(() => void refresh(), 15000);
+    return () => window.clearInterval(timer);
+  }, [refresh]);
+
+  const selected = useMemo(() => conversations.find((item) => item.phone === selectedPhone) || null, [conversations, selectedPhone]);
+  const filtered = useMemo(() => conversations.filter((item) => (item.name + ' ' + item.phone + ' ' + item.lastMessage).toLowerCase().includes(search.toLowerCase())), [conversations, search]);
+
+  async function sendMessage(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const to = (selectedPhone || newPhone).replace(/\D/g, '');
+    if (!to) { setError('Choose a conversation or enter a test recipient number.'); return; }
+    if (mode === 'text' && !draft.trim()) return;
+    setSending(true); setError(''); setNotice('');
+    try {
+      const response = await fetch('/api/admin/whatsapp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to, mode, text: draft }) });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Message could not be sent.');
+      setSelectedPhone(to); setNewPhone(''); setDraft('');
+      setNotice('Meta accepted the message. Delivery updates will appear after the webhook is connected.');
+      await refresh();
+    } catch (err) { setError(err instanceof Error ? err.message : 'Message could not be sent.'); }
+    finally { setSending(false); }
+  }
+
   return <div className="wa-workspace">
     <div className="wa-heading-row">
-      <div><span className="wa-eyebrow">COMMUNICATIONS</span><h2>WhatsApp</h2><p>Manage MifiTech conversations and approved outreach in one place.</p></div>
-      <div className="wa-heading-actions"><span className="wa-state"><i/>Preview · Not connected</span><button className="wa-connect" onClick={() => setShowSetup(true)}><Icon n="link"/>Connect WhatsApp</button></div>
+      <div><span className="wa-eyebrow">COMMUNICATIONS · CLOUD API</span><h2>WhatsApp inbox</h2><p>Send and receive WhatsApp messages from your MifiTech admin.</p></div>
+      <div className="wa-heading-actions"><span className="wa-state"><i/>Meta test environment</span><button className="wa-connect" type="button" onClick={() => void refresh()}>Refresh inbox</button></div>
     </div>
-    <div className="wa-notice"><Icon n="info"/> <span><b>Connect your WhatsApp Business number</b> to activate the shared inbox. Your existing app setup will be checked before any changes.</span></div>
+    <div className="wa-notice"><Icon n="info"/><span><b>Testing mode is active.</b> Messages use Meta's temporary test sender. Only numbers added as Meta test recipients can receive them. Start with the approved <b>hello_world</b> template; free-form replies require an active 24-hour customer-service window.</span></div>
+    {(error || notice) && <div className={error ? 'wa-alert error' : 'wa-alert success'} role="status">{error || notice}</div>}
     <div className="wa-inbox">
       <aside className="wa-thread-list">
-        <div className="wa-thread-title"><h3>Inbox</h3><button aria-label="Inbox filters"><Icon n="sliders"/></button></div>
-        <div className="wa-filters">{['All','Unread','Assigned'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div>
-        <label className="wa-search"><Icon n="search"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search contacts…"/></label>
-        <div className="wa-threads">{sampleThreads.filter((t)=> (filter==='Unread'?t.unread:true) && (t.name+' '+t.preview).toLowerCase().includes(query.toLowerCase())).map((t)=><button key={t.name} onClick={()=>setSelected(sampleThreads.indexOf(t))} className={'wa-thread '+(selected===sampleThreads.indexOf(t)?'selected':'')}><i className={'wa-avatar '+(sampleThreads.indexOf(t)===0?'orange':'')}>{t.initials}</i><span className="wa-thread-copy"><b>{t.name}</b><small>{t.preview}</small></span><span className="wa-thread-meta"><small>{t.time}</small>{t.unread&&<i/>}</span></button>)}</div>
-        <p className="wa-sample-label">Illustrative sample conversations</p>
+        <div className="wa-thread-title"><h3>Conversations</h3><button type="button" onClick={() => void refresh()}>↻</button></div>
+        <label className="wa-search"><Icon n="search"/><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search numbers or contacts…"/></label>
+        <form className="wa-new-chat" onSubmit={(event) => { event.preventDefault(); const phone = newPhone.replace(/\D/g, ''); if (/^\d{8,15}$/.test(phone)) { setSelectedPhone(phone); setError(''); setNotice('New test conversation selected. Send the hello_world template to start.'); } else setError('Enter the recipient with country code, digits only.'); }}>
+          <input value={newPhone} onChange={(event) => setNewPhone(event.target.value)} placeholder="Recipient, e.g. 2349155958894" inputMode="numeric" aria-label="New WhatsApp recipient"/>
+          <button type="submit">New chat</button>
+        </form>
+        <div className="wa-threads">
+          {loading ? <p className="wa-empty">Loading conversations…</p> : filtered.length ? filtered.map((item) => <button type="button" key={item.phone} onClick={() => { setSelectedPhone(item.phone); setNotice(''); setError(''); }} className={'wa-thread '+(selectedPhone === item.phone ? 'selected' : '')}>
+            <i className="wa-avatar orange">{initials(item.name)}</i><span className="wa-thread-copy"><b>{item.name}</b><small>{item.lastMessage || item.phone}</small></span><span className="wa-thread-meta"><small>{formatTime(item.lastMessageAt)}</small></span>
+          </button>) : <p className="wa-empty">No conversations yet. Start a new chat with your verified test recipient.</p>}
+        </div>
+        <p className="wa-sample-label">Messages sync here after the Meta webhook is configured.</p>
       </aside>
       <section className="wa-chat">
-        <header className="wa-chat-head"><i className="wa-avatar orange">{sampleThreads[selected].initials}</i><div><b>{sampleThreads[selected].name}</b><small>+234 800 000 0000 · Sample contact</small></div><span className="wa-tag">Sample enquiry</span></header>
-        <div className="wa-chat-body">
-          <span className="wa-day">SAMPLE CONVERSATION</span>
-          <div className="wa-bubble incoming">Hello, I’m interested in getting a website for my property listings. Can you help?<small>10:24 AM</small></div>
-          <div className="wa-bubble outgoing">Thank you for reaching out! 🙏 Yes, we can help you build a professional website for your real estate business.<small>10:26 AM · ✓✓</small></div>
-          <div className="wa-bubble incoming">Great! Please send me more details.<small>10:28 AM</small></div>
-        </div>
-        <form className="wa-reply" onSubmit={e=>{e.preventDefault();setReply('');}}><button type="button" aria-label="Attach file"><Icon n="paperclip"/></button><input value={reply} onChange={e=>setReply(e.target.value)} placeholder="Reply is unavailable until WhatsApp is connected…" disabled/><button type="submit" disabled><Icon n="send"/></button></form>
+        {selected || selectedPhone ? <>
+          <header className="wa-chat-head"><i className="wa-avatar orange">{initials(selected?.name || selectedPhone)}</i><div><b>{selected?.name || selectedPhone}</b><small>+{selected?.phone || selectedPhone}</small></div><span className="wa-tag">Cloud API</span></header>
+          <div className="wa-chat-body"><span className="wa-day">MESSAGE HISTORY</span>
+            {selected?.messages?.length ? selected.messages.map((message) => <div key={message.id} className={'wa-bubble '+(message.direction === 'out' ? 'outgoing' : 'incoming')}>{message.text}<small>{formatTime(message.timestamp)} · {message.direction === 'out' ? message.status.replace(/_/g, ' ') : 'received'}</small></div>) : <p className="wa-empty">No messages in this conversation yet. Send the approved test template to begin.</p>}
+          </div>
+          <form className="wa-reply wa-live-reply" onSubmit={sendMessage}>
+            <select aria-label="Message type" value={mode} onChange={(event) => setMode(event.target.value as 'template' | 'text')}><option value="template">Test template</option><option value="text">Text reply</option></select>
+            {mode === 'text' ? <input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Write a message…" maxLength={4096}/> : <span className="wa-template-note">Approved template: hello_world</span>}
+            <button type="submit" disabled={sending || (mode === 'text' && !draft.trim())}>{sending ? '…' : <Icon n="send"/>}</button>
+          </form>
+        </> : <div className="wa-empty-chat"><i className="wa-avatar orange"><Icon n="message"/></i><h3>Your WhatsApp conversations</h3><p>Select a conversation or start a new test chat to send your first message.</p></div>}
       </section>
       <aside className="wa-contact">
-        <h3>Contact details</h3><div className="wa-contact-main"><i className="wa-avatar large orange">{sampleThreads[selected].initials}</i><div><b>{sampleThreads[selected].name}</b><small>+234 800 000 0000</small></div></div>
-        <div className="wa-pills"><span>{sampleThreads[selected].category}</span><span>Website prospect</span></div>
-        <span className="wa-interest"><Icon n="star"/>Interested</span>
-        <div className="wa-assignee"><label>Assigned to</label><select defaultValue="Glory"><option>Glory</option><option>Rachael</option><option>Unassigned</option></select></div>
-        {/* HUNT shortcut is intentionally disabled until that module is reactivated. */}
+        <h3>Connection details</h3><div className="wa-contact-main"><i className="wa-avatar large orange"><Icon n="message"/></i><div><b>Meta WhatsApp Cloud API</b><small>Temporary test sender</small></div></div>
+        <div className="wa-pills"><span>Test mode</span><span>Not production</span></div>
+        <div className="wa-assignee"><label>Webhook status</label><p className="wa-connection-note">Incoming messages and delivery receipts appear after the callback URL and verification token are saved in Meta.</p></div>
+        <div className="wa-assignee"><label>Test recipient</label><b>+234 915 595 8894</b><small>Must remain added in Meta API Setup test recipients.</small></div>
+        <div className="wa-assignee"><label>Test sender ID</label><small>1588792234310803</small></div>
       </aside>
     </div>
-    <p className="wa-footnote"><Icon n="info"/> This is a visual preview with sample data. No messages have been sent and no WhatsApp account is connected.</p>
-    {showSetup&&<div className="wa-modal-backdrop" role="presentation" onClick={()=>setShowSetup(false)}><section className="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-setup-title" onClick={e=>e.stopPropagation()}><button className="wa-modal-close" onClick={()=>setShowSetup(false)} aria-label="Close">×</button><span className="wa-eyebrow">WHATSAPP SETUP</span><h3 id="wa-setup-title">Connect MifiTech’s business number</h3><p>Preferred number: <b>+234 906 785 9200</b></p><div className="wa-notice"><Icon n="info"/> Your number is currently used in the WhatsApp Business app. We must verify Meta eligibility and migration/coexistence options before making changes.</div><ol><li>Confirm Meta Business Portfolio and business verification.</li><li>Check number eligibility and current app registration.</li><li>Configure the official WhatsApp Business Platform and secure webhooks.</li><li>Test inbound messages and approved templates before activation.</li></ol><p className="wa-modal-note">No account changes are made from this preview. The existing app and chats must not be disrupted.</p><button className="wa-connect full" onClick={()=>setShowSetup(false)}>Close setup preview</button></section></div>}
+    <p className="wa-footnote"><Icon n="info"/> This inbox sends through Meta's test number. Your existing WhatsApp Business app number is unchanged.</p>
   </div>;
 }
