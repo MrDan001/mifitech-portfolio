@@ -31,7 +31,6 @@ function cleanPhone(value: unknown) {
 }
 
 async function saveConversation(conversation: WaConversation) {
-  await db(PREFIX + 'unused', { method: 'GET' }).catch(() => undefined);
   await db('site_settings?on_conflict=key', {
     method: 'POST',
     headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
@@ -65,6 +64,22 @@ export async function POST(req: Request) {
 
   if (!/^\d{8,15}$/.test(to)) return json({ error: 'Enter a valid recipient number with country code.' }, 400);
   if (mode === 'text' && (!text || text.length > 4096)) return json({ error: 'Enter a message between 1 and 4,096 characters.' }, 400);
+
+  let previous: WaConversation | null = null;
+  try {
+    const rows = await db<Array<{ value: WaConversation }>>(
+      'site_settings?key=eq.' + encodeURIComponent(PREFIX + to) + '&select=value&limit=1'
+    );
+    previous = rows[0]?.value || null;
+  } catch { /* first message in a new thread */ }
+
+  if (mode === 'text') {
+    const latestInbound = [...(previous?.messages || [])].reverse().find((message) => message.direction === 'in');
+    const inboundAt = latestInbound ? new Date(latestInbound.timestamp).getTime() : 0;
+    if (!inboundAt || Date.now() - inboundAt > 24 * 60 * 60 * 1000) {
+      return json({ error: 'Free-form text is only allowed within 24 hours after the customer messages you. Send an approved template to start or reopen the conversation.' }, 400);
+    }
+  }
 
   const token = process.env.WHATSAPP_TOKEN;
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
@@ -109,14 +124,6 @@ export async function POST(req: Request) {
 
     const now = new Date().toISOString();
     const messageId = String(result?.messages?.[0]?.id || 'local-' + Date.now());
-    let previous: WaConversation | null = null;
-    try {
-      const rows = await db<Array<{ value: WaConversation }>>(
-        'site_settings?key=eq.' + encodeURIComponent(PREFIX + to) + '&select=value&limit=1'
-      );
-      previous = rows[0]?.value || null;
-    } catch { /* first message in a new thread */ }
-
     const message: WaMessage = {
       id: messageId,
       direction: 'out',
