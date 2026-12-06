@@ -81,14 +81,15 @@ export async function POST(req: Request) {
           if (conversation.messages.some((message) => message.id === messageId)) continue;
           const timestamp = incoming.timestamp ? new Date(Number(incoming.timestamp) * 1000).toISOString() : new Date().toISOString();
           conversation.name = name;
-          conversation.messages = [...conversation.messages, {
+          const receivedMessage: WaMessage = {
             id: messageId,
             direction: 'in',
             type: kind,
             text: messageText.slice(0, 4096),
             status: 'received',
             timestamp,
-          }].slice(-100);
+          };
+          conversation.messages = [...conversation.messages, receivedMessage].slice(-100);
           conversation.lastMessage = messageText.slice(0, 4096);
           conversation.lastMessageAt = timestamp;
           conversation.lastDirection = 'in';
