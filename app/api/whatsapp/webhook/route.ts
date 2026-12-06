@@ -77,10 +77,12 @@ export async function POST(req: Request) {
                 ? String(incoming.interactive?.button_reply?.title || incoming.interactive?.list_reply?.title || '[Interactive reply]')
                 : '[' + kind + ' message]';
           const conversation = await readConversation(phone);
+          const messageId = String(incoming.id || 'in-' + Date.now());
+          if (conversation.messages.some((message) => message.id === messageId)) continue;
           const timestamp = incoming.timestamp ? new Date(Number(incoming.timestamp) * 1000).toISOString() : new Date().toISOString();
           conversation.name = name;
           conversation.messages = [...conversation.messages, {
-            id: String(incoming.id || 'in-' + Date.now()),
+            id: messageId,
             direction: 'in',
             type: kind,
             text: messageText.slice(0, 4096),
