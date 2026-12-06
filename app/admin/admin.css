@@ -296,3 +296,26 @@ a.ad-btn{color:#fff}a.ad-btn.lime{color:#fffefa}a.ad-btn.ghost{color:var(--ink)}
   .apd-content .ad-kpi b{font-size:24px}
   .apd-content .ad-btn{white-space:normal}
 }
+
+
+/* WhatsApp Cloud API inbox */
+.wa-alert{padding:12px 15px;border-radius:10px;font-size:13px;font-weight:700}
+.wa-alert.error{background:#fff0ee;color:#a12c21;border:1px solid #f1c6bf}
+.wa-alert.success{background:#edf8ef;color:#24633a;border:1px solid #c9e6d0}
+.wa-new-chat{display:flex;gap:6px;margin:0 0 12px}
+.wa-new-chat input{min-width:0;width:100%;height:40px;padding:0 10px;border:1px solid #e6dcd0;border-radius:9px;font:12px var(--ad-body),Arial}
+.wa-new-chat button{flex:none;padding:0 10px;border:0;border-radius:9px;background:#e75b35;color:#fff;font-size:11px;font-weight:800}
+.wa-empty{padding:22px 12px;color:#817970;font-size:12px;line-height:1.6;text-align:center}
+.wa-empty-chat{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px;text-align:center;color:#68635d}
+.wa-empty-chat h3{color:#171819;font:800 20px var(--ad-display),Arial}
+.wa-empty-chat p{max-width:280px;font-size:13px}
+.wa-empty-chat .wa-avatar{display:grid;place-items:center}
+.wa-empty-chat svg{width:24px;height:24px}
+.wa-live-reply select{height:40px;max-width:130px;padding:0 8px;border:1px solid #e6dcd0;border-radius:9px;background:#fff;color:#333;font-size:11px}
+.wa-template-note{flex:1;color:#777;font-size:12px}
+.wa-live-reply button:last-child:not(:disabled){background:#e75b35;color:#fff}
+.wa-live-reply button:disabled{opacity:.45}
+.wa-connection-note{color:#68635d;font-size:12px;line-height:1.6}
+.wa-contact .wa-assignee b{font-size:13px}
+.wa-contact .wa-assignee small{color:#817970;font-size:11px;line-height:1.5}
+@media(max-width:700px){.wa-new-chat{flex-wrap:wrap}.wa-new-chat input{flex:1 1 100%}.wa-new-chat button{min-height:38px}.wa-live-reply{flex-wrap:wrap}.wa-live-reply select{max-width:120px}.wa-template-note{min-width:100px}.wa-chat{min-height:460px}}
