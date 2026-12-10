@@ -324,3 +324,35 @@
 .mh .mh-band .mh-btn-line{border-color:#ffffff66;color:#fffefa}
 .mh .mh-band .mh-btn-line:hover{background:#fffefa;color:#171819;border-color:#fffefa}
 @media(max-width:700px){.mh .mh-band{padding:44px 0}.mh .mh-band-actions{width:100%}.mh .mh-band-actions .mh-btn{width:100%;text-align:center}}
+
+
+/* Make every prominent homepage action visibly clickable. */
+.mh .mh-service-detail-links a,
+.mh .mh-proj-links a,
+.mh .mh-wa {
+  display:inline-flex;
+  min-height:42px;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:9px 16px;
+  border:1px solid var(--ink);
+  border-radius:9px;
+  background:var(--ink);
+  color:#fff;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.25;
+  transition:background .18s ease,color .18s ease,transform .18s ease;
+}
+.mh .mh-service-detail-links a:hover,
+.mh .mh-proj-links a:hover,
+.mh .mh-wa:hover {
+  background:var(--lime);
+  border-color:var(--lime);
+  color:#fff;
+  transform:translateY(-1px);
+}
+.mh .mh-proj-links { gap:10px; }
+.mh .mh-wa { width:max-content; max-width:100%; }
