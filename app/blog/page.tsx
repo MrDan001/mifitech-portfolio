@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 };
 
 const stories = [
-  { slug: 'what-your-business-website-needs-to-win-customers', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=88', alt: 'A bright, thoughtfully designed modern workspace', number: '01', eyebrow: 'THE DIGITAL BUSINESS', tone: 'warm' },
-  { slug: 'how-to-prepare-for-an-ecommerce-website-in-nigeria', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=88', alt: 'A customer completing an online purchase', number: '02', eyebrow: 'COMMERCE, REIMAGINED', tone: 'cool' },
+  { slug: 'what-your-business-website-needs-to-win-customers', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=88', alt: 'A bright, thoughtfully designed modern workspace', eyebrow: 'THE DIGITAL BUSINESS', tone: 'warm' },
+  { slug: 'how-to-prepare-for-an-ecommerce-website-in-nigeria', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=88', alt: 'A customer completing an online purchase', eyebrow: 'COMMERCE, REIMAGINED', tone: 'cool' },
 ];
 
 const dateLabel = (value: string) => new Date(value + 'T12:00:00Z').toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -38,7 +38,6 @@ export default function BlogPage() {
       '@type': 'ItemList',
       itemListElement: blogPosts.map((post, index) => ({
         '@type': 'ListItem',
-        position: index + 1,
         url: SITE_URL + '/blog/' + post.slug,
         name: post.title,
       })),
@@ -60,7 +59,7 @@ export default function BlogPage() {
         {featured && featuredArt && (
           <section className="wonders-lead" aria-labelledby="wonders-featured-title">
             <Link className="wonders-lead-image" href={'/blog/' + featured.slug} style={{ backgroundImage: 'linear-gradient(180deg, transparent 48%, rgba(18,24,23,.38)), url(' + featuredArt.image + ')' }} aria-label={'Read ' + featured.title}>
-              <span className="wonders-image-stamp">W / 001</span><span className="wonders-image-caption">THE ART OF BUILDING BETTER</span>
+              <span className="wonders-image-caption">THE ART OF BUILDING BETTER</span>
             </Link>
             <div className="wonders-lead-copy">
               <p className="wonders-kicker">✳ &nbsp; EDITOR'S PICK &nbsp; / &nbsp; {featured.category.toUpperCase()}</p>
@@ -73,7 +72,7 @@ export default function BlogPage() {
         )}
 
         <section className="wonders-latest" aria-labelledby="wonders-latest-title">
-          <div className="wonders-section-heading"><div><p className="wonders-kicker">FRESH THINKING</p><h2 id="wonders-latest-title">The latest <em>ideas.</em></h2></div><span>{String(blogPosts.length).padStart(2, '0')} STORIES & COUNTING</span></div>
+          <div className="wonders-section-heading"><div><p className="wonders-kicker">FRESH THINKING</p><h2 id="wonders-latest-title">The latest <em>ideas.</em></h2></div><span>LATEST ARTICLES</span></div>
           <div className="wonders-story-grid">
             {remaining.map((post) => {
               const art = stories.find((story) => story.slug === post.slug);
