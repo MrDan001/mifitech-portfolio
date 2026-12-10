@@ -244,7 +244,7 @@ export default async function IndustrySolutionPage({ params }: { params: Promise
             <div className="industry-faq-list">
               {page.faqs.map((faq, index) => (
                 <details className="industry-faq-item" key={faq.question}>
-                  <summary><span className="industry-faq-number">{String(index + 1).padStart(2, '0')}</span><span className="industry-faq-question">{faq.question}</span><span className="industry-faq-toggle" aria-hidden="true" /></summary>
+                  <summary><span className="industry-faq-question">{faq.question}</span><span className="industry-faq-toggle" aria-hidden="true" /></summary>
                   <div className="industry-faq-answer"><p>{faq.answer}</p></div>
                 </details>
               ))}
