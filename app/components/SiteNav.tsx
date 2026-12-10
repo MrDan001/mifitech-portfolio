@@ -29,7 +29,8 @@ export default function SiteNav({ items = defaultLinks }: { items?: NavItem[] })
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLElement>(null);
-  const routeAliases: Record<string, string> = { '/#services': '/services', '/#demos': '/demos', '/#work': '/projects', '/#testimonials': '/client-reviews', '/#process': '/our-approach', '/#faqs': '/faqs' };\n  const links = items.map((item) => ({ ...item, href: routeAliases[item.href] || item.href }));
+  const routeAliases: Record<string, string> = { '/#services': '/services', '/#demos': '/demos', '/#work': '/projects', '/#testimonials': '/client-reviews', '/#process': '/our-approach', '/#faqs': '/faqs' };
+  const links = items.map((item) => ({ ...item, href: routeAliases[item.href] || item.href }));
   for (const item of defaultLinks) {
     if (!links.some((link) => link.href === item.href)) links.push(item);
   }
