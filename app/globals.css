@@ -2068,3 +2068,15 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
  .industry-faq-question::after,.faq-hub-item summary>span:nth-child(2)::after { font-size:8px; margin-top:7px; }
  .industry-faq-item summary:hover,.faq-hub-item summary:hover { padding-left:8px; padding-right:8px; }
 }
+
+
+/* FAQ questions are intentionally unnumbered and consistently left-aligned. */
+.industry-faq-item summary { grid-template-columns:minmax(0,1fr) 32px; text-align:left; justify-items:stretch; }
+.industry-faq-question { text-align:left; }
+.faq-hub-item summary { grid-template-columns:minmax(0,1fr) 30px; text-align:left; justify-items:stretch; }
+.faq-hub-item summary>span:first-child { text-align:left; }
+.industry-faq-answer, .industry-faq-answer p, .faq-hub-answer, .faq-hub-answer p { text-align:left; }
+@media(max-width:700px) {
+ .industry-faq-item summary { grid-template-columns:minmax(0,1fr) 30px; }
+ .faq-hub-item summary { grid-template-columns:minmax(0,1fr) 28px; }
+}
