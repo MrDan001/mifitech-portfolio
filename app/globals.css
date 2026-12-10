@@ -1552,11 +1552,12 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
   .case-section .hero-actions>a,
   .hero-actions>a,
   .mf-about-founder-contact>a,
-  .case-flyer>div>a
+  .case-flyer>div>a,
+  .mf-about-page .fact a,
+  .back-link
 ),
 .wonders-page :is(.wonders-read-link,.wonders-card-link,.wonders-manifesto>a),
 .wonders-article :is(.wonders-article-top>a,.wonders-read-link),
-.wonders-article-related .wonders-related-grid>a,
 .mh .mh-offer-card>a,
 .mh .mh-service-detail-links>a,
 .mh .mh-proj-links>a {
@@ -1586,11 +1587,12 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
   .case-section .hero-actions>a,
   .hero-actions>a,
   .mf-about-founder-contact>a,
-  .case-flyer>div>a
+  .case-flyer>div>a,
+  .mf-about-page .fact a,
+  .back-link
 ):hover,
 .wonders-page :is(.wonders-read-link,.wonders-card-link,.wonders-manifesto>a):hover,
 .wonders-article :is(.wonders-article-top>a,.wonders-read-link):hover,
-.wonders-article-related .wonders-related-grid>a:hover,
 .mh .mh-offer-card>a:hover,
 .mh .mh-service-detail-links>a:hover,
 .mh .mh-proj-links>a:hover {
