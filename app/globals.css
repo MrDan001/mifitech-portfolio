@@ -1947,8 +1947,7 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
 .industry-detail .industry-faq details { padding:18px 0; border-bottom:1px solid #dcd1c4; }
 .industry-detail .industry-faq summary { display:flex; justify-content:space-between; gap:20px; color:#171819; font-weight:700; cursor:pointer; list-style:none; }
 .industry-detail .industry-faq summary::-webkit-details-marker { display:none; }
-.industry-detail .industry-faq summary:after { content:"+"; color:#e75b35; font-size:20px; line-height:1; }
-.industry-detail .industry-faq details[open] summary:after { content:"−"; }
+/* The FAQ toggle is drawn by .industry-faq-toggle; do not add a second summary icon. */
 .industry-detail .industry-faq details p { max-width:68ch; margin:12px 0 2px; color:#68635d; font-size:14px; line-height:1.75; }
 .industry-detail .industry-cta { display:flex; align-items:center; justify-content:space-between; gap:28px; margin-top:58px; padding:34px; border:0; background:#171819; color:#fffefa; }
 .industry-detail .industry-cta .section-label { color:#ff9976; }
