@@ -1,0 +1,6 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { getSiteContent } from '@/lib/site-content';
+import { projectPath } from '@/lib/project-slug';
+export const metadata: Metadata = { title: 'Our Work | MifiTech', description: 'Explore selected websites, applications and digital products built by MifiTech.' };
+export default async function ProjectsPage(){ const content=await getSiteContent(); const projects=content.projects.filter(p=>p.visible!==false); return <main className="studio-shell"><div className="case wrap" style={{paddingTop:'4rem',paddingBottom:'5rem'}}><p className="section-label">MIFITECH / SELECTED WORK</p><h1>Projects built with purpose.</h1><p className="case-intro">A closer look at websites, applications and digital products developed by MifiTech.</p><div className="case-study-grid">{projects.map(p=><article key={p.slug}><p className="section-label">{p.type}</p><h2>{p.name}</h2><p>{p.text}</p><ul>{p.stack.slice(0,4).map(x=><li key={x}>{x}</li>)}</ul><Link href={projectPath(p.slug)}>View project details ↗</Link>{p.websiteUrl&&<> · <a href={p.websiteUrl} target="_blank" rel="noreferrer">Visit live site</a></>}</article>)}</div></div></main> }
