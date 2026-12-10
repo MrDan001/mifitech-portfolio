@@ -44,7 +44,7 @@ export default function ServiceLandingPage({ page, projects = [] }: { page: Serv
           <p className="section-label">WHAT THE PROJECT SHOULD DELIVER</p>
           <h2>Built around what your customers need to do.</h2>
           <div className="facts">
-            {page.outcomes.map((item, index) => (
+            {page.outcomes.map((item) => (
               <div className="fact" key={item.title}>
                 <div><strong>{item.title}</strong><p>{item.body}</p></div>
               </div>
@@ -56,7 +56,7 @@ export default function ServiceLandingPage({ page, projects = [] }: { page: Serv
           <p className="section-label">A CLEAR WORKING PROCESS</p>
           <h2>From first conversation to launch.</h2>
           <div className="facts">
-            {page.process.map((item, index) => (
+            {page.process.map((item) => (
               <div className="fact" key={item.title}>
                 <div><strong>{item.title}</strong><p>{item.body}</p></div>
               </div>
