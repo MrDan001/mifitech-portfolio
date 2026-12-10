@@ -20,7 +20,7 @@ function Block({ s }: { s: Section }) {
     case 'cards':
       return (<section className="rd-sec rd-soft"><div className="rd-wrap"><h2>{s.title}</h2>{s.intro && <p className="rd-intro">{s.intro}</p>}<div className="rd-cards">{s.items.map((i) => <article className="rd-card" key={i.t}>{i.img && <div className="rd-img" style={photo(i.img)} role="img" aria-label={i.t} />}<div className="rd-card-body"><b>{i.t}</b>{i.d && <span>{i.d}</span>}{i.p && <strong>{i.p}</strong>}</div></article>)}</div></div></section>);
     case 'steps':
-      return (<section className="rd-sec rd-soft"><div className="rd-wrap"><h2>{s.title}</h2><ol className="rd-steps">{s.items.map((i, n) => <li key={i.t}><b>{i.t}</b><span>{i.d}</span></li>)}</ol></div></section>);
+      return (<section className="rd-sec rd-soft"><div className="rd-wrap"><h2>{s.title}</h2><ol className="rd-steps">{s.items.map((i) => <li key={i.t}><b>{i.t}</b><span>{i.d}</span></li>)}</ol></div></section>);
     case 'people':
       return (<section className="rd-sec"><div className="rd-wrap"><h2>{s.title}</h2><div className="rd-people">{s.items.map((i) => <div className="rd-person" key={i.t}><i>{i.t.replace(/^Dr\.\s*/, '').split(' ').map((w) => w[0]).slice(0, 2).join('')}</i><div><b>{i.t}</b><span>{i.d}</span></div></div>)}</div></div></section>);
     case 'gallery':
