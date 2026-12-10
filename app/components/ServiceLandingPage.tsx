@@ -46,7 +46,6 @@ export default function ServiceLandingPage({ page, projects = [] }: { page: Serv
           <div className="facts">
             {page.outcomes.map((item, index) => (
               <div className="fact" key={item.title}>
-                <small>{String(index + 1).padStart(2, '0')}</small>
                 <div><strong>{item.title}</strong><p>{item.body}</p></div>
               </div>
             ))}
@@ -59,7 +58,6 @@ export default function ServiceLandingPage({ page, projects = [] }: { page: Serv
           <div className="facts">
             {page.process.map((item, index) => (
               <div className="fact" key={item.title}>
-                <small>{String(index + 1).padStart(2, '0')}</small>
                 <div><strong>{item.title}</strong><p>{item.body}</p></div>
               </div>
             ))}
