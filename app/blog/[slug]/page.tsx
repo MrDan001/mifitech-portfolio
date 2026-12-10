@@ -73,7 +73,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           <p className="wonders-article-dropcap">{post.intro}</p>
           {post.sections.map((section, index) => (
             <section key={section.heading}>
-              <span className="wonders-article-number">{String(index + 1).padStart(2, '0')}</span>
+              
               <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph, paragraphIndex) => <p key={paragraphIndex}>{paragraph}</p>)}
               {section.bullets && <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
