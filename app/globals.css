@@ -2080,3 +2080,10 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
  .industry-faq-item summary { grid-template-columns:minmax(0,1fr) 30px; }
  .faq-hub-item summary { grid-template-columns:minmax(0,1fr) 28px; }
 }
+
+
+/* Editorial cleanup: remove decorative sequence-number styling site-wide. */
+.studio-service-number,.industry-card-number,.wonders-article-number { display:none !important; }
+.mf-about-process { list-style:none; padding-left:0; }
+.mf-about-process li { list-style:none; }
+.mf-approach-stages { list-style:none; }
