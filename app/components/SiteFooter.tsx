@@ -5,12 +5,12 @@ import { usePathname } from 'next/navigation';
 
 type NavItem = { label: string; href: string };
 const defaultLinks: NavItem[] = [
-  { label: 'Services', href: '/#services' },
-  { label: 'Demo studio', href: '/#demos' },
-  { label: 'Our work', href: '/#work' },
-  { label: 'Client reviews', href: '/#testimonials' },
-  { label: 'Our approach', href: '/#process' },
-  { label: 'FAQs', href: '/#faqs' },
+  { label: 'Services', href: '/services' },
+  { label: 'Demo studio', href: '/demos' },
+  { label: 'Our work', href: '/projects' },
+  { label: 'Client reviews', href: '/client-reviews' },
+  { label: 'Our approach', href: '/our-approach' },
+  { label: 'FAQs', href: '/faqs' },
   { label: 'Website guide', href: '/how-to-build-a-website-in-nigeria' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
@@ -19,7 +19,7 @@ const defaultLinks: NavItem[] = [
 export default function SiteFooter({ items = defaultLinks, tagline = 'Websites, apps and digital solutions built for business.' }: { items?: NavItem[]; tagline?: string }) {
   const pathname = usePathname();
   if (pathname === '/admin' || pathname.startsWith('/admin/') || pathname.startsWith('/demos/') || pathname.startsWith('/previews/') || pathname.startsWith('/proposal/')) return null;
-  const links = [...items];
+  const routeAliases: Record<string, string> = { '/#services': '/services', '/#demos': '/demos', '/#work': '/projects', '/#testimonials': '/client-reviews', '/#process': '/our-approach', '/#faqs': '/faqs' };\n  const links = items.map((item) => ({ ...item, href: routeAliases[item.href] || item.href }));
   for (const item of defaultLinks) if (!links.some((link) => link.href === item.href)) links.push(item);
   return (
     <footer className="mifi-site-footer">
