@@ -135,6 +135,7 @@ export default async function Home() {
             <div className="studio-form-card mh-form"><ContactForm email={contact.email} /></div>
           </div>
         </section>
+        </div>
       </main>
       <WhatsAppButton message={WA_MESSAGE} />
     </div>
