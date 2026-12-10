@@ -79,13 +79,13 @@ export const defaultSiteContent: SiteContent = {
   },
   sections: {
     services: {
-      label: '01 / OUR SERVICES',
+      label: 'OUR SERVICES',
       title: 'Everything You Need to',
       emphasis: 'Succeed Online.',
       intro: 'Practical digital solutions, from the first design decision to the support that keeps your business moving.',
     },
     demos: {
-      label: '02 / WEBSITE DEMO STUDIO',
+      label: 'WEBSITE DEMO STUDIO',
       title: 'Explore Our Industry',
       emphasis: 'Website Demos.',
       intro: 'See how your business could look with a professional website. Choose an industry to explore a live concept, then tell us what you need.',
@@ -94,13 +94,13 @@ export const defaultSiteContent: SiteContent = {
       noteLink: 'Request Your Own Website',
     },
     work: {
-      label: '03 / OUR WORK',
+      label: 'OUR WORK',
       title: 'Selected work.',
       emphasis: 'Real products.',
       intro: 'Digital products and platforms from the MifiTech portfolio. Explore the thinking and experience behind each build.',
     },
     about: {
-      label: '04 / WHY MIFITECH',
+      label: 'WHY MIFITECH',
       title: 'A hands-on digital studio for',
       emphasis: 'real-world work.',
       paragraphs: [
@@ -110,7 +110,7 @@ export const defaultSiteContent: SiteContent = {
       linkLabel: 'See how we work',
     },
     process: {
-      label: '05 / THE APPROACH',
+      label: 'THE APPROACH',
       title: 'Good work.',
       emphasis: 'Clear process.',
       intro: "No unnecessary complexity. You'll know what we're making, what it costs and what happens next.",
@@ -124,7 +124,7 @@ export const defaultSiteContent: SiteContent = {
       href: '/how-to-build-a-website-in-nigeria',
     },
     contact: {
-      label: '06 / YOUR PROJECT',
+      label: 'YOUR PROJECT',
       title: "Let's build something",
       emphasis: 'great.',
       intro: 'Tell us about your business and what you want your website to achieve. We\'ll help you work out the right next step.',
