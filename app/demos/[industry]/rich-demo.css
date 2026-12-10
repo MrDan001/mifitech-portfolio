@@ -48,7 +48,7 @@
 .rd-gallery .rd-img{border-radius:14px}
 .rd-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:20px}
 .rd-steps li{display:grid;gap:4px;align-content:start}
-.rd-steps em{font:700 36px var(--head);font-style:normal;color:var(--a)}
+
 .rd-steps b{font-size:20px}.rd-steps span{opacity:.75}
 .rd-people{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:20px}
 .rd-person{display:flex;gap:14px;align-items:center;padding:18px;border:1px solid #0000001f;border-radius:14px;background:#fff}
