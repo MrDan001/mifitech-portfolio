@@ -122,7 +122,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section className="mh-sec mh-contact" id="contact">
+        <div className="mh-dark">\n        <section className="mh-sec mh-contact" id="contact">
           <div className="mh-wrap mh-two">
             <div>
               <h2>Let’s talk about your project.</h2>
