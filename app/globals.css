@@ -1545,6 +1545,24 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
 }
 
 
+/* Project links in the founder profile are actions, not inline reading links. */
+.mf-about-page .fact a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:42px;
+  margin-top:12px;
+  padding:9px 15px;
+  border:1px solid #171819;
+  border-radius:9px;
+  background:#171819;
+  color:#fffefa;
+  font-size:12px;
+  font-weight:800;
+  text-decoration:none;
+}
+.mf-about-page .fact a:hover { background:#e75b35; border-color:#e75b35; color:#fff; }
 /* Consistent button affordance for standalone actions across public pages. */
 :where(.case,.mf-about-page,.service-landing) :is(
   .case-study-grid article>a,
