@@ -235,10 +235,20 @@ export default async function IndustrySolutionPage({ params }: { params: Promise
               </div>
             </section>
           )}
-          <section className="case-section">
-            <p className="section-label">COMMON QUESTIONS</p>
-            <h2>A few practical questions.</h2>
-            {page.faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+          <section className="case-section industry-faq" aria-labelledby="industry-faq-title">
+            <div className="industry-faq-heading">
+              <p className="section-label">ANSWERS BEFORE YOU BEGIN</p>
+              <h2 id="industry-faq-title">What you may want to know about {page.title.toLowerCase()}.</h2>
+              <p>A few clear answers to help you understand what your website can do and how the project can work.</p>
+            </div>
+            <div className="industry-faq-list">
+              {page.faqs.map((faq, index) => (
+                <details className="industry-faq-item" key={faq.question}>
+                  <summary><span className="industry-faq-number">{String(index + 1).padStart(2, '0')}</span><span className="industry-faq-question">{faq.question}</span><span className="industry-faq-toggle" aria-hidden="true" /></summary>
+                  <div className="industry-faq-answer"><p>{faq.answer}</p></div>
+                </details>
+              ))}
+            </div>
           </section>
           <section className="case-section case-cta industry-cta">
             <div><p className="section-label">START YOUR PROJECT</p><h2>Let’s make your website work harder.</h2><p>Share what your business does, what customers need from you and what you want the website to handle.</p></div>
