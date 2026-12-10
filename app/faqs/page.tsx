@@ -21,7 +21,7 @@ export default async function FAQsPage() {
           <div className="faq-hub-list">
             {content.faqs.map((f, i) => (
               <details className="faq-hub-item" key={f.question + i}>
-                <summary><span className="faq-hub-number">{String(i + 1).padStart(2, '0')}</span><span>{f.question}</span><i aria-hidden="true" /></summary>
+                <summary><span>{f.question}</span><i aria-hidden="true" /></summary>
                 <div className="faq-hub-answer"><p>{f.answer}</p></div>
               </details>
             ))}
