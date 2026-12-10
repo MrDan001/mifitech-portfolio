@@ -192,32 +192,32 @@ export default async function IndustrySolutionPage({ params }: { params: Promise
     })),
   };
   return (
-    <div className="studio-shell">
-      <main className="case wrap service-landing">
-        <nav className="case-breadcrumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/#industry-solutions">Industries</Link><span aria-hidden="true">/</span><span aria-current="page">{page.title}</span></nav>
+    <div className="studio-shell industry-page">
+      <main className="case wrap service-landing industry-detail">
+        <nav className="case-breadcrumbs industry-breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/solutions">Industries</Link><span aria-hidden="true">/</span><span aria-current="page">{page.title}</span></nav>
         <article>
-          <header className="case-hero">
+          <header className="case-hero industry-hero">
             <div>
               <p className="section-label">{page.eyebrow}</p>
               <h1>{page.title}</h1>
               <p className="case-intro">{page.intro}</p>
               <div className="hero-actions">
-                <Link className="button button-dark" href={'/demos/' + page.demo}>Explore the working concept</Link>
-                <Link className="button button-light" href={'/?demo=' + encodeURIComponent(page.demo) + '#contact'}>Request a similar website</Link>
+                <Link className="button button-dark" href={'/demos/' + page.demo}>View the website example</Link>
+                <Link className="button button-light" href={'/?demo=' + encodeURIComponent(page.demo) + '#contact'}>Plan a website for my business</Link>
               </div>
             </div>
           </header>
           <section className="case-section">
             <p className="section-label">BUILT AROUND YOUR INDUSTRY</p>
-            <h2>What your website can include.</h2>
+            <h2>The parts your customers will use.</h2>
             <div className="facts">
               {page.outcomes.map((item, index) => <div className="fact" key={item.title}><small>{String(index + 1).padStart(2, '0')}</small><strong>{item.title}</strong><p>{item.body}</p></div>)}
             </div>
           </section>
           <section className="case-section">
             <p className="section-label">EXPLORE THE EXPERIENCE</p>
-            <h2>Try an industry website concept.</h2>
-            <p>This demonstration uses an illustrative sample brand and content. It shows the kind of customer journey MifiTech can tailor to your actual business.</p>
+            <h2>Take a closer look at the example.</h2>
+            <p>The example uses a fictional business, so you can explore the layout and customer journey without mistaking it for a live client website. We’ll adapt the structure, content and features to your business.</p>
             <div className="hero-actions"><Link className="button button-dark" href={'/demos/' + page.demo}>{page.demoLabel}</Link></div>
           </section>
           {relatedProject && (
@@ -237,11 +237,11 @@ export default async function IndustrySolutionPage({ params }: { params: Promise
           )}
           <section className="case-section">
             <p className="section-label">COMMON QUESTIONS</p>
-            <h2>Questions about {page.title.toLowerCase()}.</h2>
+            <h2>A few practical questions.</h2>
             {page.faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
           </section>
-          <section className="case-section case-cta">
-            <div><p className="section-label">START YOUR PROJECT</p><h2>Need a website for your business?</h2><p>Tell MifiTech about your business, the features you need and the result you want to achieve.</p></div>
+          <section className="case-section case-cta industry-cta">
+            <div><p className="section-label">START YOUR PROJECT</p><h2>Let’s make your website work harder.</h2><p>Share what your business does, what customers need from you and what you want the website to handle.</p></div>
             <div className="hero-actions"><Link className="button button-dark" href={'/?demo=' + encodeURIComponent(page.demo) + '#contact'}>Discuss your website</Link></div>
           </section>
         </article>
