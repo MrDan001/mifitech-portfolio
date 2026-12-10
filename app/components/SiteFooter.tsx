@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 type NavItem = { label: string; href: string };
 const defaultLinks: NavItem[] = [
   { label: 'Services', href: '/services' },
+  { label: 'Industry solutions', href: '/solutions' },
   { label: 'Demo studio', href: '/demos' },
   { label: 'Our work', href: '/projects' },
   { label: 'Client reviews', href: '/client-reviews' },
