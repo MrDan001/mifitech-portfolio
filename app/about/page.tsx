@@ -63,9 +63,9 @@ export default async function AboutPage() {
         <section className="case-section">
           <p className="section-label">WHAT MIFITECH FOCUSES ON</p>
           <div className="mf-about-focus">
-            <article><span>01</span><h3>WEB PRESENCE</h3><p>Professional websites that help organisations explain what they do, build trust and reach the right audience.</p></article>
-            <article><span>02</span><h3>DIGITAL PRODUCTS</h3><p>Web applications and online platforms designed around real users, useful features and clear workflows.</p></article>
-            <article><span>03</span><h3>CONNECTED SYSTEMS</h3><p>Integrations, databases and deployment infrastructure that help digital services work reliably together.</p></article>
+            <article><h3>WEB PRESENCE</h3><p>Professional websites that help organisations explain what they do, build trust and reach the right audience.</p></article>
+            <article><h3>DIGITAL PRODUCTS</h3><p>Web applications and online platforms designed around real users, useful features and clear workflows.</p></article>
+            <article><h3>CONNECTED SYSTEMS</h3><p>Integrations, databases and deployment infrastructure that help digital services work reliably together.</p></article>
           </div>
         </section>
 
@@ -104,12 +104,12 @@ export default async function AboutPage() {
         <section className="case-section">
           <p className="section-label">OUR DELIVERY APPROACH</p>
           <h2>Clear scope. Careful build. Ongoing improvement.</h2>
-          <ol>
+          <ul className="mf-about-process">
             <li><strong>Understand the goal.</strong> We clarify the audience, business need and what the solution should achieve.</li>
             <li><strong>Plan the experience.</strong> We agree the structure, content, features, responsibilities and project scope before development.</li>
             <li><strong>Build and test.</strong> We develop the agreed solution and check its key journeys across devices and screen sizes.</li>
             <li><strong>Launch and support.</strong> We prepare the project for release and can continue with maintenance, updates and improvements.</li>
-          </ol>
+          </ul>
         </section>
 
         {projects.length > 0 && <section className="case-section">
