@@ -1543,3 +1543,74 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
 .studio-shell .studio-mobile-cta {
   cursor:pointer;
 }
+
+
+/* Consistent button affordance for standalone actions across public pages. */
+:where(.case,.mf-about-page,.service-landing) :is(
+  .case-study-grid article>a,
+  .case-section>a,
+  .case-section .hero-actions>a,
+  .hero-actions>a,
+  .mf-about-founder-contact>a,
+  .case-flyer>div>a
+),
+.wonders-page :is(.wonders-read-link,.wonders-card-link,.wonders-manifesto>a),
+.wonders-article :is(.wonders-article-top>a,.wonders-read-link),
+.wonders-article-related .wonders-related-grid>a,
+.mh .mh-offer-card>a,
+.mh .mh-service-detail-links>a,
+.mh .mh-proj-links>a {
+  display:inline-flex;
+  width:max-content;
+  max-width:100%;
+  min-height:42px;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:16px;
+  padding:10px 16px;
+  border:1px solid #171819;
+  border-radius:9px;
+  background:#171819;
+  color:#fffefa;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:800;
+  line-height:1.35;
+  box-shadow:0 2px 0 rgba(23,24,25,.08);
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+:where(.case,.mf-about-page,.service-landing) :is(
+  .case-study-grid article>a,
+  .case-section>a,
+  .case-section .hero-actions>a,
+  .hero-actions>a,
+  .mf-about-founder-contact>a,
+  .case-flyer>div>a
+):hover,
+.wonders-page :is(.wonders-read-link,.wonders-card-link,.wonders-manifesto>a):hover,
+.wonders-article :is(.wonders-article-top>a,.wonders-read-link):hover,
+.wonders-article-related .wonders-related-grid>a:hover,
+.mh .mh-offer-card>a:hover,
+.mh .mh-service-detail-links>a:hover,
+.mh .mh-proj-links>a:hover {
+  background:#e75b35;
+  border-color:#e75b35;
+  color:#fff;
+  text-decoration:none;
+  transform:translateY(-2px);
+  box-shadow:0 7px 16px rgba(231,91,53,.18);
+}
+.wonders-page .wonders-read-link,
+.wonders-page .wonders-card-link { border-bottom:1px solid #171819; padding-bottom:10px; }
+.wonders-article .wonders-article-top>a { margin-top:0; }
+.mh .mh-offer-card>a { margin-top:auto; }
+:where(.case,.mf-about-page,.service-landing) a:focus-visible,
+.wonders-page a:focus-visible,
+.wonders-article a:focus-visible { outline:3px solid #e75b35; outline-offset:3px; }
+@media(max-width:600px){
+  :where(.case,.mf-about-page,.service-landing) :is(.case-study-grid article>a,.case-section>a,.hero-actions>a,.mf-about-founder-contact>a,.case-flyer>div>a),
+  .wonders-page :is(.wonders-read-link,.wonders-card-link,.wonders-manifesto>a),
+  .wonders-article :is(.wonders-article-top>a,.wonders-read-link),
+  .mh .mh-offer-card>a { min-height:44px; }
+}
