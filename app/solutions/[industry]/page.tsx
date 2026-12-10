@@ -211,7 +211,7 @@ export default async function IndustrySolutionPage({ params }: { params: Promise
             <p className="section-label">BUILT AROUND YOUR INDUSTRY</p>
             <h2>The parts your customers will use.</h2>
             <div className="facts">
-              {page.outcomes.map((item, index) => <div className="fact" key={item.title}><small>{String(index + 1).padStart(2, '0')}</small><strong>{item.title}</strong><p>{item.body}</p></div>)}
+              {page.outcomes.map((item, index) => <div className="fact" key={item.title}><strong>{item.title}</strong><p>{item.body}</p></div>)}
             </div>
           </section>
           <section className="case-section">
