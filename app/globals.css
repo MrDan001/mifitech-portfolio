@@ -2087,3 +2087,8 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
 .mf-about-process { list-style:none; padding-left:0; }
 .mf-about-process li { list-style:none; }
 .mf-approach-stages { list-style:none; }
+
+/* Remove residual visual list counters and legacy numbered markers. */
+ol { list-style:none; padding-left:0; }
+ol > li::marker { content:""; }
+.mh-step b,.fact small,.demo-image-index { display:none !important; }
