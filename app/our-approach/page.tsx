@@ -1,0 +1,5 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { getSiteContent } from '@/lib/site-content';
+export const metadata: Metadata = { title: 'Our Approach | MifiTech', description: 'Learn how MifiTech scopes, designs, develops, tests and launches digital projects.' };
+export default async function ApproachPage(){ const content=await getSiteContent(); return <main className="studio-shell"><div className="case wrap" style={{paddingTop:'4rem',paddingBottom:'5rem'}}><p className="section-label">MIFITECH / HOW WE WORK</p><h1>A clear process, from first conversation to launch.</h1><p className="case-intro">Every project starts with understanding the goal. We agree the scope and expectations before development begins.</p><ol className="case-section">{content.stages.map(s=><li key={s.n+s.title} style={{marginBottom:'1.5rem'}}><span className="section-label">{s.n}</span><h2>{s.title}</h2><p>{s.body}</p></li>)}</ol><section className="case-section"><h2>Have a project in mind?</h2><Link className="button button-dark" href="/#contact">Start a conversation</Link></section></div></main> }
