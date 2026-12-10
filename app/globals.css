@@ -1472,3 +1472,74 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
 .studio-form-card .form-footnote a,.studio-form-card .form-error a{color:#ffb092}
 .studio-form-card .form-error{padding:12px 14px;border:1px solid #9c5948;border-radius:9px;background:rgba(156,89,72,.12);color:#ffd7cb;font-size:12px;line-height:1.65}
 @media(max-width:600px){.studio-form-card .contact-form .form-row{grid-template-columns:1fr;gap:17px}.studio-form-card .contact-form{gap:17px}.studio-form-card .form-submit{width:100%}.studio-form-card .country-picker-menu{width:min(280px,calc(100vw - 54px))}}
+
+
+/* Clear action affordances: navigation actions should read as buttons, not inline text. */
+.studio-shell .studio-inline-link,
+.studio-shell .studio-text-button,
+.studio-shell .studio-demo-visit,
+.studio-shell .studio-guide a,
+.studio-shell .studio-work-copy footer a:first-child {
+  display:inline-flex;
+  width:max-content;
+  max-width:100%;
+  min-height:42px;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:0 16px;
+  border:1px solid var(--s-accent);
+  border-radius:24px;
+  background:var(--s-accent);
+  color:#fff;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.25;
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.studio-shell .studio-inline-link:hover,
+.studio-shell .studio-text-button:hover,
+.studio-shell .studio-demo-visit:hover,
+.studio-shell .studio-guide a:hover,
+.studio-shell .studio-work-copy footer a:first-child:hover {
+  background:#b9401d;
+  border-color:#b9401d;
+  color:#fff;
+  transform:translateY(-1px);
+  box-shadow:0 5px 14px rgba(185,64,29,.16);
+}
+.studio-shell .studio-demo-info>div a,
+.studio-shell .studio-work-copy>div>a {
+  width:38px;
+  height:38px;
+  min-width:38px;
+  display:inline-grid;
+  place-items:center;
+  border:1px solid var(--s-line);
+  border-radius:50%;
+  background:#fff;
+  color:var(--s-ink);
+  text-decoration:none;
+  font-size:17px;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.studio-shell .studio-demo-info>div a:hover,
+.studio-shell .studio-work-copy>div>a:hover {
+  background:var(--s-ink);
+  border-color:var(--s-ink);
+  color:#fff;
+}
+.studio-shell a:focus-visible,
+.mh a:focus-visible {
+  outline:3px solid #d94f25;
+  outline-offset:3px;
+}
+.studio-shell .studio-button,
+.studio-shell .studio-nav-actions>a,
+.studio-shell .studio-demo-bottom>a,
+.studio-shell .demo-header-cta,
+.studio-shell .demo-button,
+.studio-shell .studio-mobile-cta {
+  cursor:pointer;
+}
