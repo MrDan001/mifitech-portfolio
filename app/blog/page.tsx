@@ -36,7 +36,7 @@ export default function BlogPage() {
     isPartOf: { '@type': 'WebSite', name: 'MifiTech', url: SITE_URL },
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: blogPosts.map((post, index) => ({
+      itemListElement: blogPosts.map((post) => ({
         '@type': 'ListItem',
         url: SITE_URL + '/blog/' + post.slug,
         name: post.title,
