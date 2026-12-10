@@ -7,18 +7,18 @@ import { useEffect, useRef, useState } from 'react';
 
 type NavItem = { label: string; href: string };
 const defaultLinks: NavItem[] = [
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Website design', href: '/website-design' },
   { label: 'E-commerce', href: '/ecommerce-website-development' },
   { label: 'Web applications', href: '/web-application-development' },
   { label: 'Business software', href: '/business-management-software' },
   { label: 'Inventory software', href: '/inventory-management-software' },
   { label: 'SEO services', href: '/seo-services' },
-  { label: 'Demo studio', href: '/#demos' },
-  { label: 'Our work', href: '/#work' },
-  { label: 'Client reviews', href: '/#testimonials' },
-  { label: 'Our approach', href: '/#process' },
-  { label: 'FAQs', href: '/#faqs' },
+  { label: 'Demo studio', href: '/demos' },
+  { label: 'Our work', href: '/projects' },
+  { label: 'Client reviews', href: '/client-reviews' },
+  { label: 'Our approach', href: '/our-approach' },
+  { label: 'FAQs', href: '/faqs' },
   { label: 'Website guide', href: '/how-to-build-a-website-in-nigeria' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
@@ -29,12 +29,12 @@ export default function SiteNav({ items = defaultLinks }: { items?: NavItem[] })
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileNavRef = useRef<HTMLElement>(null);
-  const links = [...items];
+  const routeAliases: Record<string, string> = { '/#services': '/services', '/#demos': '/demos', '/#work': '/projects', '/#testimonials': '/client-reviews', '/#process': '/our-approach', '/#faqs': '/faqs' };\n  const links = items.map((item) => ({ ...item, href: routeAliases[item.href] || item.href }));
   for (const item of defaultLinks) {
     if (!links.some((link) => link.href === item.href)) links.push(item);
   }
   // The desktop bar shows only the main sections; the mobile menu and footer list everything.
-  const primaryHrefs = ['/#services', '/#demos', '/#work', '/#process', '/about'];
+  const primaryHrefs = ['/services', '/demos', '/projects', '/our-approach', '/about'];
   const primary = links.filter((link) => primaryHrefs.includes(link.href));
   const desktopLinks = primary.length >= 3 ? primary : links.slice(0, 5);
 
