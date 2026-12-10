@@ -2040,3 +2040,31 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
  .faq-hub-item summary { grid-template-columns:28px minmax(0,1fr) 28px; gap:10px; padding:18px 0; font-size:14px; }
  .faq-hub-answer { padding:0 36px 19px 38px; }
 }
+
+
+/* Make FAQ rows unmistakably interactive */
+.industry-faq-item summary,
+.faq-hub-item summary { position:relative; cursor:pointer; border-radius:5px; transition:background .18s,padding .18s; }
+.industry-faq-item summary:hover,
+.faq-hub-item summary:hover { background:#f3ece3; padding-left:12px; padding-right:12px; }
+.industry-faq-question::after {
+  display:block; margin-top:6px; color:#a09588; content:"SELECT TO READ ANSWER";
+  font:800 9px/1.3 var(--sans,Arial,sans-serif); letter-spacing:1.1px;
+}
+.industry-faq-toggle { background:#f3ece3; border-color:#c8b9a8; }
+.industry-faq-item summary:hover .industry-faq-toggle { background:#e75b35; border-color:#e75b35; }
+.industry-faq-item summary:hover .industry-faq-toggle:before,
+.industry-faq-item summary:hover .industry-faq-toggle:after { background:#fff; }
+.industry-faq-item[open] .industry-faq-question::after { content:"ANSWER SHOWN"; color:#e75b35; }
+.faq-hub-item summary { position:relative; }
+.faq-hub-item summary>span:nth-child(2)::after {
+  display:block; margin-top:6px; color:#a09588; content:"TAP TO READ ANSWER";
+  font:800 9px/1.3 var(--sans,Arial,sans-serif); letter-spacing:1.1px;
+}
+.faq-hub-item summary:hover i { background:#e75b35; border-color:#e75b35; }
+.faq-hub-item summary:hover i:before,.faq-hub-item summary:hover i:after { background:#fff; }
+.faq-hub-item[open] summary>span:nth-child(2)::after { content:"ANSWER SHOWN"; color:#e75b35; }
+@media(max-width:700px) {
+ .industry-faq-question::after,.faq-hub-item summary>span:nth-child(2)::after { font-size:8px; margin-top:7px; }
+ .industry-faq-item summary:hover,.faq-hub-item summary:hover { padding-left:8px; padding-right:8px; }
+}
