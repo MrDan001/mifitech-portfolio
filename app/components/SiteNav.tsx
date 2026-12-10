@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 type NavItem = { label: string; href: string };
 const defaultLinks: NavItem[] = [
   { label: 'Services', href: '/services' },
+  { label: 'Industry solutions', href: '/solutions' },
   { label: 'Website design', href: '/website-design' },
   { label: 'E-commerce', href: '/ecommerce-website-development' },
   { label: 'Web applications', href: '/web-application-development' },
