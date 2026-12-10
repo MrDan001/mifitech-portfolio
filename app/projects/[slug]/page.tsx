@@ -91,7 +91,7 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
           <div><p className="section-label">THE ROLE &amp; OUTCOME</p><h2>What it delivers</h2><p><strong>{study.role}</strong></p><p>{study.outcome}</p></div>
         </section>}
         <section className="case-section"><p className="section-label">THE STACK</p><h2>Technology</h2><div className="tag-row-new">{project.stack.map((item) => <span key={item}>{item}</span>)}</div></section>
-        <section className="case-section"><p className="section-label">PROJECT SCOPE</p><h2>What&apos;s included</h2><div className="facts">{project.features.map((item, index) => <div className="fact" key={item}><small>{String(index + 1).padStart(2, '0')}</small><strong>{item}</strong></div>)}</div></section>
+        <section className="case-section"><p className="section-label">PROJECT SCOPE</p><h2>What&apos;s included</h2><div className="facts">{project.features.map((item, index) => <div className="fact" key={item}><strong>{item}</strong></div>)}</div></section>
         {(study?.gallery?.length ?? 0) > 0 && study && <section className="case-section">
           <p className="section-label">PRODUCT GALLERY</p><h2>Inside the experience</h2>
           <div className="case-gallery">{(study.gallery || []).map((image, index) => <img src={image} alt={project.name + ' product screenshot ' + (index + 1)} key={image} loading="lazy" />)}</div>
