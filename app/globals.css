@@ -2092,3 +2092,62 @@ html[data-theme="dark"] .studio-mobile-nav a{color:#eef3f3;border-color:#304147}
 ol { list-style:none; padding-left:0; }
 ol > li::marker { content:""; }
 .mh-step b,.fact small,.demo-image-index { display:none !important; }
+
+
+/* Solutions directory — remove the retired number gutter and give each industry room to breathe. */
+.industry-index-wrap { width:min(1120px,calc(100% - 56px)); padding:34px 0 104px; }
+.industry-index-wrap > .industry-breadcrumb { margin-bottom:64px; }
+.industry-index-hero { max-width:900px; padding-bottom:48px; }
+.industry-index-hero h1 { max-width:850px; font-size:clamp(48px,6.6vw,78px); line-height:1.01; letter-spacing:-3.4px; }
+.industry-index-hero > p:not(.section-label) { max-width:650px; font-size:16px; line-height:1.8; }
+.industry-index-note { gap:10px; }
+.industry-index-note::before { content:""; width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:#e75b35; }
+.industry-directory { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; border:0; margin-top:30px; }
+.industry-directory-card,
+.industry-directory-card:nth-child(odd),
+.industry-directory-card:nth-child(even) {
+  display:flex; flex-direction:column; align-items:flex-start; gap:24px;
+  min-width:0; min-height:250px; padding:28px 28px 24px;
+  border:1px solid #e4dacf; background:#fffefa;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.industry-directory-card:hover {
+  transform:translateY(-3px); border-color:#d6a18e;
+  box-shadow:0 16px 38px rgba(48,37,25,.07);
+}
+.industry-card-copy { width:100%; }
+.industry-card-copy h2 { font-size:clamp(23px,2.5vw,29px); line-height:1.15; letter-spacing:-.8px; }
+.industry-card-copy p { max-width:48ch; margin:12px 0 16px; font-size:13px; line-height:1.8; }
+.industry-card-copy small { display:inline-block; color:#8c7567; font-size:9px; letter-spacing:1px; line-height:1.6; }
+.industry-directory-card > a {
+  grid-column:auto; display:flex; width:100%; min-width:0; margin-top:auto;
+  justify-content:space-between; align-self:stretch;
+  padding:13px 15px; border-radius:3px; font-size:11px;
+}
+.industry-directory-card > a span { font-size:17px; transition:transform .2s ease; }
+.industry-directory-card > a:hover span { transform:translate(2px,-2px); }
+.industry-index-contact { margin-top:64px; padding-top:30px; }
+.industry-index-contact > div { max-width:690px; }
+.industry-index-contact h2 { letter-spacing:-1.4px; }
+.industry-index-contact > .button { min-height:50px; padding:0 22px; border-radius:3px; }
+@media(max-width:700px) {
+  .industry-index-wrap { width:calc(100% - 40px); padding:20px 0 72px; }
+  .industry-index-wrap > .industry-breadcrumb { margin-bottom:42px; }
+  .industry-index-hero { padding-bottom:34px; }
+  .industry-index-hero h1 { font-size:clamp(41px,10.8vw,56px); line-height:1.02; letter-spacing:-2.3px; }
+  .industry-index-hero > p:not(.section-label) { margin-top:18px; font-size:14px; line-height:1.8; }
+  .industry-index-note { margin-top:24px; font-size:9px; }
+  .industry-directory { grid-template-columns:1fr; gap:11px; margin-top:20px; }
+  .industry-directory-card,
+  .industry-directory-card:nth-child(odd),
+  .industry-directory-card:nth-child(even) {
+    min-height:0; gap:20px; padding:23px 20px 19px;
+    border:1px solid #e4dacf;
+  }
+  .industry-card-copy h2 { font-size:23px; }
+  .industry-card-copy p { margin:10px 0 13px; font-size:13px; }
+  .industry-directory-card > a { padding:13px 14px; }
+  .industry-index-contact { gap:22px; margin-top:46px; padding-top:25px; }
+  .industry-index-contact h2 { font-size:32px; }
+  .industry-index-contact p:not(.section-label) { font-size:13px; }
+}
