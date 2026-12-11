@@ -356,3 +356,27 @@
 }
 .mh .mh-proj-links { gap:10px; }
 .mh .mh-wa { width:max-content; max-width:100%; }
+
+
+/* Homepage hero eyebrow: readable on the warm ivory hero background. */
+.mh .mh-copy > .mh-eyebrow {
+  display:inline-flex;
+  align-items:center;
+  width:fit-content;
+  margin:0 0 22px;
+  color:#b84327 !important;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.5;
+  letter-spacing:1.65px;
+  opacity:1;
+}
+@media(max-width:760px) {
+  .mh .mh-copy > .mh-eyebrow {
+    max-width:100%;
+    margin-bottom:18px;
+    color:#b84327 !important;
+    font-size:9px;
+    letter-spacing:1.25px;
+  }
+}
