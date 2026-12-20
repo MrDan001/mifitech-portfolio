@@ -63,7 +63,7 @@
 .studio-float-one{right:-4px;top:103px}.studio-float-two{left:2px;bottom:70px}
 .studio-float>b{width:29px;height:29px;background:#f9e5dd;color:var(--s-accent);display:grid;place-items:center;border-radius:7px;font-size:15px}
 .studio-float span strong,.studio-float span small{display:block}.studio-float strong{font:700 9px var(--display,sans-serif)}.studio-float small{font-size:7px;color:#8a8981;margin-top:3px}
-.studio-online-dot{width:8px!important;height:8px!important;border-radius:50%;background:#75a77e!important;box-shadow:0 0 0 5px #e8f0e6}
+.studio-online-dot{width:8px!important;height:8px!important;border-radius:50%;background:#e75b35!important;box-shadow:0 0 0 5px #f8e7df}
 .studio-visual-caption{position:absolute;right:23px;bottom:12px;color:#89877d;font-size:7px;font-weight:800;letter-spacing:1.4px}
 .studio-ribbon{background:#ebe8df;border-top:1px solid #dedbd1;border-bottom:1px solid #dedbd1}
 .studio-ribbon-inner{min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:15px}
@@ -94,7 +94,7 @@
 .studio-demo-card:nth-child(4),.studio-demo-card:nth-child(5){grid-column:span 3}
 .studio-demo-card:hover{transform:translateY(-4px);box-shadow:0 18px 42px #30281912}
 .studio-demo-art{height:220px;display:flex;align-items:center;justify-content:center;position:relative;padding:20px;overflow:hidden;text-decoration:none}
-.tone-sand{background:#e8ddd0}.tone-rose{background:#e8dad7}.tone-olive{background:#dfe3d6}.tone-lilac{background:#e5dfe4}.tone-blue{background:#dbe2e3}
+.tone-sand{background:#e8ddd0}.tone-rose{background:#e8dad7}.tone-olive{background:#e8ddd0}.tone-lilac{background:#e5dfe4}.tone-blue{background:#dbe2e3}
 .studio-demo-window{width:87%;height:169px;background:#fffefa;box-shadow:0 14px 29px #2923191c;transform:rotate(-1.5deg);transition:transform .25s}
 .studio-demo-card:hover .studio-demo-window{transform:rotate(0) scale(1.025)}
 .studio-demo-windowbar{height:20px;border-bottom:1px solid #ece9e1;display:flex;align-items:center;gap:4px;padding:0 8px}
@@ -527,7 +527,7 @@ html{scroll-behavior:smooth}body{margin:0;background:#fbf9f4;color:#2f2c2a}butto
 .studio-form-card .form-footnote{margin:0;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
 .studio-form-card .honeypot{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}
 .studio-form-card .form-success{display:flex;align-items:flex-start;gap:16px;padding:18px;border:1px solid #605b56;border-radius:10px;background:#2f2c2a}
-.studio-form-card .success-mark{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:#dce9df;color:#315d43;font-weight:800}
+.studio-form-card .success-mark{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:#f8e7df;color:#b84327;font-weight:800}
 .studio-form-card .form-success h3{margin:5px 0 8px;color:#fff;font-size:21px}.studio-form-card .form-success p{margin:0 0 12px;color:#cecbc8;font-size:12px;line-height:1.7}
 .studio-form-card .form-success a{color:#ffb092;font-size:11px;font-weight:700}
 /* Industry demos */
@@ -1199,9 +1199,9 @@ a { text-decoration-color: var(--mifi-orange); }
 }
 
 
-/* Final public-page brand pass: remove legacy lime/teal accents outside private admin and client demo previews. */
-:root{color-scheme:light;--accent:#e75b35;--brand:#e75b35;--primary:#e75b35;--lime:#e75b35;--teal:#e75b35;--green:#e75b35;--line:#e6dcd0;--surface:#fffefa;--paper:#fbf6ee}
-:where(.case,.case-section,.case-hero,.mf-about-page,.wonders-page,.service-landing,.seo-guide,.content-page){--accent:#e75b35;--lime:#e75b35;--teal:#e75b35;--green:#e75b35;--line:#e6dcd0;--surface:#fffefa}
+/* Final public-page brand pass: remove legacy accent colors outside private admin and client demo previews. */
+:root{color-scheme:light;--accent:#e75b35;--brand:#e75b35;--primary:#e75b35;--accent:#e75b35;--accent:#e75b35;--accent:#e75b35;--line:#e6dcd0;--surface:#fffefa;--paper:#fbf6ee}
+:where(.case,.case-section,.case-hero,.mf-about-page,.wonders-page,.service-landing,.seo-guide,.content-page){--accent:#e75b35;--accent:#e75b35;--accent:#e75b35;--accent:#e75b35;--line:#e6dcd0;--surface:#fffefa}
 .mf-about-page .mf-about-focus{background:#e6dcd0;border-color:#e6dcd0}
 .mf-about-page .mf-about-focus article{background:#fffefa}
 .mf-about-page .mf-about-focus article>span{color:#e75b35}
