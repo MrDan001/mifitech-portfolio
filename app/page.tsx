@@ -24,6 +24,12 @@ export default async function Home() {
 
   return (
     <div className={'mh ' + display.variable + ' ' + body.variable}>
+      <section className="mh-builder-bar" aria-label="Create a website with MifiTech">
+        <div className="mh-builder-bar-inner">
+          <div><strong>Ready to build your website?</strong><span>Create it yourself with MifiTech — no waiting for a quote.</span></div>
+          <Link className="mh-builder-bar-button" href="/website-builder">Create my website</Link>
+        </div>
+      </section>
       <div className="mh-dark">
         <section className="mh-hero">
           <div className="mh-wrap">
