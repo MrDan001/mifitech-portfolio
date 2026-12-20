@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { headers } from 'next/headers';
-import { redirect } from 'next/navigation';
 import { Bricolage_Grotesque, Hanken_Grotesk } from 'next/font/google';
 import ContactForm from './components/ContactForm';
 import HeroPhone from './components/HeroPhone';
@@ -9,7 +7,6 @@ import WhatsAppButton from './components/WhatsAppButton';
 import { WHATSAPP_DISPLAY, whatsappLink } from '@/lib/contact';
 import { getSiteContent } from '@/lib/site-content';
 import { projectPath } from '@/lib/project-slug';
-import { currentBuilderUser } from '@/lib/builder-auth';
 import './home.css';
 
 const display = Bricolage_Grotesque({ subsets: ['latin'], weight: ['500', '800'], variable: '--mh-display', display: 'swap' });
@@ -19,10 +16,6 @@ export const metadata: Metadata = { alternates: { canonical: '/' } };
 const WA_MESSAGE = 'Hello MifiTech, I would like to discuss a digital project for my business.';
 
 export default async function Home() {
-  const requestHeaders = await headers();
-  const isMifiTechAndroidApp = /MifiTechAndroidApp\//i.test(requestHeaders.get('user-agent') || '');
-  if (isMifiTechAndroidApp && await currentBuilderUser()) redirect('/builder/dashboard');
-
   const content = await getSiteContent();
   const demos = content.demos.filter((item) => item.visible !== false);
   const projects = content.projects.filter((item) => item.visible !== false);
