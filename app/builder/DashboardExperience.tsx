@@ -110,7 +110,6 @@ export default function DashboardExperience() {
         </header>
 
         {menuOpen && <button type="button" className={styles.dashboardScrim} aria-label="Close dashboard menu" onClick={() => setMenuOpen(false)} />}
-  </nav>
 
         {active === 'overview' || active === 'websites' ? (
           <div className={styles.dashboardContent}>
