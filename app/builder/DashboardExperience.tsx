@@ -44,6 +44,7 @@ export default function DashboardExperience() {
   const [error, setError] = useState('');
   const [active, setActive] = useState('overview');
   const [search, setSearch] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     let mounted = true;
@@ -74,11 +75,12 @@ export default function DashboardExperience() {
   function selectSection(key: string) {
     setActive(key);
     setSearch('');
+    setMenuOpen(false);
   }
 
   return (
     <main className={styles.dashboardShell}>
-      <aside className={styles.dashboardSidebar}>
+      <aside className={`${styles.dashboardSidebar} ${menuOpen ? styles.dashboardSidebarOpen : ''} `}>
         <Link href="/website-builder" className={styles.dashboardBrand}>Mifi<span>Tech</span><small>BUILDER</small></Link>
         <div className={styles.workspaceLabel}>WORKSPACE</div>
         <nav className={styles.dashboardNav} aria-label="Dashboard navigation">
@@ -99,6 +101,7 @@ export default function DashboardExperience() {
 
       <section className={styles.dashboardMain}>
         <header className={styles.dashboardTopbar}>
+          <button type="button" className={styles.dashboardMenuButton} aria-label={menuOpen ? "Close dashboard menu" : "Open dashboard menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)}><span /><span /><span /></button>
           <div className={styles.dashboardBreadcrumb}>Workspace <span>/</span> <b>{navigation.find(item => item.key === active)?.label || (active === 'settings' ? 'Account settings' : 'Overview')}</b></div>
           <div className={styles.dashboardTopActions}>
             <label className={styles.dashboardSearch}><input value={search} onChange={event => { setSearch(event.target.value); if (active !== 'websites' && active !== 'overview') setActive('websites'); }} placeholder="Search your websites" /></label>
@@ -106,14 +109,7 @@ export default function DashboardExperience() {
           </div>
         </header>
 
-        <nav className={styles.mobileDashboardNav} aria-label="Dashboard sections">
-          {navigation.map(item => (
-            <button key={item.key} className={active === item.key ? styles.mobileDashboardNavActive : ''} onClick={() => selectSection(item.key)}>
-              {item.label}{item.key === 'websites' && sites.length > 0 ? ` (${sites.length})` : ''}
-            </button>
-          ))}
-          <button className={active === 'settings' ? styles.mobileDashboardNavActive : ''} onClick={() => selectSection('settings')}>Account settings</button>
-        </nav>
+        {menuOpen && <button type="button" className={styles.dashboardScrim} aria-label="Close dashboard menu" onClick={() => setMenuOpen(false)} />}
 
         {active === 'overview' || active === 'websites' ? (
           <div className={styles.dashboardContent}>
