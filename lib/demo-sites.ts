@@ -93,7 +93,7 @@ export const richDemos: Record<string, RichDemo> = {
     footer: { address: 'Showroom: 8 Allen Avenue, Ikeja, Lagos', hours: 'Mon to Sat, 10am to 7pm', phone: '+234 906 785 9200' },
   },
   'private-clinic': {
-    name: 'WELLSPRING', tag: 'Medical centre, Ikeja', nav: ['Services', 'Doctors', 'Appointments'], accent: '#087f79', ink: '#0d2a2c', bg: '#f7fbfb', soft: '#e4f1f1',
+    name: 'WELLSPRING', tag: 'Medical centre, Ikeja', nav: ['Services', 'Doctors', 'Appointments'], accent: '#e75b35', ink: '#241812', bg: '#f7fbfb', soft: '#f8e7df',
     hero: { kicker: 'Ikeja, Lagos', title: 'Care you can trust, close to home.', intro: 'Family doctors, dental care and laboratory tests under one roof, with clear prices before treatment.', cta: 'Book a visit', cta2: 'Our services', img: I.clinic },
     facts: [['Open', 'Mon to Sat, 8am to 8pm'], ['Sundays', 'Emergencies only'], ['Lab results', 'Same day'], ['Reminders', 'SMS and WhatsApp']],
     sections: [
@@ -110,7 +110,7 @@ export const richDemos: Record<string, RichDemo> = {
     footer: { address: '27 Obafemi Awolowo Way, Ikeja, Lagos', hours: 'Mon to Sat, 8am to 8pm', phone: '+234 906 785 9200' },
   },
   'real-estate': {
-    name: 'HOMESTEAD', tag: 'Realty, Lagos and Abuja', nav: ['Listings', 'Agents', 'Viewings'], accent: '#1f5d46', ink: '#14231d', bg: '#fbfaf6', soft: '#eef0e6', serif: true,
+    name: 'HOMESTEAD', tag: 'Realty, Lagos and Abuja', nav: ['Listings', 'Agents', 'Viewings'], accent: '#e75b35', ink: '#241812', bg: '#fbfaf6', soft: '#f8e7df', serif: true,
     hero: { kicker: 'Homes for sale and rent', title: 'Find a home you can picture yourself in.', intro: 'Verified listings, honest pricing and agents who answer the phone. Book a viewing in minutes.', cta: 'Browse listings', cta2: 'Talk to an agent', img: I.h1 },
     facts: [['Listings', '180 verified properties'], ['Areas', 'Lekki, Ikoyi, Ajah, Maitama'], ['Documents', 'Checked before listing'], ['Viewings', 'Seven days a week']],
     sections: [
@@ -225,7 +225,7 @@ export const richDemos: Record<string, RichDemo> = {
     footer: { address: '6 Glover Road, Ikoyi, Lagos', hours: 'Mon to Fri, 9am to 6pm', phone: '+234 906 785 9200' },
   },
   cleaning: {
-    name: 'NEAT', tag: 'Home and office cleaning', nav: ['Services', 'Process', 'Book'], accent: '#17917a', ink: '#0e2723', bg: '#f5fbf9', soft: '#e0f2ee',
+    name: 'NEAT', tag: 'Home and office cleaning', nav: ['Services', 'Process', 'Book'], accent: '#e75b35', ink: '#241812', bg: '#f5fbf9', soft: '#f8e7df',
     hero: { kicker: 'Homes, offices and short-lets', title: 'A cleaner space, without the guesswork.', intro: 'Trained, uniformed teams with the right equipment. Clear prices and a satisfaction guarantee.', cta: 'Get a quote', cta2: 'Our services', img: J.k1 },
     facts: [['Teams', 'Vetted and trained'], ['Supplies', 'Brought by us'], ['Guarantee', 'We re-clean free'], ['Booking', 'Same-week slots']],
     sections: [
