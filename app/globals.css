@@ -1200,8 +1200,8 @@ a { text-decoration-color: var(--mifi-orange); }
 
 
 /* Final public-page brand pass: remove legacy lime/teal accents outside private admin and client demo previews. */
-:root{color-scheme:light;--accent:#e75b35;--brand:#e75b35;--primary:#e75b35;--lime:#e75b35;--teal:#e75b35;--green:#e75b35;--line:#e6dcd0;--surface:#fffefa;--paper:#fbf6ee}
-:where(.case,.case-section,.case-hero,.mf-about-page,.wonders-page,.service-landing,.seo-guide,.content-page){--accent:#e75b35;--lime:#e75b35;--teal:#e75b35;--green:#e75b35;--line:#e6dcd0;--surface:#fffefa}
+:root{color-scheme:light;--accent:#e75b35;--brand:#e75b35;--primary:#e75b35;--accent:#e75b35;--teal:#e75b35;--green:#e75b35;--line:#e6dcd0;--surface:#fffefa;--paper:#fbf6ee}
+:where(.case,.case-section,.case-hero,.mf-about-page,.wonders-page,.service-landing,.seo-guide,.content-page){--accent:#e75b35;--accent:#e75b35;--teal:#e75b35;--green:#e75b35;--line:#e6dcd0;--surface:#fffefa}
 .mf-about-page .mf-about-focus{background:#e6dcd0;border-color:#e6dcd0}
 .mf-about-page .mf-about-focus article{background:#fffefa}
 .mf-about-page .mf-about-focus article>span{color:#e75b35}
