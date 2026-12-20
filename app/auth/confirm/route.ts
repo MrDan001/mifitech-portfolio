@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { authConfig, ACCESS_COOKIE, REFRESH_COOKIE } from '@/lib/builder-auth';
 
 const LOGIN_URL = 'https://mifitech.top/builder/login';
+const DASHBOARD_URL = 'https://mifitech.top/builder/dashboard';
 
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url);
@@ -9,7 +10,7 @@ export async function GET(request: Request) {
   const type = requestUrl.searchParams.get('type') || '';
 
   const redirect = (status: 'confirmed' | 'failed') =>
-    NextResponse.redirect(new URL(`${LOGIN_URL}?${status === 'confirmed' ? 'confirmed=1' : 'confirmation=failed'}`));
+    NextResponse.redirect(new URL(status === 'confirmed' ? DASHBOARD_URL : `${LOGIN_URL}?confirmation=failed`));
 
   if (!tokenHash || type !== 'email') return redirect('failed');
 
