@@ -1,0 +1,41 @@
+name: Publish MifiTech Android OTA update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mobile/app/**"
+      - "mobile/assets/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish-android-update:
+    name: Publish Android app update
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install EAS CLI
+        run: npm install --global eas-cli
+
+      - name: Publish production Android update
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Missing EXPO_TOKEN repository secret. Add it in GitHub Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          eas update --channel production --platform android --message "Automatic Android update from main" --non-interactive
