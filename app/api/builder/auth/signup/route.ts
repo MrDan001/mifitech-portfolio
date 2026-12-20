@@ -14,7 +14,8 @@ export async function POST(request: Request) {
 
   let response: Response;
   try {
-    response = await fetch(url + '/auth/v1/signup', {
+    const confirmationRedirect = 'https://mifitech.top/builder/login?confirmed=1';
+    response = await fetch(url + '/auth/v1/signup?redirect_to=' + encodeURIComponent(confirmationRedirect), {
       method: 'POST',
       headers: { apikey: key, 'Content-Type': 'application/json', Origin: 'https://mifitech.top', Referer: 'https://mifitech.top/' },
       body: JSON.stringify({ email, password, data: { full_name: fullName } }),
