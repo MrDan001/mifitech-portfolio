@@ -1,0 +1,281 @@
+'use client';
+// Path: app/builder/new/NewSiteWizard.tsx
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import styles from './wizard.module.css';
+import { StepBody } from './steps';
+import type { StepContext } from './steps';
+import { EMPTY_DATA, FIELD_LABELS, REQUIRED, STEPS, filledServices, sanitizeData, slugFromName, validateStep } from './wizard-config';
+import type { Errors, Service, WizardData } from './wizard-config';
+
+const STORAGE_KEY = 'mifitech.builder.wizard.v1';
+const LAST = STEPS.length - 1;
+
+const Check = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
+);
+
+export default function NewSiteWizard() {
+  const [data, setData] = useState<WizardData>(EMPTY_DATA);
+  const [step, setStep] = useState(0);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [slugEdited, setSlugEdited] = useState(false);
+  const [takenSlugs, setTakenSlugs] = useState<string[]>([]);
+  const [ready, setReady] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const prevStep = useRef(0);
+
+  // Errors for a step, including addresses the server already told us are taken.
+  const errorsFor = (index: number, d: WizardData): Errors => {
+    const e = validateStep(STEPS[index].id, d);
+    if (index === 0 && !e.slug && takenSlugs.includes(d.slug)) e.slug = 'That address is already taken. Try another one.';
+    return e;
+  };
+
+  // Restore saved progress (client only, so server and browser markup match).
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        const d = sanitizeData(saved?.data);
+        let reach = LAST;
+        for (let i = 0; i < LAST; i++) {
+          if (Object.keys(validateStep(STEPS[i].id, d)).length) {
+            reach = i;
+            break;
+          }
+        }
+        const wanted = Number.isInteger(saved?.step) ? Number(saved.step) : 0;
+        setData(d);
+        setSlugEdited(!!saved?.slugEdited);
+        const restored = Math.max(0, Math.min(wanted, reach));
+        prevStep.current = restored;
+        setStep(restored);
+      }
+    } catch {
+      /* private mode or corrupt data: start fresh */
+    }
+    setReady(true);
+  }, []);
+
+  // Save progress on every change after the first restore.
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, data, step, slugEdited }));
+    } catch {
+      /* storage unavailable: the wizard still works, it just will not remember */
+    }
+  }, [data, step, slugEdited, ready]);
+
+  // Move focus to the step heading when the step changes.
+  useEffect(() => {
+    if (prevStep.current === step) return;
+    prevStep.current = step;
+    headingRef.current?.focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [step]);
+
+  const allErrors = errorsFor(step, data);
+  const complete = Object.keys(allErrors).length === 0;
+  const visibleErrors: Errors = {};
+  Object.keys(allErrors).forEach((k) => {
+    if (touched[k]) visibleErrors[k] = allErrors[k];
+  });
+
+  // The furthest step the user may open: the first one that still has errors.
+  let maxStep = LAST;
+  for (let i = 0; i < LAST; i++) {
+    if (Object.keys(errorsFor(i, data)).length) {
+      maxStep = i;
+      break;
+    }
+  }
+
+  const requiredKeys = REQUIRED[STEPS[step].id];
+  const requiredDone = requiredKeys.filter((k) => !allErrors[k]).length;
+  const problemLabels = Object.keys(allErrors).map((k) => FIELD_LABELS[k] || k);
+
+  const ctx: StepContext = {
+    data,
+    errors: visibleErrors,
+    set: (key, value) =>
+      setData((d) => {
+        const next = { ...d, [key]: value };
+        if (key === 'name' && !slugEdited) next.slug = slugFromName(value);
+        return next;
+      }),
+    setSlug: (value) => {
+      setSlugEdited(value !== '');
+      setData((d) => ({ ...d, slug: value === '' ? slugFromName(d.name) : value }));
+    },
+    touch: (key) => setTouched((t) => (t[key] ? t : { ...t, [key]: true })),
+    setServices: (services: Service[]) => setData((d) => ({ ...d, services })),
+    goTo: (index) => {
+      if (index >= 0 && index <= maxStep) setStep(index);
+    },
+  };
+
+  async function create() {
+    setBusy(true);
+    setMessage('');
+    try {
+      const response = await fetch('/api/builder/sites', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, services: filledServices(data.services) }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.status === 401) {
+        window.location.href = '/builder/login';
+        return;
+      }
+      if (!response.ok) {
+        const text = String(result.error || 'Could not create your website.');
+        if (response.status === 409 || /already taken/i.test(text)) {
+          setTakenSlugs((t) => [...t, data.slug]);
+          setTouched((t) => ({ ...t, slug: true }));
+          setStep(0);
+        }
+        setMessage(text);
+        return;
+      }
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        /* ignore */
+      }
+      window.location.href = '/builder/sites/' + result.id + '/editor';
+    } catch {
+      setMessage('We could not reach the server. Check your connection and try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    if (busy) return;
+    if (!complete) {
+      // Reveal every problem on this step and jump to the first one.
+      setTouched((t) => {
+        const next = { ...t };
+        REQUIRED[STEPS[step].id].forEach((k) => (next[k] = true));
+        Object.keys(allErrors).forEach((k) => (next[k] = true));
+        return next;
+      });
+      const first = Object.keys(allErrors)[0];
+      if (first) document.getElementById('f-' + first)?.focus();
+      return;
+    }
+    setMessage('');
+    if (step < LAST) setStep(step + 1);
+    else void create();
+  }
+
+  const current = STEPS[step];
+  const isReview = step === LAST;
+
+  return (
+    <main className={styles.shell}>
+      <header className={styles.top}>
+        <Link href="/website-builder" className={styles.brand}>
+          Mifi<span>Tech</span> <small>BUILDER</small>
+        </Link>
+        <Link href="/builder/dashboard" className={styles.ghost}>
+          Save &amp; exit
+        </Link>
+      </header>
+
+      <nav className={styles.stepper} aria-label="Progress">
+        {STEPS.map((s, i) => {
+          const state = i < step ? 'done' : i === step ? 'cur' : 'todo';
+          const canOpen = i <= maxStep && i !== step;
+          return (
+            <div className={styles.stepGroup} key={s.id}>
+              <button
+                type="button"
+                className={styles.stepItem + ' ' + styles[state]}
+                disabled={!canOpen}
+                aria-current={i === step ? 'step' : undefined}
+                onClick={() => setStep(i)}
+              >
+                <span className={styles.stepDot}>{i < step ? <Check /> : i + 1}</span>
+                <b>{s.label}</b>
+              </button>
+              {i < LAST && <span className={styles.stepLine + (i < step ? ' ' + styles.lineDone : '')} />}
+            </div>
+          );
+        })}
+      </nav>
+      <div className={styles.stepperMobile} aria-hidden="true">
+        <div>
+          <span>
+            Step {step + 1} of {STEPS.length}
+          </span>
+          <span>{current.label}</span>
+        </div>
+        <div className={styles.bar}>
+          <i style={{ width: ((step + 1) / STEPS.length) * 100 + '%' }} />
+        </div>
+      </div>
+
+      <div className={styles.main}>
+        <form className={styles.card} onSubmit={onSubmit} noValidate>
+          <p className={styles.eyebrow}>
+            STEP {step + 1} OF {STEPS.length}
+          </p>
+          <h1 ref={headingRef} tabIndex={-1} className={styles.h1}>
+            {current.title}
+          </h1>
+          <p className={styles.sub}>{current.subtitle}</p>
+
+          <StepBody id={current.id} ctx={ctx} />
+
+          {message && (
+            <p className={styles.formMessage} role="alert">
+              {message}
+            </p>
+          )}
+
+          <div className={styles.footer}>
+            {step === 0 ? (
+              <Link href="/builder/dashboard" className={styles.ghost}>
+                Back to dashboard
+              </Link>
+            ) : (
+              <button type="button" className={styles.ghost} onClick={() => setStep(step - 1)}>
+                ← Back
+              </button>
+            )}
+            <div className={styles.footerRight}>
+              {isReview ? (
+                <span className={styles.pillOk}>
+                  <Check /> All {LAST} steps complete
+                </span>
+              ) : (
+                <span className={complete ? styles.pillOk : styles.pillWait}>
+                  {complete ? <Check /> : null}
+                  {requiredDone} of {requiredKeys.length} required done
+                </span>
+              )}
+              <button type="submit" className={complete ? (isReview ? styles.createBtn : styles.primary) : styles.primaryOff} aria-disabled={!complete || busy}>
+                {isReview ? (busy ? 'Creating…' : 'Create my website') : 'Continue →'}
+              </button>
+            </div>
+          </div>
+          {!complete && !isReview && (
+            <p className={styles.hint} aria-live="polite">
+              Still needed: {problemLabels.join(', ')}.
+            </p>
+          )}
+        </form>
+      </div>
+    </main>
+  );
+}
