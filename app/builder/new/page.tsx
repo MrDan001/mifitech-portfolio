@@ -1,2 +1,7 @@
 import BuilderApp from '../BuilderApp';
-export default function NewSitePage(){return <BuilderApp mode="new"/>;}
+import { requireBuilderAppAccess } from '@/lib/builder-app-access';
+
+export default async function NewSitePage() {
+  await requireBuilderAppAccess();
+  return <BuilderApp mode="new" />;
+}

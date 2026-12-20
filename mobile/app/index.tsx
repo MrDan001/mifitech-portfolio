@@ -189,7 +189,8 @@ export default function Home() {
       ) : (
         <WebView
           ref={web}
-          source={{ uri: "https://mifitech.top" }}
+          source={{ uri: "https://mifitech.top/builder/dashboard" }}
+          userAgent="Mozilla/5.0 (Linux; Android 12; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36 MifiTechAndroidApp/1.0.4"
           injectedJavaScriptBeforeContentLoaded={APP_ONLY_DOWNLOAD_GUARD}
           injectedJavaScript={APP_ONLY_DOWNLOAD_GUARD}
           javaScriptEnabled
