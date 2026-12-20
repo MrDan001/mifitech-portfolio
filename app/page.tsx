@@ -32,6 +32,7 @@ export default async function Home() {
               <h1>Digital experiences built for business.</h1>
               <p className="mh-lead">MifiTech designs and develops business websites, online stores and custom digital products for organisations in Nigeria and around the world.</p>
               <div className="mh-cta">
+                <Link className="mh-btn mh-btn-create" href="/website-builder">Create my website</Link>
                 <a className="mh-btn mh-btn-lime" href={whatsappLink(WA_MESSAGE)} target="_blank" rel="noreferrer">Start a conversation</a>
                 <Link className="mh-btn mh-btn-line" href="/projects">View our work</Link>
               </div>
