@@ -1,0 +1,29 @@
+name: Configure EAS Update
+on:
+  workflow_dispatch: {}
+
+permissions:
+  account:
+    role: developer
+
+jobs:
+  configure_updates:
+    name: Configure EAS Update
+    environment: development
+    steps:
+      - uses: eas/checkout
+      - name: Install mobile app dependencies
+        run: npm ci
+        working_directory: ./mobile
+      - name: Run the official EAS Update configuration
+        run: npx --yes eas-cli@latest update:configure --non-interactive
+        working_directory: ./mobile
+      - name: Print resulting configuration for review
+        run: |
+          echo "===== mobile/app.json ====="
+          cat app.json
+          echo "===== mobile/eas.json ====="
+          cat eas.json
+          echo "===== configuration diff ====="
+          git diff -- mobile/app.json mobile/eas.json mobile/package.json mobile/package-lock.json
+        working_directory: ./mobile
