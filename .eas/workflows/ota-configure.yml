@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: eas/checkout
       - name: Install mobile app dependencies
-        run: npm ci
+        run: npm install
         working_directory: ./mobile
       - name: Run the official EAS Update configuration
         run: npx --yes eas-cli@latest update:configure --non-interactive
