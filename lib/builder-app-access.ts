@@ -9,7 +9,6 @@ export async function requireBuilderAppAccess() {
   const user = await currentBuilderUser();
   if (!user) redirect(isMifiTechAndroidApp ? '/' : '/builder/login');
   const isAndroidBrowser = /Android/i.test(userAgent);
-  const isMifiTechAndroidApp = /MifiTechAndroidApp\//i.test(userAgent);
 
   if (isAndroidBrowser && !isMifiTechAndroidApp) {
     redirect('/builder/install');
