@@ -1,0 +1,20 @@
+import { NextResponse } from 'next/server';
+import { builderToken, builderUser, builderRest } from '@/lib/builder-auth';
+export async function POST(_request: Request, context: { params: Promise<{ siteId: string }> }) {
+  const token = await builderToken(); if (!token) return NextResponse.json({ error: 'Sign in required.' }, { status: 401 });
+  const user = await builderUser(token); if (!user?.id) return NextResponse.json({ error: 'Please sign in again.' }, { status: 401 });
+  const { siteId } = await context.params;
+  const sr = await builderRest('builder_sites?select=id,name,slug,owner_id&owner_id=eq.' + user.id + '&id=eq.' + encodeURIComponent(siteId), token);
+  const sites = await sr.json(); if (!sr.ok || !sites?.length) return NextResponse.json({ error: 'Website not found.' }, { status: 404 });
+  const pr = await builderRest('builder_pages?select=*&site_id=eq.' + encodeURIComponent(siteId), token);
+  const pages = await pr.json(); if (!pr.ok || !pages?.length || !pages.some((p: any) => p.is_homepage)) return NextResponse.json({ error: 'Add a homepage before publishing.' }, { status: 400 });
+  const snapshot = { site: sites[0], pages, publishedAt: new Date().toISOString() };
+  const vr = await builderRest('builder_site_versions', token, { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ site_id: siteId, version: 1, snapshot, created_by: user.id, published_at: new Date().toISOString() }) });
+  const versions = await vr.json(); if (!vr.ok) return NextResponse.json({ error: 'Could not create a published version.' }, { status: vr.status });
+  const version = versions[0];
+  const ur = await builderRest('builder_sites?id=eq.' + encodeURIComponent(siteId) + '&owner_id=eq.' + user.id, token, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: 'published', published_version_id: version.id }) });
+  const updated = await ur.json(); if (!ur.ok) return NextResponse.json({ error: 'Version saved but publishing failed. Please retry.' }, { status: ur.status });
+  await builderRest('builder_domains', token, { method: 'POST', body: JSON.stringify({ site_id: siteId, hostname: sites[0].slug + '.mifitech.top', kind: 'platform', verification_status: 'verified', is_primary: true }) });
+  await builderRest('builder_publish_logs', token, { method: 'POST', body: JSON.stringify({ site_id: siteId, actor: user.id, version_id: version.id, outcome: 'published', validation: { pages: pages.length } }) });
+  return NextResponse.json({ ok: true, url: 'https://' + sites[0].slug + '.mifitech.top', status: updated[0]?.status });
+}
