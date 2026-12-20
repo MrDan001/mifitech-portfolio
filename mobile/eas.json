@@ -3,18 +3,21 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "node": "22.23.3"
+      "node": "22.23.3",
+      "channel": "development"
     },
     "preview": {
       "distribution": "internal",
       "android": {
         "buildType": "apk"
       },
-      "node": "22.23.3"
+      "node": "22.23.3",
+      "channel": "preview"
     },
     "production": {
       "autoIncrement": true,
-      "node": "22.23.3"
+      "node": "22.23.3",
+      "channel": "production"
     }
   },
   "submit": {
