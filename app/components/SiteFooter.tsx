@@ -19,7 +19,7 @@ const defaultLinks: NavItem[] = [
 
 export default function SiteFooter({ items = defaultLinks, tagline = 'Websites, apps and digital solutions built for business.' }: { items?: NavItem[]; tagline?: string }) {
   const pathname = usePathname();
-  if (pathname === '/admin' || pathname.startsWith('/admin/') || pathname.startsWith('/demos/') || pathname.startsWith('/previews/') || pathname.startsWith('/proposal/')) return null;
+  if (pathname === '/builder/dashboard' || pathname.startsWith('/builder/dashboard/') || pathname === '/admin' || pathname.startsWith('/admin/') || pathname.startsWith('/demos/') || pathname.startsWith('/previews/') || pathname.startsWith('/proposal/')) return null;
   const routeAliases: Record<string, string> = { '/#services': '/services', '/#demos': '/demos', '/#work': '/projects', '/#testimonials': '/client-reviews', '/#process': '/our-approach', '/#faqs': '/faqs' };
   const links = items.map((item) => ({ ...item, href: routeAliases[item.href] || item.href }));
   for (const item of defaultLinks) if (!links.some((link) => link.href === item.href)) links.push(item);
