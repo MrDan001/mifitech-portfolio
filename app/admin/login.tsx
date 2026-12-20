@@ -36,7 +36,7 @@ export default function LoginForm() {
         <form onSubmit={submit}>
           <div><p className="ad-sub">Private workspace</p><h1>Welcome back</h1></div>
           <label className="ad-field"><span>Admin password</span>
-            <span className="ad-pw"><input type={show ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" autoFocus /><button type="button" onClick={() => setShow(!show)} aria-pressed={show}>{show ? 'Hide' : 'Show'}</button></span>
+            <span className="ad-pw"><input type={show ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" autoFocus /><button type="button" onClick={() => setShow(!show)} aria-pressed={show}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>{show && <path d="m4 4 16 16"/>}</svg></button></span>
           </label>
           {error && <p className="ad-err" role="alert">{error}</p>}
           <button className="ad-btn" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
