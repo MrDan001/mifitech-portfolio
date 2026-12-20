@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import styles from './wizard.module.css';
+import { display } from '../../fonts';
+import { wzBody, wzRounded, wzSerif } from './fonts';
+import Preview from './Preview';
 import { StepBody } from './steps';
 import type { StepContext } from './steps';
 import { EMPTY_DATA, FIELD_LABELS, REQUIRED, STEPS, filledServices, sanitizeData, slugFromName, validateStep } from './wizard-config';
@@ -182,7 +185,7 @@ export default function NewSiteWizard() {
   const isReview = step === LAST;
 
   return (
-    <main className={styles.shell}>
+    <main className={[styles.shell, display.variable, wzBody.variable, wzSerif.variable, wzRounded.variable].join(' ')}>
       <header className={styles.top}>
         <Link href="/website-builder" className={styles.brand}>
           Mifi<span>Tech</span> <small>BUILDER</small>
@@ -275,6 +278,7 @@ export default function NewSiteWizard() {
             </p>
           )}
         </form>
+        <Preview stepIndex={step} data={data} />
       </div>
     </main>
   );

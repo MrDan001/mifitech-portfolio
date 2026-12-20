@@ -53,10 +53,25 @@ export const PALETTES = [
 ];
 
 export const FONTS = [
-  { id: 'modern', name: 'Modern Sans', stack: 'Manrope, sans-serif', note: 'Clean and professional' },
-  { id: 'classic', name: 'Classic Serif', stack: "'Playfair Display', serif", note: 'Elegant and trusted' },
-  { id: 'friendly', name: 'Friendly Rounded', stack: 'Nunito, sans-serif', note: 'Warm and approachable' },
+  { id: 'modern', name: 'Modern Sans', stack: 'var(--wz-body, Manrope), sans-serif', note: 'Clean and professional' },
+  { id: 'classic', name: 'Classic Serif', stack: "var(--wz-serif, 'Playfair Display'), serif", note: 'Elegant and trusted' },
+  { id: 'friendly', name: 'Friendly Rounded', stack: 'var(--wz-rounded, Nunito), sans-serif', note: 'Warm and approachable' },
 ];
+
+/** Button wording for the preview, based on the chosen category. */
+export function ctaFor(industry: string) {
+  if (industry === 'Food & Hospitality') return 'Order now';
+  if (industry === 'Retail & Ecommerce') return 'Shop now';
+  if (industry === 'Beauty & Wellness') return 'Book now';
+  return 'Get in touch';
+}
+
+/** "25,000" becomes "₦25,000"; anything else the user typed is shown as written. */
+export function formatPrice(price: string) {
+  const p = price.trim();
+  if (!p) return '';
+  return /^[\d][\d,.\s]*$/.test(p) ? '₦' + p : p;
+}
 
 export const EMPTY_DATA: WizardData = {
   name: '',

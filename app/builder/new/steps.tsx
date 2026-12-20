@@ -1,14 +1,11 @@
 'use client';
 // Path: app/builder/new/steps.tsx
+import { useState } from 'react';
 import type { ReactNode } from 'react';
 import styles from './wizard.module.css';
-import { CATEGORIES, FONTS, PALETTES, STEPS, cleanSlug, filledServices } from './wizard-config';
+import { CATEGORIES, FONTS, PALETTES, STEPS, cleanSlug, filledServices, formatPrice } from './wizard-config';
 import type { Errors, Service, StepId, WizardData } from './wizard-config';
 
-/**
- * Stage 2 step bodies: working, simply styled inputs.
- * Stage 3 replaces this file with the designed screens and the live preview.
- */
 export type StepContext = {
   data: WizardData;
   errors: Errors; // errors that are currently visible (touched fields only)
@@ -19,7 +16,70 @@ export type StepContext = {
   goTo: (index: number) => void;
 };
 
-function Field({ id, label, required = true, error, children }: { id: string; label: string; required?: boolean; error?: string; children: ReactNode }) {
+const Check = () => (
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M20 6 9 17l-5-5" />
+  </svg>
+);
+
+const Svg = ({ children }: { children: ReactNode }) => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    {children}
+  </svg>
+);
+
+const CATEGORY_ICONS: Record<string, ReactNode> = {
+  'General Business': (
+    <Svg>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+    </Svg>
+  ),
+  'Retail & Ecommerce': (
+    <Svg>
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </Svg>
+  ),
+  'Professional Services': (
+    <Svg>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+    </Svg>
+  ),
+  'Food & Hospitality': (
+    <Svg>
+      <path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z" />
+      <path d="M17 10h2a2 2 0 0 1 0 4h-2" />
+      <path d="M8 3v2M12 3v2" />
+    </Svg>
+  ),
+  'Beauty & Wellness': (
+    <Svg>
+      <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
+    </Svg>
+  ),
+  'Real Estate': (
+    <Svg>
+      <path d="M3 11l9-8 9 8" />
+      <path d="M5 10v10h14V10" />
+    </Svg>
+  ),
+  Education: (
+    <Svg>
+      <path d="M2 9l10-5 10 5-10 5z" />
+      <path d="M6 11v5c3 2 9 2 12 0v-5" />
+    </Svg>
+  ),
+  Technology: (
+    <Svg>
+      <path d="M8 8l-4 4 4 4M16 8l4 4-4 4" />
+    </Svg>
+  ),
+};
+
+function Field({ id, label, required = true, error, hint, children }: { id: string; label: string; required?: boolean; error?: string; hint?: string; children: ReactNode }) {
   return (
     <div className={styles.field}>
       <label htmlFor={id} className={styles.labelRow}>
@@ -27,6 +87,7 @@ function Field({ id, label, required = true, error, children }: { id: string; la
         <em>{required ? 'Required' : 'Optional'}</em>
       </label>
       {children}
+      {hint && !error && <p className={styles.fieldHint}>{hint}</p>}
       {error && (
         <p className={styles.errorText} id={id + '-error'} role="alert">
           {error}
@@ -57,6 +118,100 @@ function TextInput({ ctx, k, label, required = true, type = 'text', placeholder,
   );
 }
 
+/** Step 4: saved items on top, a small "add an item" form below. */
+function Offerings({ ctx }: { ctx: StepContext }) {
+  const { data, errors } = ctx;
+  const [draft, setDraft] = useState<Service>({ name: '', price: '', description: '' });
+  const [draftError, setDraftError] = useState('');
+  const saved = data.services.filter((s) => s.name.trim().length > 0);
+
+  const add = () => {
+    if (draft.name.trim().length < 2) {
+      setDraftError('Enter an item name (at least 2 characters).');
+      return;
+    }
+    if (saved.length >= 12) {
+      setDraftError('You can add up to 12 items here. More can be added in the editor.');
+      return;
+    }
+    setDraftError('');
+    ctx.setServices([...saved, { name: draft.name.trim(), price: draft.price.trim(), description: draft.description.trim() }]);
+    ctx.touch('services');
+    setDraft({ name: '', price: '', description: '' });
+  };
+  const edit = (i: number) => {
+    const item = saved[i];
+    ctx.setServices(saved.filter((_, idx) => idx !== i));
+    setDraft(item);
+    setDraftError('');
+  };
+  const enterToAdd = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      add();
+    }
+  };
+
+  return (
+    <div className={styles.fields} style={{ gap: 12 }}>
+      {saved.length === 0 && <p className={styles.emptyBox}>No items yet. Add your first product or service below.</p>}
+      {saved.map((s, i) => (
+        <div className={styles.itemCard} key={i + s.name}>
+          <span className={styles.grip} aria-hidden="true">
+            ⋮⋮
+          </span>
+          <span className={styles.thumb} aria-hidden="true" />
+          <div className={styles.itemText}>
+            <b>{s.name}</b>
+            {s.description && <p>{s.description}</p>}
+          </div>
+          {s.price && <b className={styles.itemPrice}>{formatPrice(s.price)}</b>}
+          <button type="button" className={styles.ghostSmall} onClick={() => edit(i)} aria-label={'Edit ' + s.name}>
+            Edit
+          </button>
+          <button type="button" className={styles.ghostSmall} onClick={() => ctx.setServices(saved.filter((_, idx) => idx !== i))} aria-label={'Remove ' + s.name}>
+            Remove
+          </button>
+        </div>
+      ))}
+
+      <div className={styles.addBox}>
+        <b>{saved.length ? 'Add another' : 'Add an item'}</b>
+        <div className={styles.itemRow}>
+          <label className={styles.field}>
+            <span>Item name</span>
+            <input id="f-draft-name" className={styles.input} value={draft.name} maxLength={80} placeholder="e.g. Meat pie" onChange={(e) => setDraft({ ...draft, name: e.target.value })} onKeyDown={enterToAdd} />
+          </label>
+          <label className={styles.field}>
+            <span>Price (₦)</span>
+            <input className={styles.input} value={draft.price} maxLength={30} placeholder="1,000" inputMode="numeric" onChange={(e) => setDraft({ ...draft, price: e.target.value })} onKeyDown={enterToAdd} />
+          </label>
+        </div>
+        <div className={styles.addRow}>
+          <label className={styles.field} style={{ flex: '1 1 220px' }}>
+            <span>Short description</span>
+            <input className={styles.input} value={draft.description} maxLength={160} placeholder="One line about it" onChange={(e) => setDraft({ ...draft, description: e.target.value })} onKeyDown={enterToAdd} />
+          </label>
+          <button type="button" className={styles.ghost} onClick={add}>
+            + Add item
+          </button>
+        </div>
+        {draftError && (
+          <p className={styles.errorText} role="alert">
+            {draftError}
+          </p>
+        )}
+      </div>
+
+      {errors.services && (
+        <p className={styles.errorText} role="alert">
+          {errors.services}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
   const { data, errors } = ctx;
 
@@ -64,7 +219,7 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
     return (
       <div className={styles.fields}>
         <TextInput ctx={ctx} k="name" label="Business name" placeholder="e.g. Grace Bakery" autoComplete="organization" maxLength={70} />
-        <Field id="f-slug" label="Your free MifiTech address" error={errors.slug}>
+        <Field id="f-slug" label="Your free MifiTech address" error={errors.slug} hint="Letters, numbers and hyphens. We check it’s free when you create the site.">
           <div className={styles.slugBox + (errors.slug ? ' ' + styles.slugBad : '')}>
             <input id="f-slug" value={data.slug} placeholder="gracebakery" aria-invalid={!!errors.slug} aria-describedby={errors.slug ? 'f-slug-error' : undefined} onChange={(e) => ctx.setSlug(cleanSlug(e.target.value))} onBlur={() => ctx.touch('slug')} />
             <span>.mifitech.top</span>
@@ -92,14 +247,20 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
                   ctx.touch('industry');
                 }}
               >
+                <span className={styles.catIcon}>{CATEGORY_ICONS[c.name]}</span>
                 <b>{c.name}</b>
                 <small>{c.note}</small>
+                {on && (
+                  <span className={styles.tick}>
+                    <Check />
+                  </span>
+                )}
               </button>
             );
           })}
         </div>
         {errors.industry && (
-          <p className={styles.errorText} role="alert">
+          <p className={styles.errorText} role="alert" style={{ marginTop: 12 }}>
             {errors.industry}
           </p>
         )}
@@ -118,52 +279,11 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
     );
   }
 
-  if (id === 'offerings') {
-    const list = data.services;
-    const update = (i: number, patch: Partial<Service>) => ctx.setServices(list.map((s, idx) => (idx === i ? { ...s, ...patch } : s)));
-    return (
-      <div className={styles.fields}>
-        {list.map((s, i) => (
-          <fieldset key={i} className={styles.itemBox}>
-            <legend>Item {i + 1}</legend>
-            <div className={styles.itemRow}>
-              <label className={styles.field}>
-                <span className={styles.labelRow}>Name</span>
-                <input className={styles.input} value={s.name} maxLength={80} placeholder="e.g. Celebration cakes" onChange={(e) => update(i, { name: e.target.value })} onBlur={() => ctx.touch('services')} />
-              </label>
-              <label className={styles.field}>
-                <span className={styles.labelRow}>Price (₦)</span>
-                <input className={styles.input} value={s.price} maxLength={30} placeholder="25,000" inputMode="numeric" onChange={(e) => update(i, { price: e.target.value })} />
-              </label>
-            </div>
-            <label className={styles.field}>
-              <span className={styles.labelRow}>Short description</span>
-              <input className={styles.input} value={s.description} maxLength={160} placeholder="One line about it" onChange={(e) => update(i, { description: e.target.value })} />
-            </label>
-            {list.length > 1 && (
-              <button type="button" className={styles.ghostSmall} onClick={() => ctx.setServices(list.filter((_, idx) => idx !== i))}>
-                Remove item {i + 1}
-              </button>
-            )}
-          </fieldset>
-        ))}
-        {list.length < 12 && (
-          <button type="button" className={styles.ghost} onClick={() => ctx.setServices([...list, { name: '', price: '', description: '' }])}>
-            + Add another item
-          </button>
-        )}
-        {errors.services && (
-          <p className={styles.errorText} role="alert">
-            {errors.services}
-          </p>
-        )}
-      </div>
-    );
-  }
+  if (id === 'offerings') return <Offerings ctx={ctx} />;
 
   if (id === 'look') {
     return (
-      <div className={styles.fields}>
+      <div className={styles.fields} style={{ gap: 24 }}>
         <div>
           <div className={styles.labelRow}>
             <b>Brand palette</b>
@@ -173,19 +293,38 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
             {PALETTES.map((p) => {
               const on = data.paletteId === p.id;
               return (
-                <button type="button" key={p.id} className={on ? styles.choiceOn : styles.choice} aria-pressed={on} onClick={() => { ctx.set('paletteId', p.id); ctx.touch('paletteId'); }}>
+                <button
+                  type="button"
+                  key={p.id}
+                  className={(on ? styles.choiceOn : styles.choice) + ' ' + styles.compact}
+                  aria-pressed={on}
+                  onClick={() => {
+                    ctx.set('paletteId', p.id);
+                    ctx.touch('paletteId');
+                  }}
+                >
                   <span className={styles.swatches} aria-hidden="true">
                     {[p.primary, p.accent, p.background, p.ink].map((c) => (
                       <i key={c} style={{ background: c }} />
                     ))}
                   </span>
                   <b>{p.name}</b>
+                  {on && (
+                    <span className={styles.tick}>
+                      <Check />
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
-          {errors.paletteId && <p className={styles.errorText} role="alert">{errors.paletteId}</p>}
+          {errors.paletteId && (
+            <p className={styles.errorText} role="alert" style={{ marginTop: 10 }}>
+              {errors.paletteId}
+            </p>
+          )}
         </div>
+
         <div>
           <div className={styles.labelRow}>
             <b>Font style</b>
@@ -195,15 +334,48 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
             {FONTS.map((f) => {
               const on = data.fontId === f.id;
               return (
-                <button type="button" key={f.id} className={on ? styles.choiceOn : styles.choice} aria-pressed={on} onClick={() => { ctx.set('fontId', f.id); ctx.touch('fontId'); }}>
-                  <span className={styles.fontSample} style={{ fontFamily: f.stack }} aria-hidden="true">Aa</span>
+                <button
+                  type="button"
+                  key={f.id}
+                  className={(on ? styles.choiceOn : styles.choice) + ' ' + styles.compact}
+                  aria-pressed={on}
+                  onClick={() => {
+                    ctx.set('fontId', f.id);
+                    ctx.touch('fontId');
+                  }}
+                >
+                  <span className={styles.fontSample} style={{ fontFamily: f.stack }} aria-hidden="true">
+                    Aa
+                  </span>
                   <b>{f.name}</b>
                   <small>{f.note}</small>
                 </button>
               );
             })}
           </div>
-          {errors.fontId && <p className={styles.errorText} role="alert">{errors.fontId}</p>}
+          {errors.fontId && (
+            <p className={styles.errorText} role="alert" style={{ marginTop: 10 }}>
+              {errors.fontId}
+            </p>
+          )}
+        </div>
+
+        <div className={styles.logoBox}>
+          <span className={styles.logoIcon} aria-hidden="true">
+            <Svg>
+              <path d="M12 16V4M7 9l5-5 5 5" />
+              <path d="M4 20h16" />
+            </Svg>
+          </span>
+          <div>
+            <b>
+              Upload your logo <span>(optional)</span>
+            </b>
+            <p>Logo upload is coming soon. For now we’ll use your business name as a text logo.</p>
+          </div>
+          <button type="button" className={styles.ghost} disabled>
+            Browse files
+          </button>
         </div>
       </div>
     );
@@ -214,7 +386,7 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
     return (
       <div className={styles.fields}>
         <TextInput ctx={ctx} k="tagline" label="Your tagline" placeholder="e.g. Freshly baked, every morning." maxLength={60} />
-        <p className={styles.counter}>{data.tagline.trim().length} of 60 characters</p>
+        <p className={styles.counter}>{data.tagline.trim().length} of 60 characters. A short line that becomes your homepage headline.</p>
         <Field id="f-about" label="About your business" error={errors.about}>
           <textarea
             id="f-about"
@@ -240,9 +412,34 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
   const rows: { label: string; value: ReactNode; step: number }[] = [
     { label: 'BUSINESS', value: data.name + ' · ' + data.slug + '.mifitech.top · ' + data.city, step: 0 },
     { label: 'CATEGORY', value: data.industry, step: 1 },
-    { label: 'CONTACT', value: [data.phone, data.email, data.address].join(' · '), step: 2 },
+    {
+      label: 'CONTACT',
+      value: (
+        <>
+          {data.phone} · {data.email}
+          <br />
+          {data.address}
+        </>
+      ),
+      step: 2,
+    },
     { label: 'OFFERINGS', value: filledServices(data.services).map((s) => s.name.trim()).join(', '), step: 3 },
-    { label: 'LOOK & FEEL', value: (palette?.name || '') + ' · ' + (font?.name || ''), step: 4 },
+    {
+      label: 'LOOK & FEEL',
+      value: (
+        <>
+          {palette && (
+            <span className={styles.dots} aria-hidden="true">
+              {[palette.primary, palette.accent, palette.background, palette.ink].map((c) => (
+                <i key={c} style={{ background: c }} />
+              ))}
+            </span>
+          )}
+          {(palette?.name || '') + ' · ' + (font?.name || '')}
+        </>
+      ),
+      step: 4,
+    },
     { label: 'STORY', value: data.tagline, step: 5 },
   ];
   return (
@@ -261,4 +458,3 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
     </div>
   );
 }
-
