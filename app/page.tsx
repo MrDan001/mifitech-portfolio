@@ -33,7 +33,7 @@ export default async function Home() {
               <p className="mh-lead">MifiTech designs and develops business websites, online stores and custom digital products for organisations in Nigeria and around the world.</p>
               <div className="mh-cta">
                 <Link className="mh-btn mh-btn-create" href="/website-builder">Create my website</Link>
-                <a className="mh-btn mh-btn-lime" href={whatsappLink(WA_MESSAGE)} target="_blank" rel="noreferrer">Start a conversation</a>
+                <a className="mh-btn mh-btn-primary" href={whatsappLink(WA_MESSAGE)} target="_blank" rel="noreferrer">Start a conversation</a>
                 <Link className="mh-btn mh-btn-line" href="/projects">View our work</Link>
               </div>
               <p className="mh-cta-note">Clear scope. Thoughtful execution. Practical support.</p>
@@ -117,7 +117,7 @@ export default async function Home() {
           <div className="mh-wrap">
             <div><h2>Have a project in mind?</h2><p>Tell us what you want to build. We’ll help you work out the right next step.</p></div>
             <div className="mh-band-actions">
-              <a className="mh-btn mh-btn-lime" href={whatsappLink(WA_MESSAGE)} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+              <a className="mh-btn mh-btn-primary" href={whatsappLink(WA_MESSAGE)} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
               <a className="mh-btn mh-btn-line" href="#contact">Send an enquiry</a>
             </div>
           </div>
