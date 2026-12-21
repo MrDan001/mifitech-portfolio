@@ -216,3 +216,32 @@ textarea.input,textarea.inputBad{line-height:1.6;resize:vertical}
 .shell .slugBox input {
   flex: 1 1 0;
 }
+
+
+/* Step 4: keep the product/service entry fields within the add-item panel. */
+.shell .addBox {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.shell .itemRow {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.shell .itemRow > .field,
+.shell .addRow > .field {
+  width: 100%;
+  min-width: 0;
+}
+.shell .itemRow input,
+.shell .addRow input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .shell .itemRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
