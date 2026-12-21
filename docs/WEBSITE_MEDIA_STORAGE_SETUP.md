@@ -2,6 +2,10 @@
 
 The builder media library uses Supabase Storage. Configure this once in the **same Supabase project referenced by the MifiTech app's** `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 
+## Current project status
+
+The `website-media` bucket and its three owner-folder Storage policies have already been created and verified in the Supabase project currently connected to the MifiTech Vercel app. Re-run the SQL below only when setting up a different Supabase project or restoring the storage configuration.
+
 ## 1. Create the bucket and policies
 
 Open that project's SQL Editor and run:
