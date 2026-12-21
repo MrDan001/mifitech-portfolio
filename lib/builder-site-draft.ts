@@ -2,7 +2,7 @@
 import { CATEGORIES, FONTS, PALETTES, ctaFor, filledServices, formatPrice, sanitizeData, STEPS, validateStep } from '../app/builder/new/wizard-config';
 import type { WizardData } from '../app/builder/new/wizard-config';
 
-export type DraftBlock = { type: string; title: string; subtitle?: string; body?: string; items?: string[]; button?: string };
+export type DraftBlock = { type: string; title: string; subtitle?: string; body?: string; items?: string[]; images?: (string | null)[]; button?: string };
 
 export type SiteDraft = {
   settings: Record<string, unknown>;
@@ -58,7 +58,7 @@ export function buildDraft(d: WizardData): SiteDraft {
   const content: DraftBlock[] = [
     { type: 'hero', title: d.tagline.trim(), subtitle: clip(d.about, 140), button: ctaFor(industry) },
     { type: 'text', title: 'About ' + d.name, body: d.about.trim() },
-    { type: 'services', title: servicesTitle, items },
+    { type: 'services', title: servicesTitle, items, images: filledServices(d.services).map((service) => service.image || null) },
     { type: 'contact', title: 'Get in touch', body: contactLines.join('\n') },
   ];
 
