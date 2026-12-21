@@ -28,7 +28,7 @@ export default async function PublishedSubpage({ params }: { params: Promise<{ s
   const themed = !!vars;
   const chrome = data.site.settings?.siteChrome || {};
   const headerBrand = typeof chrome.headerBrand === 'string' && chrome.headerBrand.trim() ? chrome.headerBrand : data.site.name;
-  const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Home', url: '/' }];
+  const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Home', url: '/' }];
   const fontClasses = themed ? [wzBody.variable, wzSerif.variable, wzRounded.variable].join(' ') : '';
   const contact = data.site.settings?.contact || {};
   const whatsappNumber = String(contact.whatsapp || contact.phone || '').replace(/\D/g, '');
@@ -62,7 +62,7 @@ export default async function PublishedSubpage({ params }: { params: Promise<{ s
       })}
       <footer className={styles.footer} style={{ background: typeof chrome.footerBackground === 'string' ? chrome.footerBackground : undefined }}>
         {typeof chrome.footerText === 'string' && chrome.footerText.trim() && <div className={styles.footerBusiness}>{chrome.footerText}</div>}
-        {typeof chrome.footerLinks === 'string' && chrome.footerLinks.trim() && <nav className={styles.footerNav}>{chrome.footerLinks.split('\\n').filter(Boolean).map((line: string, index: number) => { const [label, url] = line.split('|'); return <a key={index} href={safeHref(url || '#')}>{label || url}</a>; })}</nav>}
+        {typeof chrome.footerLinks === 'string' && chrome.footerLinks.trim() && <nav className={styles.footerNav}>{chrome.footerLinks.split('\n').filter(Boolean).map((line: string, index: number) => { const [label, url] = line.split('|'); return <a key={index} href={safeHref(url || '#')}>{label || url}</a>; })}</nav>}
         <div className={styles.footerPlatform}><span>Powered by <a href="https://mifitech.top" target="_blank" rel="noreferrer">MifiTech</a></span><span>© {new Date().getFullYear()} MifiTech. All rights reserved.</span></div>
       </footer>
     </main>
