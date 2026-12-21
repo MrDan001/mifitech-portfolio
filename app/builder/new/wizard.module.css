@@ -274,3 +274,21 @@ textarea.input,textarea.inputBad{line-height:1.6;resize:vertical}
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+
+ 
+/* Optional product/service image picker in Step 4. */
+.imageUpload{display:grid;gap:8px;min-width:0;width:100%;padding:12px;border:1px dashed #d9cfc2;border-radius:12px;background:#fff}
+.imageUploadLabel{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.imageUploadLabel em{font-style:normal;font-size:11px;color:#68635d;font-weight:600}
+.imageUpload input{width:100%;max-width:100%;min-width:0;font-size:12px}
+.imageUpload small{font-size:11px;color:#68635d;line-height:1.5}
+.imageUploadPreview{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+.imageUploadPreview img,.thumbImage{display:block;width:64px;height:64px;max-width:100%;object-fit:cover;border-radius:10px;border:1px solid #e6dcd0}
+.thumbImage{width:52px;height:52px;flex:none}
+.shell .pv,.shell .browser,.shell .site,.shell .siteHero,.shell .siteCards,.shell .siteFoot{min-width:0;max-width:100%;box-sizing:border-box}
+.shell .siteNav{min-width:0;flex-wrap:wrap}
+.shell .siteNav span{min-width:0;white-space:normal;flex-wrap:wrap;overflow-wrap:anywhere}
+.shell .siteCards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shell .siteCard{overflow-wrap:anywhere}
+.shell .siteHero h2,.shell .siteHero p{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:760px){.shell .siteCards{grid-template-columns:minmax(0,1fr)}.shell .siteNav span{gap:6px}}
