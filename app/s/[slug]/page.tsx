@@ -68,6 +68,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
       })}
       <footer className={styles.footer} style={{ background: typeof chrome.footerBackground === 'string' ? chrome.footerBackground : undefined }}>
         {typeof chrome.footerText === 'string' && chrome.footerText.trim() && <div className={styles.footerBusiness}>{chrome.footerText}</div>}
+        {typeof chrome.footerLinks === 'string' && chrome.footerLinks.trim() && <nav className={styles.footerNav}>{chrome.footerLinks.split('\\n').filter(Boolean).map((line: string, index: number) => { const [label, url] = line.split('|'); return <a key={index} href={safeHref(url || '#')}>{label || url}</a>; })}</nav>}
         <div className={styles.footerPlatform}>
           <span>Powered by <a href="https://mifitech.top" target="_blank" rel="noreferrer">MifiTech</a></span>
           <span>© {new Date().getFullYear()} MifiTech. All rights reserved.</span>
