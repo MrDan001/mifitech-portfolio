@@ -247,3 +247,37 @@
 .dashboardDeleteButton{border:0;background:transparent;padding:0;color:#a6402c;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
 .dashboardDeleteButton:hover{text-decoration:underline}
 @media(max-width:420px){.dashboardSiteActions{gap:9px}.dashboardDeleteButton,.dashboardSiteActions a{font-size:10px}}
+
+
+/* Branded website deletion confirmation modal */
+.deleteModalOverlay{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;padding:22px;background:rgba(25,24,22,.58);backdrop-filter:blur(7px);animation:deleteModalFade .18s ease-out}
+.deleteModal{width:min(100%,440px);box-sizing:border-box;padding:34px 32px 26px;background:#fffdfa;border:1px solid rgba(255,255,255,.8);border-radius:18px;box-shadow:0 28px 90px rgba(20,18,16,.28);text-align:center;animation:deleteModalRise .22s ease-out}
+.deleteModalIcon{width:58px;height:58px;margin:0 auto 19px;display:grid;place-items:center;border-radius:16px;background:#fff0e9;color:#c94a2b}
+.deleteModalIcon svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.deleteModalEyebrow{margin:0 0 8px;color:#b94a2d;font-size:9px;font-weight:800;letter-spacing:1.8px}
+.deleteModal h2{margin:0 0 12px;color:#24221f;font-size:27px;line-height:1.15;letter-spacing:-.9px}
+.deleteModalDescription{margin:0 auto;color:#777067;font-size:13px;line-height:1.75;max-width:340px}
+.deleteModalDescription strong{color:#282521;font-weight:800;overflow-wrap:anywhere}
+.deleteModalError{margin:16px 0 0;padding:10px 12px;border:1px solid #f0c6b8;border-radius:8px;background:#fff3ef;color:#a33d25;font-size:12px;line-height:1.5;text-align:left}
+.deleteModalActions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
+.deleteModalActions button{min-height:44px;padding:11px 13px;border-radius:8px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.deleteModalActions button:active{transform:translateY(1px)}
+.deleteModalActions button:disabled{opacity:.6;cursor:wait}
+.deleteCancelButton{border:1px solid #e7dfd7;background:#fff;color:#4d4842}
+.deleteCancelButton:hover{background:#f8f4ef;border-color:#d9cec3}
+.deleteConfirmButton{border:1px solid #bd4527;background:#c94a2b;color:#fff}
+.deleteConfirmButton:hover{background:#ad3d23;border-color:#ad3d23}
+.deleteModalFootnote{margin:17px 0 0;color:#a0988f;font-size:10px;line-height:1.5}
+@keyframes deleteModalFade{from{opacity:0}to{opacity:1}}
+@keyframes deleteModalRise{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){.deleteModal{padding:29px 21px 23px;border-radius:15px}.deleteModal h2{font-size:24px}.deleteModalActions{grid-template-columns:1fr}.deleteModalActions button{min-height:46px}}
+@media(prefers-reduced-motion:reduce){.deleteModalOverlay,.deleteModal{animation:none}.deleteModalActions button{transition:none}}
+
+
+/* Unpublish confirmation: visually paired with the delete modal, but less destructive */
+.unpublishModalIcon{width:58px;height:58px;margin:0 auto 19px;display:grid;place-items:center;border-radius:16px;background:#f1f3ec;color:#526b50}
+.unpublishModalIcon svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.unpublishKeepNote{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px auto 0;padding:11px 13px;max-width:320px;border:1px solid #e5eadf;border-radius:8px;background:#f7f9f4;color:#526b50;font-size:11px;font-weight:700}
+.unpublishKeepNote span{display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e5eddf;font-size:11px}
+.unpublishConfirmButton{border:1px solid #526b50;background:#526b50;color:#fff}
+.unpublishConfirmButton:hover{background:#40563f;border-color:#40563f}
