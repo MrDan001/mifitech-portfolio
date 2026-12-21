@@ -13,7 +13,15 @@ export async function PATCH(request: Request, context: { params: Promise<{ siteI
   const token = await builderToken(); if (!token) return NextResponse.json({ error: 'Sign in required.' }, { status: 401 });
   const user = await builderUser(token); if (!user?.id) return NextResponse.json({ error: 'Please sign in again.' }, { status: 401 });
   const { siteId } = await context.params; const body = await request.json();
-  const r = await builderRest('builder_pages?id=eq.' + encodeURIComponent(String(body.pageId)) + '&site_id=eq.' + encodeURIComponent(siteId), token, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ title: String(body.title || 'Home').slice(0,100), content_json: Array.isArray(body.content) ? body.content : [] }) });
+  const owned = await builderRest('builder_sites?select=id&owner_id=eq.' + user.id + '&id=eq.' + encodeURIComponent(siteId), token);
+  const ownedSites = await owned.json();
+  if (!owned.ok || !ownedSites?.length) return NextResponse.json({ error: 'Website not found.' }, { status: 404 });
+  if (typeof body.pageId !== 'string' || !body.pageId) return NextResponse.json({ error: 'A valid page is required.' }, { status: 400 });
+  const pageUpdate: Record<string, unknown> = { title: String(body.title || 'Home').slice(0,100), content_json: Array.isArray(body.content) ? body.content : [] };
+  if (body.seo && typeof body.seo === 'object' && !Array.isArray(body.seo)) {
+    pageUpdate.seo_json = { title: String(body.seo.title || '').slice(0,70), description: String(body.seo.description || '').slice(0,180) };
+  }
+  const r = await builderRest('builder_pages?id=eq.' + encodeURIComponent(String(body.pageId)) + '&site_id=eq.' + encodeURIComponent(siteId), token, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(pageUpdate) });
   const data = await r.json();
   if (!r.ok) return NextResponse.json({ error: 'Could not save your changes.' }, { status: r.status });
   if (body.settings && typeof body.settings === 'object' && !Array.isArray(body.settings)) {
