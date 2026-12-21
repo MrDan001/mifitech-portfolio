@@ -25,3 +25,11 @@
 .heroBand .kicker{color:#fff;opacity:.8}
 .heroBand .section p{color:#fff;opacity:.92}
 .heroBand .cta{background:var(--ac);color:var(--ink)}
+
+
+/* Customer-owned site chrome: no platform branding on published websites. */
+.header{gap:24px;flex-wrap:wrap}
+.headerLogo{display:block;max-width:180px;max-height:64px;object-fit:contain}
+.headerNav{display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap}
+.headerNav a{color:var(--pr,#20251e);font-size:14px;font-weight:700;text-decoration:none}
+.footer{white-space:pre-wrap;line-height:1.7}
