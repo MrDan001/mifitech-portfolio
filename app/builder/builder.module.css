@@ -325,3 +325,15 @@
 .sectionDesignControls input,.sectionDesignControls select{min-width:0;width:100%;box-sizing:border-box;padding:8px;border:1px solid #e6dcd0;border-radius:7px;background:#fff;color:#29251f;font:inherit}
 .sectionDesignControls input[type=color]{height:38px;padding:3px}
 @media(max-width:600px){.sectionDesignControls{grid-template-columns:1fr}}
+
+.previewDevices{display:flex;gap:5px;align-items:center}
+.previewDevices button{padding:7px 10px;border:1px solid #e5ddd2;border-radius:7px;background:#fff;color:#5c554c;font-size:11px;cursor:pointer}
+.previewDevices button.deviceActive{background:#242720;color:#fff;border-color:#242720}
+.preview{margin:16px auto;overflow:hidden;transition:max-width .2s ease;box-shadow:0 14px 42px rgba(0,0,0,.08)}
+.preview_tablet{border:8px solid #343434}
+.preview_mobile{border:9px solid #343434;border-radius:28px!important}
+.preview_mobile .customerPreviewHeader{padding:14px;gap:10px}
+.preview_mobile .customerPreviewHeader nav{gap:8px}
+.preview_mobile .previewBlock{padding:38px 16px}
+.preview_mobile .previewItems{grid-template-columns:1fr}
+@media(max-width:540px){.previewDevices button{padding:6px 7px;font-size:10px}}
