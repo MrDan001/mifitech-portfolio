@@ -69,7 +69,7 @@ export default function SiteNav({ items = defaultLinks }: { items?: NavItem[] })
     }
   }, [pathname]);
 
-  if (pathname === '/website-builder' || pathname === '/builder/login' || pathname === '/builder/signup' || pathname === '/builder/register' || pathname === '/builder/dashboard' || pathname.startsWith('/builder/dashboard/') || pathname === '/admin' || pathname.startsWith('/admin/') || pathname.startsWith('/demos/') || pathname.startsWith('/previews/') || pathname.startsWith('/proposal/')) return null;
+  if (pathname === '/website-builder' || pathname.startsWith('/builder/') || pathname === '/builder' || pathname === '/admin' || pathname.startsWith('/admin/') || pathname.startsWith('/demos/') || pathname.startsWith('/previews/') || pathname.startsWith('/proposal/')) return null;
 
   return (
     <header className="studio-header mifi-primary-header">
