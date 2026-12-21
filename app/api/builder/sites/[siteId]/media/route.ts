@@ -92,7 +92,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ site
   const body = await request.json().catch(() => null);
   const path = typeof body?.path === 'string' ? body.path : '';
   const prefix = user.id + '/' + siteId + '/';
-  if (!path.startsWith(prefix) || path.includes('..') || path.includes('\\\\')) return NextResponse.json({ error: 'Invalid media item.' }, { status: 400 });
+  if (!path.startsWith(prefix) || path.split('/').length !== 3 || path.includes('..')) return NextResponse.json({ error: 'Invalid media item.' }, { status: 400 });
   const { url } = authConfig();
   const response = await fetch(url + '/storage/v1/object/' + encodeURIComponent(BUCKET), {
     method: 'DELETE',
