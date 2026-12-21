@@ -107,7 +107,7 @@ export default function Preview({ stepIndex, data }: { stepIndex: number; data: 
             {items.length > 0
               ? items.map((s, i) => (
                   <div className={styles.siteCard} key={i}>
-                    <i className={styles.siteImg} />
+                    {s.image ? <img className={styles.siteImg} src={s.image} alt={s.name.trim()} /> : <i className={styles.siteImg} />}
                     <b>{s.name.trim()}</b>
                     <small>{formatPrice(s.price) || s.description.trim() || ' '}</small>
                   </div>
