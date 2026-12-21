@@ -292,3 +292,6 @@ textarea.input,textarea.inputBad{line-height:1.6;resize:vertical}
 .shell .siteCard{overflow-wrap:anywhere}
 .shell .siteHero h2,.shell .siteHero p{overflow-wrap:anywhere;word-break:break-word}
 @media(max-width:760px){.shell .siteCards{grid-template-columns:minmax(0,1fr)}.shell .siteNav span{gap:6px}}
+
+/* Uploaded item photos use the same compact card image style as the preview placeholders. */
+.shell .siteImg[src]{width:100%;height:88px;object-fit:cover;opacity:1}
