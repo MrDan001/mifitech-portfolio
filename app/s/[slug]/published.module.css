@@ -25,3 +25,8 @@
 .heroBand .kicker{color:#fff;opacity:.8}
 .heroBand .section p{color:#fff;opacity:.92}
 .heroBand .cta{background:var(--ac);color:var(--ink)}
+
+/* Inside the editor preview */
+.embedded{min-height:0}
+.headerLink{color:var(--pr,#637d48);font-weight:700}
+.embedded .section{padding:clamp(36px,6vw,64px) 20px}

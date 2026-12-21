@@ -4,7 +4,7 @@ import { buildDraft, parseWizardPayload } from '@/lib/builder-site-draft';
 export async function GET() {
   const token = await builderToken(); if (!token) return NextResponse.json({ error: 'Sign in required.' }, { status: 401 });
   const user = await builderUser(token); if (!user?.id) return NextResponse.json({ error: 'Your session has expired. Please sign in again.' }, { status: 401 });
-  const response = await builderRest('builder_sites?select=id,name,slug,industry,status,created_at,updated_at&owner_id=eq.' + user.id + '&order=created_at.desc', token);
+  const response = await builderRest('builder_sites?select=id,name,slug,industry,status,settings,created_at,updated_at&owner_id=eq.' + user.id + '&order=created_at.desc', token);
   const data = await response.json(); return NextResponse.json(response.ok ? data : { error: 'Could not load your websites.' }, { status: response.status });
 }
 export async function POST(request: Request) {

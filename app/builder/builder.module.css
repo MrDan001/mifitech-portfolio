@@ -143,3 +143,10 @@
 
 /* Match login and registration page gutters to the site footer's content gutters. */
 .auth{width:100%;margin:0;padding:50px clamp(22px,5vw,76px);box-sizing:border-box}
+
+/* Mobile overflow fix: inputs use width:100% plus padding, so every field must size from its border box,
+   and the auth grid track must be allowed to shrink below its content. */
+.auth,.auth *,.shell,.shell *{box-sizing:border-box}
+.auth{grid-template-columns:minmax(0,1fr)}
+.authCard,.panel{min-width:0;max-width:100%}
+.authCard label,.form label{min-width:0}
