@@ -118,10 +118,37 @@ function TextInput({ ctx, k, label, required = true, type = 'text', placeholder,
   );
 }
 
+async function compressOfferingImage(file: File): Promise<string> {
+  if (!file.type.startsWith('image/')) throw new Error('Choose an image file.');
+  const source = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Could not read image.'));
+    reader.onerror = () => reject(new Error('Could not read image.'));
+    reader.readAsDataURL(file);
+  });
+  const image = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('This image could not be opened.'));
+    img.src = source;
+  });
+  const scale = Math.min(1, 1000 / Math.max(image.naturalWidth, image.naturalHeight));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Image processing is not available on this device.');
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  let result = canvas.toDataURL('image/jpeg', 0.76);
+  if (result.length > 380000) result = canvas.toDataURL('image/jpeg', 0.58);
+  if (result.length > 420000) throw new Error('That image is too large. Please choose a smaller image.');
+  return result;
+}
+
 /** Step 4: saved items on top, a small "add an item" form below. */
 function Offerings({ ctx }: { ctx: StepContext }) {
   const { data, errors } = ctx;
-  const [draft, setDraft] = useState<Service>({ name: '', price: '', description: '' });
+  const [draft, setDraft] = useState<Service>({ name: '', price: '', description: '', image: '' });
   const [draftError, setDraftError] = useState('');
   const saved = data.services.filter((s) => s.name.trim().length > 0);
 
@@ -137,7 +164,7 @@ function Offerings({ ctx }: { ctx: StepContext }) {
     setDraftError('');
     ctx.setServices([...saved, { name: draft.name.trim(), price: draft.price.trim(), description: draft.description.trim() }]);
     ctx.touch('services');
-    setDraft({ name: '', price: '', description: '' });
+    setDraft({ name: '', price: '', description: '', image: '' });
   };
   const edit = (i: number) => {
     const item = saved[i];
@@ -160,7 +187,7 @@ function Offerings({ ctx }: { ctx: StepContext }) {
           <span className={styles.grip} aria-hidden="true">
             ⋮⋮
           </span>
-          <span className={styles.thumb} aria-hidden="true" />
+          {s.image ? <img className={styles.thumbImage} src={s.image} alt={s.name + " product"} /> : <span className={styles.thumb} aria-hidden="true" />}
           <div className={styles.itemText}>
             <b>{s.name}</b>
             {s.description && <p>{s.description}</p>}
@@ -187,6 +214,29 @@ function Offerings({ ctx }: { ctx: StepContext }) {
             <input className={styles.input} value={draft.price} maxLength={30} placeholder="1,000" inputMode="numeric" onChange={(e) => setDraft({ ...draft, price: e.target.value })} onKeyDown={enterToAdd} />
           </label>
         </div>
+        <label className={styles.imageUpload}>
+          <span className={styles.imageUploadLabel}>Item image <em>Optional</em></span>
+          <input
+            type="file"
+            accept="image/*"
+            aria-label="Optional image for this item"
+            onChange={async (event) => {
+              const file = event.target.files?.[0];
+              if (!file) return;
+              try {
+                const image = await compressOfferingImage(file);
+                setDraft((current) => ({ ...current, image }));
+                setDraftError('');
+              } catch (error) {
+                setDraftError(error instanceof Error ? error.message : 'Could not use that image.');
+              } finally {
+                event.currentTarget.value = '';
+              }
+            }}
+          />
+          {draft.image && <span className={styles.imageUploadPreview}><img src={draft.image} alt="Selected item" /><button type="button" className={styles.ghostSmall} onClick={() => setDraft((current) => ({ ...current, image: '' }))}>Remove image</button></span>}
+          <small>Upload a photo for this product or service. You can skip this.</small>
+        </label>
         <div className={styles.addRow}>
           <label className={styles.field} style={{ flex: '1 1 220px' }}>
             <span>Short description</span>
