@@ -172,3 +172,8 @@ textarea.input,textarea.inputBad{line-height:1.6;resize:vertical}
   .cardGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){.bar i,.browser{transition:none}}
+
+/* Match the wizard content gutters to the global footer container at every viewport. */
+.top,.stepper,.main{box-sizing:border-box;width:min(1240px,calc(100% - clamp(44px,10vw,152px)));max-width:none;margin-left:auto;margin-right:auto;padding-left:0;padding-right:0;}
+.main{padding-top:26px;padding-bottom:0;}
+@media(max-width:760px){.top,.stepper,.main{width:calc(100% - 44px);padding-left:0;padding-right:0}.main{padding-top:20px}.card{box-sizing:border-box;width:100%;flex-basis:100%;padding:24px 20px}}
