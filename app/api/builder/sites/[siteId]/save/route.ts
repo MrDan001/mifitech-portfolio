@@ -22,10 +22,9 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
     return NextResponse.json({ error: 'Your page list changed. Refresh the editor and try again.' }, { status: 409 });
   }
 
+  if (body.pages.some((page: any) => !page || typeof page.id !== 'string' || typeof page.title !== 'string' || !Array.isArray(page.content_json))) return NextResponse.json({ error: 'One of your pages has invalid content.' }, { status: 400 });
+
   const updates = await Promise.all(body.pages.map((page: any) => {
-    if (!page || typeof page.id !== 'string' || typeof page.title !== 'string' || !Array.isArray(page.content_json)) {
-      return Promise.resolve(new Response(null, { status: 400 }));
-    }
     const seo = page.seo_json && typeof page.seo_json === 'object' && !Array.isArray(page.seo_json) ? page.seo_json : {};
     return builderRest('builder_pages?id=eq.' + encodeURIComponent(page.id) + '&site_id=eq.' + encodeURIComponent(siteId), token, {
       method: 'PATCH',
