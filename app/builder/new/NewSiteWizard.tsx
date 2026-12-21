@@ -145,6 +145,14 @@ export default function NewSiteWizard() {
           setTouched((t) => ({ ...t, slug: true }));
           setStep(0);
         }
+        if (response.status === 400 && typeof result.field === 'string') {
+          // The server found a problem the browser missed: take the user to the step that owns that field.
+          const owner = STEPS.findIndex((st, i) => i < LAST && result.field in validateStep(st.id, data));
+          if (owner >= 0) {
+            setTouched((t) => ({ ...t, [result.field]: true }));
+            setStep(owner);
+          }
+        }
         setMessage(text);
         return;
       }

@@ -119,6 +119,9 @@ export const FIELD_LABELS: Record<string, string> = {
 };
 
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
+
+/** Addresses we keep for ourselves (system and email-style subdomains). */
+export const RESERVED_SLUGS = ['www', 'mail', 'email', 'api', 'app', 'admin', 'builder', 'dashboard', 'blog', 'support', 'help', 'ftp', 'smtp', 'imap', 'pop', 'cdn', 'static', 'assets', 'status', 'dev', 'staging', 'test', 'demo', 'login', 'signup', 'account', 'billing', 'mifitech', 'ns1', 'ns2'];
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const slugFromName = (v: string) => v.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 40);
@@ -136,6 +139,7 @@ export function validateStep(id: StepId, d: WizardData): Errors {
     if (name.length < 2) e.name = 'Enter your business name (at least 2 characters).';
     else if (name.length > 70) e.name = 'Keep the name under 70 characters.';
     if (!SLUG_RE.test(d.slug)) e.slug = 'Use 3 to 40 letters, numbers or hyphens. It can’t start or end with a hyphen.';
+    else if (RESERVED_SLUGS.includes(d.slug)) e.slug = 'That address is reserved. Try another one.';
     if (d.city.trim().length < 2) e.city = 'Enter the town or city you operate from.';
   }
   if (id === 'category') {

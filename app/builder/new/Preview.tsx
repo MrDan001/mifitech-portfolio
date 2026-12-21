@@ -12,7 +12,7 @@ const Bar = ({ w }: { w: number }) => <i className={styles.skBar} style={{ width
 
 const NOTES = [
   'Your preview builds as you go. Colours here are placeholders until you choose your brand palette in step 5.',
-  'Sections we’ll add for your category: Hero, Services, About, Gallery and Contact.',
+  'Sections we’ll add to your first draft: Hero, About, Services and Contact.',
   'Your phone, email and address appear in the footer of your site.',
   'Your offerings show on the homepage as cards.',
   'Try different palettes and fonts. The preview changes instantly.',
