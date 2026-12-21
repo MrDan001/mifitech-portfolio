@@ -24,6 +24,9 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
   const headerBrand = typeof chrome.headerBrand === 'string' && chrome.headerBrand.trim() ? chrome.headerBrand : data.site.name;
   const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Contact', url: '#contact' }];
   const fontClasses = themed ? [wzBody.variable, wzSerif.variable, wzRounded.variable].join(' ') : '';
+  const contact = data.site.settings?.contact || {};
+  const whatsappNumber = String(contact.whatsapp || contact.phone || '').replace(/\\D/g, '');
+  const bookingHref = whatsappNumber.length >= 10 ? 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Hello, I would like to make an enquiry.') : contact.email ? 'mailto:' + contact.email : contact.phone ? 'tel:' + String(contact.phone).replace(/[^+0-9]/g, '') : '#contact';
   const safeHref = (value: unknown) => typeof value === 'string' && /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(value) ? value : '#contact';
 
   return (
@@ -38,24 +41,33 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
         const alignment = ['left','center','right'].includes(block.alignment) ? block.alignment : 'center';
         const safeColor = (value: unknown) => typeof value === 'string' && HEX.test(value) ? value : undefined;
         const section = (
-          <section className={[styles.section, styles['layout_' + layout]].join(' ')} key={index} id={block.type === 'contact' ? 'contact' : undefined} style={{ background: safeColor(block.background), color: safeColor(block.textColor), textAlign: alignment as any }}>
+          <section className={[styles.section, styles['layout_' + layout], styles['block_' + (['hero','text','contact','services','menu','products','properties','courses','testimonials','faq','hours','booking','gallery','team','agents','projects','features'].includes(block.type) ? block.type : 'default')]].join(' ')} key={index} id={block.type === 'contact' ? 'contact' : undefined} style={{ background: safeColor(block.background), color: safeColor(block.textColor), textAlign: alignment as any }}>
             <span className={styles.kicker}>{block.type === 'hero' ? 'WELCOME' : block.type?.toUpperCase()}</span>
             {block.type === 'hero' ? <h1>{block.title}</h1> : <h2>{block.title}</h2>}
             {block.image && <img className={styles.sectionImage} src={block.image} alt={block.title || ''} loading="lazy" />}
             {block.subtitle && <p className={styles.lead}>{block.subtitle}</p>}
             {block.body && <p>{block.body}</p>}
-            {block.items && (
+            {Array.isArray(block.items) && block.items.length > 0 && (
               <div className={styles.itemGrid}>
-                {block.items.map((item: string, i: number) => (
-                  <article className={styles.itemCard} key={i}>{Array.isArray(block.images) && block.images[i] && <img className={styles.itemImage} src={block.images[i]} alt={item.split(" — ")[0]} loading="lazy" />}<span>{item}</span></article>
+                {block.items.map((item: string, i: number) => block.type === 'faq' ? (
+                  <details className={styles.itemCard + ' ' + styles.faqItem} key={i}><summary>{item}</summary><p>{block.body || 'Contact us and our team will be happy to help.'}</p></details>
+                ) : block.type === 'testimonials' ? (
+                  <blockquote className={styles.itemCard + ' ' + styles.testimonialItem} key={i}><p>“{item}”</p></blockquote>
+                ) : (
+                  <article className={styles.itemCard} key={i}>{Array.isArray(block.images) && block.images[i] && <img className={styles.itemImage} src={block.images[i]} alt={item.split(' — ')[0]} loading="lazy" />}<span>{item}</span></article>
                 ))}
               </div>
             )}
-            {block.button && (
-              <a className={styles.cta} href={safeHref(block.buttonUrl)}>
-                {block.button}
+            {(block.button || block.type === 'booking') && (
+              <a className={styles.cta} href={block.type === 'booking' && !block.buttonUrl ? bookingHref : safeHref(block.buttonUrl)}>
+                {block.button || 'Request an appointment'}
               </a>
             )}
+            {block.type === 'contact' && <div className={styles.contactActions}>
+              {contact.phone && <a href={'tel:' + String(contact.phone).replace(/[^+0-9]/g, '')}>Call us</a>}
+              {contact.whatsapp && <a href={'https://wa.me/' + whatsappNumber} target="_blank" rel="noreferrer">WhatsApp</a>}
+              {contact.email && <a href={'mailto:' + contact.email}>Email us</a>}
+            </div>}
           </section>
         );
         return isHero ? (
