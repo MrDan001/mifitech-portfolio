@@ -411,7 +411,7 @@
 .siteBand{height:64px;position:relative}
 .siteBand span{position:absolute;left:18px;bottom:-16px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;border:3px solid #fff;box-sizing:border-box}
 .siteBand+.dashboardSiteInfo{padding-top:26px}
-@media(max-width:760px){
-  .top .primary,.top .publish{display:none}
-  .editor{padding-bottom:96px}
-}
+.saveStatus,.saveStatusDirty{font-size:12px;font-weight:700;color:#77766e;white-space:nowrap}
+.saveStatusDirty{color:#b94a2d}
+.top .primary:disabled{opacity:.55;cursor:default}
+@media(max-width:760px){.top .actions{flex-wrap:wrap;justify-content:flex-end}.saveStatus,.saveStatusDirty{width:100%;text-align:right}}
