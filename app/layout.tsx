@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getSeo } from '@/lib/backend';
 import { SITE_URL } from '@/lib/contact';
 import { getSiteContent } from '@/lib/site-content';
+import { headers } from 'next/headers';
 import SiteNav from './components/SiteNav';
 import SiteFooter from './components/SiteFooter';
 import './globals.css';
@@ -29,7 +30,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const siteContent = await getSiteContent();
+  const requestHeaders = await headers();
+  const hostname = (requestHeaders.get('host') || '').split(':')[0].toLowerCase();
+  // Customer websites are served on their own *.mifitech.top subdomains.
+  // Keep MifiTech's platform navigation/footer on the main and www domains only.
+  const isCustomerSubdomain = hostname.endsWith('.mifitech.top')
+    && hostname !== 'www.mifitech.top';
+  const siteContent = isCustomerSubdomain ? null : await getSiteContent();
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -61,5 +68,5 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     ],
   };
 
-  return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><SiteNav items={siteContent.navigation} />{children}<SiteFooter items={siteContent.navigation} tagline={siteContent.footer.tagline} /></body></html>;
+  return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />{!isCustomerSubdomain && siteContent && <SiteNav items={siteContent.navigation} />}{children}{!isCustomerSubdomain && siteContent && <SiteFooter items={siteContent.navigation} tagline={siteContent.footer.tagline} />}</body></html>;
 }

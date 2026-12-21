@@ -94,7 +94,13 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
           section
         );
       })}
-      {typeof chrome.footerText === 'string' && chrome.footerText.trim() && <footer className={styles.footer} style={{ background: typeof chrome.footerBackground === 'string' ? chrome.footerBackground : undefined }}>{chrome.footerText}</footer>}
+      <footer className={styles.footer} style={{ background: typeof chrome.footerBackground === 'string' ? chrome.footerBackground : undefined }}>
+        {typeof chrome.footerText === 'string' && chrome.footerText.trim() && <div className={styles.footerBusiness}>{chrome.footerText}</div>}
+        <div className={styles.footerPlatform}>
+          <span>Powered by <a href="https://mifitech.top" target="_blank" rel="noreferrer">MifiTech</a></span>
+          <span>© {new Date().getFullYear()} MifiTech. All rights reserved.</span>
+        </div>
+      </footer>
     </main>
   );
 }

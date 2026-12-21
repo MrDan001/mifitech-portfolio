@@ -50,3 +50,7 @@
 .customerPreviewHeader a{color:#292725;text-decoration:none;font-size:12px;font-weight:700}
 .customerPreviewFooter{margin-top:18px;padding:20px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;font-size:12px;line-height:1.7}
 @media(max-width:650px){.brandingPanel{grid-template-columns:1fr;margin:10px auto;padding:16px}.brandingPanel>div{grid-column:auto}.customerPreviewHeader{align-items:flex-start;flex-direction:column}.customerPreviewHeader nav{gap:10px}}
+
+.footerBusiness{margin-bottom:18px;white-space:pre-wrap}
+.footerPlatform{display:flex;justify-content:center;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-top:14px;border-top:1px solid rgba(127,127,127,.2);font-size:11px}
+.footerPlatform a{color:inherit;text-decoration:underline;text-underline-offset:3px}
