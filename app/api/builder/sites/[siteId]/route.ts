@@ -14,7 +14,13 @@ export async function PATCH(request: Request, context: { params: Promise<{ siteI
   const user = await builderUser(token); if (!user?.id) return NextResponse.json({ error: 'Please sign in again.' }, { status: 401 });
   const { siteId } = await context.params; const body = await request.json();
   const r = await builderRest('builder_pages?id=eq.' + encodeURIComponent(String(body.pageId)) + '&site_id=eq.' + encodeURIComponent(siteId), token, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ title: String(body.title || 'Home').slice(0,100), content_json: Array.isArray(body.content) ? body.content : [] }) });
-  const data = await r.json(); return NextResponse.json(r.ok ? { ok: true, page: data[0] } : { error: 'Could not save your changes.' }, { status: r.status });
+  const data = await r.json();
+  if (!r.ok) return NextResponse.json({ error: 'Could not save your changes.' }, { status: r.status });
+  if (body.settings && typeof body.settings === 'object' && !Array.isArray(body.settings)) {
+    const siteUpdate = await builderRest('builder_sites?id=eq.' + encodeURIComponent(siteId) + '&owner_id=eq.' + user.id, token, { method: 'PATCH', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ settings: body.settings }) });
+    if (!siteUpdate.ok) return NextResponse.json({ error: 'Page saved, but website branding could not be saved.' }, { status: siteUpdate.status });
+  }
+  return NextResponse.json({ ok: true, page: data[0] });
 }
 
 export async function DELETE(_request: Request, context: { params: Promise<{ siteId: string }> }) {
