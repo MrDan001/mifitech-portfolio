@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 const BUCKET = process.env.BUILDER_MEDIA_BUCKET || 'website-media';
 const MAX_BYTES = 10 * 1024 * 1024;
-const ALLOWED = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'image/svg+xml']);
+const ALLOWED = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']);
 
 async function ownedSite(siteId: string, token: string, userId: string) {
   const response = await builderRest('builder_sites?select=id&owner_id=eq.' + encodeURIComponent(userId) + '&id=eq.' + encodeURIComponent(siteId), token);
@@ -60,10 +60,10 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
   const form = await request.formData().catch(() => null);
   const file = form?.get('file');
   if (!(file instanceof File)) return NextResponse.json({ error: 'Choose an image to upload.' }, { status: 400 });
-  if (!ALLOWED.has(file.type)) return NextResponse.json({ error: 'Use a JPG, PNG, WebP, GIF, AVIF or SVG image.' }, { status: 415 });
+  if (!ALLOWED.has(file.type)) return NextResponse.json({ error: 'Use a JPG, PNG, WebP, GIF, AVIF image.' }, { status: 415 });
   if (file.size < 1 || file.size > MAX_BYTES) return NextResponse.json({ error: 'Images must be smaller than 10 MB.' }, { status: 413 });
 
-  const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif', 'image/svg+xml': 'svg' } as Record<string, string>)[file.type];
+  const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif': 'svg' } as Record<string, string>)[file.type];
   const path = user.id + '/' + siteId + '/' + crypto.randomUUID() + '.' + ext;
   const { url } = authConfig();
   const response = await fetch(url + '/storage/v1/object/' + encodeURIComponent(BUCKET) + '/' + path.split('/').map(encodeURIComponent).join('/'), {
