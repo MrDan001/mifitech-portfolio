@@ -369,3 +369,10 @@
 
 .previewContactActions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px auto}
 .previewContactActions a{padding:8px 12px;border:1px solid currentColor;border-radius:8px;color:inherit;text-decoration:none;font-size:11px;font-weight:750}
+
+.pageNavRow{display:flex;align-items:center;gap:4px}
+.pageNavRow>button{flex:1;min-width:0}
+.pageNavRow>span{display:flex;gap:2px}
+.pageNavRow>span button{width:25px;height:32px;border:1px solid #e8dfd5;border-radius:6px;background:#fff;color:#71685f;font-size:12px;cursor:pointer}
+.pageNavRow>span button:disabled{opacity:.3;cursor:not-allowed}
+.pageNavRow>span button:hover:not(:disabled){background:#fff0e9;color:#b84327}
