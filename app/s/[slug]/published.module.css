@@ -6,7 +6,7 @@
 .header a{color:var(--pr,#637d48);font-weight:700;text-decoration:none}
 .section{max-width:850px;margin:0 auto;padding:clamp(55px,9vw,110px) 24px;text-align:center;border-bottom:1px solid #eeece4}
 .section h1{font-family:var(--hf,inherit);font-size:clamp(34px,6vw,62px);letter-spacing:-2px;line-height:1.08;margin:15px 0}
-.section p{color:#696e63;line-height:1.8;font-size:17px;white-space:pre-wrap}
+.section p{color:inherit;opacity:.8;line-height:1.8;font-size:17px;white-space:pre-wrap}
 .section ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .section li{background:#eeefe8;padding:13px 18px;border-radius:9px}
 .kicker{font-size:11px;letter-spacing:2px;color:#819568;font-weight:700}
@@ -58,7 +58,7 @@
 /* Customer design studio output */
 .section{max-width:var(--site-width,1120px);border-radius:0}
 .site{background:var(--bg,#faf9f4);color:var(--ink,#20251e)}
-.section h1,.section h2{font-family:var(--hf,inherit);color:var(--ink,#20251e)}
+.section h1,.section h2{font-family:var(--hf,inherit);color:inherit}
 .sectionImage{display:block;width:min(100%,920px);max-height:520px;object-fit:cover;margin:28px auto;border-radius:18px}
 .itemGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin:30px auto 0;text-align:left}
 .itemCard{min-height:100px;padding:24px;border:1px solid rgba(0,0,0,.08);border-radius:var(--card-radius,12px);background:rgba(255,255,255,.72);color:var(--ink,#20251e);font-size:15px;line-height:1.65;box-shadow:0 12px 32px rgba(20,24,20,.045)}
