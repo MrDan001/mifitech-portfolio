@@ -143,3 +143,12 @@
 
 /* Match login and registration page gutters to the site footer's content gutters. */
 .auth{width:100%;margin:0;padding:50px clamp(22px,5vw,76px);box-sizing:border-box}
+
+/* Keep Builder intro and auth content on the same responsive gutters as the site footer. */
+.auth,.shell{padding-left:0;padding-right:0;}
+.auth>* ,.shell>*{box-sizing:border-box;width:min(1240px,calc(100% - clamp(44px,10vw,152px)));margin-left:auto;margin-right:auto;}
+.auth{padding-top:50px;padding-bottom:72px;}
+.auth>.authCard{width:min(510px,calc(100% - clamp(44px,10vw,152px)));box-sizing:border-box;margin-left:auto;margin-right:auto;}
+.authCard,.panel{box-sizing:border-box;width:min(510px,100%);min-width:0;}
+.panel{margin:55px auto;}
+@media(max-width:760px){.auth,.shell{padding-top:22px;padding-bottom:48px}.auth>.authCard{width:min(510px,calc(100% - clamp(44px,10vw,152px)));padding:25px 20px}.panel{padding:25px 20px;margin:32px auto}.welcome{padding:36px 0 28px}}
