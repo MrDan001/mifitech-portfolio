@@ -30,6 +30,7 @@ export default async function PublishedSubpage({ params }: { params: Promise<{ s
   const headerBrand = typeof chrome.headerBrand === 'string' && chrome.headerBrand.trim() ? chrome.headerBrand : data.site.name;
   const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Home', url: '/' }];
   const fontClasses = themed ? [wzBody.variable, wzSerif.variable, wzRounded.variable].join(' ') : '';
+  const safeHref = (value: unknown) => typeof value === 'string' && /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(value) ? value : '#contact';
   const safeColor = (value: unknown) => typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value) ? value : undefined;
 
   return (
@@ -50,7 +51,7 @@ export default async function PublishedSubpage({ params }: { params: Promise<{ s
             {block.subtitle && <p className={styles.lead}>{block.subtitle}</p>}
             {block.body && <p>{block.body}</p>}
             {Array.isArray(block.items) && <div className={styles.itemGrid}>{block.items.map((item: string, i: number) => <article className={styles.itemCard} key={i}>{Array.isArray(block.images) && block.images[i] && <img className={styles.itemImage} src={block.images[i]} alt={item.split(' — ')[0]} loading="lazy" />}<span>{item}</span></article>)}</div>}
-            {block.button && <a className={styles.cta} href="#contact">{block.button}</a>}
+            {block.button && <a className={styles.cta} href={safeHref(block.buttonUrl)}>{block.button}</a>}
           </section>
         );
         return isHero ? <div className={styles.heroBand} key={index}>{section}</div> : section;
