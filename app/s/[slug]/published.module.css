@@ -25,3 +25,28 @@
 .heroBand .kicker{color:#fff;opacity:.8}
 .heroBand .section p{color:#fff;opacity:.92}
 .heroBand .cta{background:var(--ac);color:var(--ink)}
+
+
+/* Customer-owned site chrome: no platform branding on published websites. */
+.header{gap:24px;flex-wrap:wrap}
+.headerLogo{display:block;max-width:180px;max-height:64px;object-fit:contain}
+.headerNav{display:flex;align-items:center;justify-content:flex-end;gap:20px;flex-wrap:wrap}
+.headerNav a{color:var(--pr,#20251e);font-size:14px;font-weight:700;text-decoration:none}
+.footer{white-space:pre-wrap;line-height:1.7}
+
+/* Editor controls and customer-owned preview chrome. */
+.brandingPanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:16px auto;padding:22px;width:min(100%,900px);background:#fff;border:1px solid #e6dcd0;border-radius:12px;box-sizing:border-box}
+.brandingPanel>div{grid-column:1/-1}
+.brandingPanel h3{margin:7px 0;font-size:18px}
+.brandingPanel p,.brandingPanel small{color:#777067;font-size:12px}
+.brandingPanel label{display:grid;gap:7px;min-width:0;font-size:12px;font-weight:700}
+.brandingPanel input,.brandingPanel textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #e6dcd0;border-radius:7px;background:#fff;color:#24221f;font:inherit}
+.brandingPanel input[type=color]{height:42px;padding:4px}
+.brandingPanel textarea{min-height:84px;resize:vertical}
+.customerPreviewHeader{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border:1px solid #e6dcd0;border-radius:8px;flex-wrap:wrap}
+.customerPreviewHeader>strong{font-size:18px}
+.customerPreviewHeader>img{max-width:150px;max-height:48px;object-fit:contain}
+.customerPreviewHeader nav{display:flex;gap:14px;flex-wrap:wrap}
+.customerPreviewHeader a{color:#292725;text-decoration:none;font-size:12px;font-weight:700}
+.customerPreviewFooter{margin-top:18px;padding:20px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;font-size:12px;line-height:1.7}
+@media(max-width:650px){.brandingPanel{grid-template-columns:1fr;margin:10px auto;padding:16px}.brandingPanel>div{grid-column:auto}.customerPreviewHeader{align-items:flex-start;flex-direction:column}.customerPreviewHeader nav{gap:10px}}

@@ -4,7 +4,7 @@ export async function POST(_request: Request, context: { params: Promise<{ siteI
   const token = await builderToken(); if (!token) return NextResponse.json({ error: 'Sign in required.' }, { status: 401 });
   const user = await builderUser(token); if (!user?.id) return NextResponse.json({ error: 'Please sign in again.' }, { status: 401 });
   const { siteId } = await context.params;
-  const sr = await builderRest('builder_sites?select=id,name,slug,owner_id&owner_id=eq.' + user.id + '&id=eq.' + encodeURIComponent(siteId), token);
+  const sr = await builderRest('builder_sites?select=id,name,slug,owner_id,settings&owner_id=eq.' + user.id + '&id=eq.' + encodeURIComponent(siteId), token);
   const sites = await sr.json(); if (!sr.ok || !sites?.length) return NextResponse.json({ error: 'Website not found.' }, { status: 404 });
   const pr = await builderRest('builder_pages?select=*&site_id=eq.' + encodeURIComponent(siteId) + '&order=sort_order.asc', token);
   const pages = await pr.json(); if (!pr.ok || !pages?.length || !pages.some((p: any) => p.is_homepage)) return NextResponse.json({ error: 'Add a homepage before publishing.' }, { status: 400 });

@@ -1,6 +1,5 @@
 // Path: app/s/[slug]/page.tsx
 import type { CSSProperties } from 'react';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import styles from './published.module.css';
 import { FONTS } from '@/app/builder/new/wizard-config';
@@ -54,13 +53,16 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
   const blocks = page?.content_json || [];
   const vars = themeVars(data.site.settings);
   const themed = !!vars;
+  const chrome = data.site.settings?.siteChrome || {};
+  const headerBrand = typeof chrome.headerBrand === 'string' && chrome.headerBrand.trim() ? chrome.headerBrand : data.site.name;
+  const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Contact', url: '#contact' }];
   const fontClasses = themed ? [wzBody.variable, wzSerif.variable, wzRounded.variable].join(' ') : '';
 
   return (
     <main className={[styles.site, themed ? styles.themed : '', fontClasses].join(' ').trim()} style={vars}>
-      <header className={styles.header}>
-        <strong>{data.site.name}</strong>
-        <a href="#contact">Contact</a>
+      <header className={styles.header} style={{ background: typeof chrome.headerBackground === 'string' ? chrome.headerBackground : undefined }}>
+        {typeof chrome.headerLogoUrl === 'string' && chrome.headerLogoUrl ? <img className={styles.headerLogo} src={chrome.headerLogoUrl} alt={headerBrand} /> : <strong>{headerBrand}</strong>}
+        <nav className={styles.headerNav}>{headerLinks.map((link: {label:string;url:string}, index: number) => <a key={index} href={link.url}>{link.label}</a>)}</nav>
       </header>
       {blocks.map((block: any, index: number) => {
         const isHero = themed && block.type === 'hero';
@@ -92,9 +94,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
           section
         );
       })}
-      <footer className={styles.footer}>
-        Website created with <Link href="/website-builder">MifiTech Website Builder</Link>
-      </footer>
+      {typeof chrome.footerText === 'string' && chrome.footerText.trim() && <footer className={styles.footer} style={{ background: typeof chrome.footerBackground === 'string' ? chrome.footerBackground : undefined }}>{chrome.footerText}</footer>}
     </main>
   );
 }
