@@ -245,3 +245,32 @@ textarea.input,textarea.inputBad{line-height:1.6;resize:vertical}
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Step 6 (business story): prevent grid fields and the about textarea
+   from exceeding the form card's inner width. */
+.shell .fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.shell .fields > *,
+.shell .field {
+  min-width: 0;
+  max-width: 100%;
+}
+.shell .field input,
+.shell .field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.shell textarea.input,
+.shell textarea.inputBad {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.shell .counter {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
