@@ -18,7 +18,7 @@ export function parseWizardPayload(body: unknown): { ok: true; data: WizardData 
   const data = sanitizeData(body);
   data.name = data.name.trim();
   data.slug = data.slug.toLowerCase().trim();
-  data.services = filledServices(data.services).map((s) => ({ name: s.name.trim(), price: s.price.trim(), description: s.description.trim() }));
+  data.services = filledServices(data.services).map((s) => ({ name: s.name.trim(), price: s.price.trim(), description: s.description.trim(), image: s.image || '' }));
   for (let i = 0; i < STEPS.length - 1; i++) {
     const errors = validateStep(STEPS[i].id, data);
     const field = Object.keys(errors)[0];
