@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { notFound } from 'next/navigation';
-import { getPublished, themeVars } from '../page';
+import { getPublished, themeVars } from '@/lib/published-site';
 import styles from '../published.module.css';
 import { wzBody, wzRounded, wzSerif } from '@/app/builder/new/fonts';
 
