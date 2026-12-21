@@ -187,3 +187,24 @@
     gap: 15px;
   }
 }
+
+ 
+/* Keep the generated website preview and its content inside the editor canvas. */
+.editor,.canvas,.preview,.previewBlock,.previewItems,.previewItem{min-width:0;max-width:100%;box-sizing:border-box}
+.editor{grid-template-columns:minmax(0,255px) minmax(0,1fr)}
+.canvas{width:100%;overflow:hidden}
+.preview{width:min(100%,800px);padding:clamp(12px,3vw,24px);overflow:hidden}
+.previewBlock{width:100%;padding:clamp(28px,6vw,65px) clamp(10px,4vw,30px);overflow-wrap:anywhere}
+.previewBlock h2,.previewBlock p{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+.previewItems{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;text-align:left}
+.previewItem{min-width:0;border:1px solid #e6dcd0;border-radius:12px;padding:12px;overflow:hidden}
+.previewItem img{display:block;width:100%;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.previewItem p{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .editor{grid-template-columns:minmax(0,1fr)}
+ .canvas{width:100%;min-width:0}
+ .preview{width:100%;margin:12px auto;padding:12px}
+ .previewBlock{padding:28px 10px}
+ .previewBlock h2{font-size:clamp(22px,7vw,32px)}
+ .previewItems{grid-template-columns:minmax(0,1fr)}
+}
