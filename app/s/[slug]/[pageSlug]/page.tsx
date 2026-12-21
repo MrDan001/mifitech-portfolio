@@ -37,7 +37,7 @@ export default async function PublishedSubpage({ params }: { params: Promise<{ s
     <main className={[styles.site, themed ? styles.themed : '', fontClasses].join(' ').trim()} style={vars as CSSProperties}>
       <header className={styles.header} style={{ background: typeof chrome.headerBackground === 'string' ? chrome.headerBackground : undefined }}>
         {typeof chrome.headerLogoUrl === 'string' && chrome.headerLogoUrl ? <img className={styles.headerLogo} src={chrome.headerLogoUrl} alt={headerBrand} /> : <strong>{headerBrand}</strong>}
-        <nav className={styles.headerNav}>{headerLinks.map((link: {label:string;url:string}, index: number) => <a key={index} href={link.url}>{link.label}</a>)}</nav>
+        <nav className={styles.headerNav}>{headerLinks.map((link: {label:string;url:string}, index: number) => <a key={index} href={safeHref(link.url)}>{link.label}</a>)}</nav>
       </header>
       {blocks.map((block: any, index: number) => {
         const isHero = themed && block.type === 'hero';
