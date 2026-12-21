@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import styles from './builder.module.css';
 
+type MediaAsset = { name:string; path:string; url:string; size:number|null; contentType:string|null; siteId:string; siteName:string; slug:string };
+
 type Site = {
   id: string;
   name: string;
@@ -48,6 +50,9 @@ export default function DashboardExperience() {
   const [sitePendingDelete, setSitePendingDelete] = useState<Site | null>(null);
   const [deleteError, setDeleteError] = useState('');
   const [deleting, setDeleting] = useState(false);
+  const [mediaAssets, setMediaAssets] = useState<MediaAsset[]>([]);
+  const [mediaLoading, setMediaLoading] = useState(false);
+  const [mediaError, setMediaError] = useState('');
 
   useEffect(() => {
     if (!sitePendingDelete) return;
@@ -70,6 +75,22 @@ export default function DashboardExperience() {
       .finally(() => { if (mounted) setLoading(false); });
     return () => { mounted = false; };
   }, []);
+
+  useEffect(() => {
+    if (active !== 'media' || loading) return;
+    let mounted = true;
+    setMediaLoading(true);
+    setMediaError('');
+    Promise.all(sites.map(async site => {
+      const response = await fetch('/api/builder/sites/' + site.id + '/media');
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not load media for ' + site.name + '.');
+      return (Array.isArray(data.items) ? data.items : []).map((item: any) => ({ ...item, siteId: site.id, siteName: site.name, slug: site.slug }));
+    })).then(groups => { if (mounted) setMediaAssets(groups.flat()); })
+      .catch(error => { if (mounted) setMediaError(error instanceof Error ? error.message : 'Could not load your media library.'); })
+      .finally(() => { if (mounted) setMediaLoading(false); });
+    return () => { mounted = false; };
+  }, [active, loading, sites]);
 
   const published = sites.filter(site => site.status === 'published').length;
   const drafts = sites.length - published;
@@ -184,6 +205,20 @@ export default function DashboardExperience() {
               </div></article>
               <article className={styles.dashboardPanel}><p className={styles.dashboardEyebrow}>WORKSPACE NOTE</p><h3>Your next step</h3><p className={styles.workspaceNote}>{sites.length ? 'Keep your business information fresh. Open a website to update its content, preview your changes and publish when you are ready.' : 'Start with your business name and category. MifiTech Builder will prepare an editable first draft for you.'}</p><Link href={sites.length ? `/builder/sites/${sites[0].id}/editor` : '/builder/new'} className={styles.textAction}>{sites.length ? 'Continue editing' : 'Get started'}</Link></article>
             </div>}
+          </div>
+        ) : active === 'media' ? (
+          <div className={styles.dashboardContent}>
+            <div className={styles.dashboardWelcome}><div><p className={styles.dashboardEyebrow}>YOUR ASSETS</p><h1>Media library</h1><p>Browse images uploaded to all your MifiTech websites.</p></div></div>
+            <div className={styles.mediaPanel}>
+              <div className={styles.mediaPanelHead}><div><h3>Website images</h3><p>Images remain organised under the website they belong to. Open a website editor to assign or manage its images.</p></div><span>{mediaAssets.length} {mediaAssets.length === 1 ? 'image' : 'images'}</span></div>
+              {mediaError && <div className={styles.dashboardError} role="alert">{mediaError} <button type="button" onClick={() => setActive('overview')}>Close</button></div>}
+              {mediaLoading ? <div className={styles.dashboardLoading}>Loading your media library…</div> : mediaAssets.length ? (
+                <div className={styles.mediaGrid}>{mediaAssets.map(asset => <article className={styles.mediaCard} key={asset.path}>
+                  <img src={asset.url} alt={asset.name} loading="lazy" />
+                  <div><span title={asset.name}>{asset.name}</span><small>{asset.siteName}</small><Link href={'/builder/sites/' + asset.siteId + '/editor'}>Open website editor</Link></div>
+                </article>)}</div>
+              ) : !mediaError ? <div className={styles.mediaEmpty}>No images have been uploaded yet. Open a website editor and add images to its media library.</div> : null}
+            </div>
           </div>
         ) : active === 'settings' ? (
           <div className={styles.dashboardContent}><div className={styles.dashboardWelcome}><div><p className={styles.dashboardEyebrow}>YOUR PROFILE</p><h1>Account settings</h1><p>Manage your MifiTech Builder workspace.</p></div></div><div className={styles.dashboardPanel}><h3>Account access</h3><p className={styles.workspaceNote}>Your sign-in and account details are managed securely through your MifiTech account.</p><button className={styles.settingsSignOut} onClick={logout}>Sign out of this account</button></div></div>
