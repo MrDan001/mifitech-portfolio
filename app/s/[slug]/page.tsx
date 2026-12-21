@@ -42,7 +42,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
         const isHero = themed && block.type === 'hero';
         const layout = ['standard','cards','split','banner'].includes(block.layout) ? block.layout : 'standard';
         const alignment = ['left','center','right'].includes(block.alignment) ? block.alignment : 'center';
-        const safeColor = (value: unknown) => typeof value === 'string' && HEX.test(value) ? value : undefined;
+        const safeColor = (value: unknown) => typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value) ? value : undefined;
         const section = (
           <section className={[styles.section, styles['layout_' + layout], styles['block_' + (['hero','text','contact','services','menu','products','properties','courses','testimonials','faq','hours','booking','gallery','team','agents','projects','features'].includes(block.type) ? block.type : 'default')]].join(' ')} key={index} id={block.type === 'contact' ? 'contact' : undefined} style={{ background: safeColor(block.background), color: safeColor(block.textColor), textAlign: alignment as any }}>
             <span className={styles.kicker}>{block.type === 'hero' ? 'WELCOME' : block.type?.toUpperCase()}</span>
