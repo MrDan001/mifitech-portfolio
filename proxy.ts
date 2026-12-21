@@ -13,13 +13,17 @@ export function proxy(request: NextRequest) {
   // Only route a single-label customer subdomain; never capture reserved hosts.
   if (!slug || slug.includes('.') || RESERVED_SUBDOMAINS.has(slug)) return NextResponse.next();
 
-  // Customer free domains serve the published site at the root URL.
-  if (request.nextUrl.pathname !== '/') return NextResponse.next();
+  // Keep Next assets and real static files on their original paths.
+  const pathname = request.nextUrl.pathname;
+  if (pathname.startsWith('/_next/') || pathname === '/favicon.ico' || /\\.[a-z0-9]{2,8}$/i.test(pathname)) return NextResponse.next();
+
+  // Rewrite every customer-domain route, not just the homepage. This lets each
+  // customer's pages resolve at clean URLs such as shop.mifitech.top/about.
   const destination = request.nextUrl.clone();
-  destination.pathname = '/s/' + encodeURIComponent(slug);
+  destination.pathname = '/s/' + encodeURIComponent(slug) + (pathname === '/' ? '' : pathname);
   return NextResponse.rewrite(destination);
 }
 
 export const config = {
-  matcher: ['/'],
+  matcher: ['/:path*'],
 };
