@@ -1,0 +1,64 @@
+import type { CSSProperties } from 'react';
+import { notFound } from 'next/navigation';
+import { getPublished, themeVars } from '../page';
+import styles from '../published.module.css';
+import { wzBody, wzRounded, wzSerif } from '@/app/builder/new/fonts';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; pageSlug: string }> }) {
+  const { slug, pageSlug } = await params;
+  const data = await getPublished(slug);
+  const page = data?.snapshot?.pages?.find((item: any) => item.slug === pageSlug);
+  if (!page) return { title: 'Page not found' };
+  return {
+    title: page.seo_json?.title || page.title + ' | ' + data.site.name,
+    description: page.seo_json?.description || data.site.name
+  };
+}
+
+export default async function PublishedSubpage({ params }: { params: Promise<{ slug: string; pageSlug: string }> }) {
+  const { slug, pageSlug } = await params;
+  const data = await getPublished(slug);
+  if (!data) notFound();
+  const page = data.snapshot.pages?.find((item: any) => item.slug === pageSlug && !item.is_homepage);
+  if (!page) notFound();
+  const blocks = page.content_json || [];
+  const vars = themeVars(data.site.settings);
+  const themed = !!vars;
+  const chrome = data.site.settings?.siteChrome || {};
+  const headerBrand = typeof chrome.headerBrand === 'string' && chrome.headerBrand.trim() ? chrome.headerBrand : data.site.name;
+  const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Home', url: '/' }];
+  const fontClasses = themed ? [wzBody.variable, wzSerif.variable, wzRounded.variable].join(' ') : '';
+  const safeColor = (value: unknown) => typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value) ? value : undefined;
+
+  return (
+    <main className={[styles.site, themed ? styles.themed : '', fontClasses].join(' ').trim()} style={vars as CSSProperties}>
+      <header className={styles.header} style={{ background: typeof chrome.headerBackground === 'string' ? chrome.headerBackground : undefined }}>
+        {typeof chrome.headerLogoUrl === 'string' && chrome.headerLogoUrl ? <img className={styles.headerLogo} src={chrome.headerLogoUrl} alt={headerBrand} /> : <strong>{headerBrand}</strong>}
+        <nav className={styles.headerNav}>{headerLinks.map((link: {label:string;url:string}, index: number) => <a key={index} href={link.url}>{link.label}</a>)}</nav>
+      </header>
+      {blocks.map((block: any, index: number) => {
+        const isHero = themed && block.type === 'hero';
+        const layout = ['standard','cards','split','banner'].includes(block.layout) ? block.layout : 'standard';
+        const alignment = ['left','center','right'].includes(block.alignment) ? block.alignment : 'center';
+        const section = (
+          <section className={[styles.section, styles['layout_' + layout]].join(' ')} key={index} style={{ background: safeColor(block.background), color: safeColor(block.textColor), textAlign: alignment as any }}>
+            <span className={styles.kicker}>{block.type === 'hero' ? 'WELCOME' : block.type?.toUpperCase()}</span>
+            {block.type === 'hero' ? <h1>{block.title}</h1> : <h2>{block.title}</h2>}
+            {block.image && <img className={styles.sectionImage} src={block.image} alt={block.title || ''} loading="lazy" />}
+            {block.subtitle && <p className={styles.lead}>{block.subtitle}</p>}
+            {block.body && <p>{block.body}</p>}
+            {Array.isArray(block.items) && <div className={styles.itemGrid}>{block.items.map((item: string, i: number) => <article className={styles.itemCard} key={i}>{Array.isArray(block.images) && block.images[i] && <img className={styles.itemImage} src={block.images[i]} alt={item.split(' — ')[0]} loading="lazy" />}<span>{item}</span></article>)}</div>}
+            {block.button && <a className={styles.cta} href="#contact">{block.button}</a>}
+          </section>
+        );
+        return isHero ? <div className={styles.heroBand} key={index}>{section}</div> : section;
+      })}
+      <footer className={styles.footer} style={{ background: typeof chrome.footerBackground === 'string' ? chrome.footerBackground : undefined }}>
+        {typeof chrome.footerText === 'string' && chrome.footerText.trim() && <div className={styles.footerBusiness}>{chrome.footerText}</div>}
+        <div className={styles.footerPlatform}><span>Powered by <a href="https://mifitech.top" target="_blank" rel="noreferrer">MifiTech</a></span><span>© {new Date().getFullYear()} MifiTech. All rights reserved.</span></div>
+      </footer>
+    </main>
+  );
+}
