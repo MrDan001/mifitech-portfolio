@@ -26,16 +26,18 @@ const HEX = /^#[0-9a-fA-F]{6}$/;
 
 /** Colours and font chosen in the website wizard. Sites made before the wizard have none and keep the original look. */
 function themeVars(settings: any): CSSProperties | undefined {
-  const t = settings?.theme;
-  if (!t || typeof t !== 'object') return undefined;
+  const t = { ...(settings?.theme || {}), ...(settings?.design || {}) };
+  if (!Object.keys(t).length) return undefined;
   const hex = (v: unknown, fallback: string) => (typeof v === 'string' && HEX.test(v) ? v : fallback);
   const font = FONTS.find((f) => f.id === t.fontId) || FONTS[0];
+  const width = ['960px','1120px','1320px'].includes(t.width) ? t.width : '1120px';
   return {
     '--bg': hex(t.background, '#faf9f4'),
     '--ink': hex(t.ink, '#20251e'),
     '--pr': hex(t.primary, '#20251e'),
     '--ac': hex(t.accent, '#819568'),
     '--hf': font.stack,
+    '--site-width': width,
   } as CSSProperties;
 }
 
@@ -70,14 +72,15 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
           <section className={styles.section} key={isHero ? undefined : index} id={block.type === 'contact' ? 'contact' : undefined}>
             <span className={styles.kicker}>{block.type === 'hero' ? 'WELCOME' : block.type?.toUpperCase()}</span>
             <h1>{block.title}</h1>
+            {block.image && <img className={styles.sectionImage} src={block.image} alt={block.title || ''} loading="lazy" />}
             {block.subtitle && <p className={styles.lead}>{block.subtitle}</p>}
             {block.body && <p>{block.body}</p>}
             {block.items && (
-              <ul>
+              <div className={styles.itemGrid}>
                 {block.items.map((item: string, i: number) => (
-                  <li key={i}>{item}</li>
+                  <article className={styles.itemCard} key={i}>{item}</article>
                 ))}
-              </ul>
+              </div>
             )}
             {block.button && (
               <a className={styles.cta} href="#contact">
