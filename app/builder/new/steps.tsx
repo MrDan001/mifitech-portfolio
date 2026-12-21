@@ -140,8 +140,8 @@ async function compressOfferingImage(file: File): Promise<string> {
   if (!context) throw new Error('Image processing is not available on this device.');
   context.drawImage(image, 0, 0, canvas.width, canvas.height);
   let result = canvas.toDataURL('image/jpeg', 0.76);
-  if (result.length > 380000) result = canvas.toDataURL('image/jpeg', 0.58);
-  if (result.length > 420000) throw new Error('That image is too large. Please choose a smaller image.');
+  if (result.length > 260000) result = canvas.toDataURL('image/jpeg', 0.48);
+  if (result.length > 300000) throw new Error('That image is too large. Please choose a smaller image.');
   return result;
 }
 
@@ -221,7 +221,8 @@ function Offerings({ ctx }: { ctx: StepContext }) {
             accept="image/*"
             aria-label="Optional image for this item"
             onChange={async (event) => {
-              const file = event.target.files?.[0];
+              const input = event.currentTarget;
+              const file = input.files?.[0];
               if (!file) return;
               try {
                 const image = await compressOfferingImage(file);
@@ -230,7 +231,7 @@ function Offerings({ ctx }: { ctx: StepContext }) {
               } catch (error) {
                 setDraftError(error instanceof Error ? error.message : 'Could not use that image.');
               } finally {
-                event.currentTarget.value = '';
+                input.value = '';
               }
             }}
           />
