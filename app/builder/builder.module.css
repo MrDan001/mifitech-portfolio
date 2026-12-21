@@ -314,3 +314,14 @@
 .addSectionPanel>div{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:760px){.designControls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.designControls{grid-template-columns:1fr}}
+
+.pageList{display:grid;gap:6px;margin:12px 0}
+.pageList button{width:100%;text-align:left;padding:10px 12px;border:1px solid #e8e1d7;border-radius:8px;background:#fff;color:#302c27;font-size:13px;cursor:pointer}
+.pageList button.activePage{border-color:#b66a3b;background:#fff7f0;color:#8a3b12;font-weight:700}
+.addPageButton,.deletePageButton{width:100%;margin:5px 0;padding:10px 12px;border:1px solid #e6dcd0;border-radius:8px;background:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.deletePageButton{color:#a33b32}
+.sectionDesignControls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px;border-radius:9px;background:#faf8f4}
+.sectionDesignControls label{display:grid;gap:6px;font-size:11px;font-weight:700}
+.sectionDesignControls input,.sectionDesignControls select{min-width:0;width:100%;box-sizing:border-box;padding:8px;border:1px solid #e6dcd0;border-radius:7px;background:#fff;color:#29251f;font:inherit}
+.sectionDesignControls input[type=color]{height:38px;padding:3px}
+@media(max-width:600px){.sectionDesignControls{grid-template-columns:1fr}}
