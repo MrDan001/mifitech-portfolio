@@ -10,7 +10,7 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
   const owned = await builderRest('builder_sites?select=id,name,industry&owner_id=eq.' + user.id + '&id=eq.' + encodeURIComponent(siteId), token);
   const sites = await owned.json();
   if (!owned.ok || !sites?.length) return NextResponse.json({ error: 'Website not found.' }, { status: 404 });
-  const body = await request.json().catch(() => ({}));
+  const body = (await request.json().catch(() => ({}))) || {};
   const title = String(body.title || 'New page').trim().slice(0, 70);
   const slug = title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
   if (title.length < 2 || !slug || slug === 'home') return NextResponse.json({ error: 'Enter a page name with at least two characters.' }, { status: 400 });
