@@ -53,7 +53,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
             {Array.isArray(block.items) && block.items.length > 0 && (
               <div className={styles.itemGrid}>
                 {block.items.map((item: string, i: number) => block.type === 'faq' ? (
-                  <details className={styles.itemCard + ' ' + styles.faqItem} key={i}><summary>{item}</summary><p>{block.body || 'Contact us and our team will be happy to help.'}</p></details>
+                  <details className={styles.itemCard + ' ' + styles.faqItem} key={i}><summary>{item.split('|')[0].trim()}</summary><p>{item.split('|').slice(1).join('|').trim() || block.body || 'Contact us and our team will be happy to help.'}</p></details>
                 ) : block.type === 'testimonials' ? (
                   <blockquote className={styles.itemCard + ' ' + styles.testimonialItem} key={i}><p>“{item}”</p></blockquote>
                 ) : (
