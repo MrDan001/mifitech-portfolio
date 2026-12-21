@@ -8,7 +8,8 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const data = await getPublished(slug);
-  return { title: data?.snapshot?.pages?.[0]?.seo_json?.title || data?.site?.name || 'Website', description: data?.snapshot?.pages?.[0]?.seo_json?.description || 'Business website' };
+  const home = data?.snapshot?.pages?.find((page: any) => page.is_homepage) || data?.snapshot?.pages?.[0];
+  return { title: home?.seo_json?.title || data?.site?.name || 'Website', description: home?.seo_json?.description || 'Business website' };
 }
 
 export default async function PublishedSite({ params }: { params: Promise<{ slug: string }> }) {
