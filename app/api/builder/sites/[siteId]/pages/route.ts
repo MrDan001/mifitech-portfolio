@@ -17,6 +17,7 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
   const pagesResponse = await builderRest('builder_pages?select=id,slug&site_id=eq.' + encodeURIComponent(siteId), token);
   const pages = await pagesResponse.json();
   if (!pagesResponse.ok) return NextResponse.json({ error: 'Could not check existing pages.' }, { status: pagesResponse.status });
+  if (pages.length >= 20) return NextResponse.json({ error: 'A website can have up to 20 pages.' }, { status: 400 });
   if (pages.some((page: any) => page.slug === slug)) return NextResponse.json({ error: 'A page with that name already exists.' }, { status: 409 });
   const created = await builderRest('builder_pages?select=*', token, {
     method: 'POST',
