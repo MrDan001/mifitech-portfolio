@@ -13,7 +13,7 @@ values (
   'website-media',
   true,
   10485760,
-  array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif', 'image/svg+xml']
+  array['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']
 )
 on conflict (id) do update
 set public = excluded.public,
@@ -56,6 +56,6 @@ Do not add a Supabase service-role key to the browser or to a `NEXT_PUBLIC_` var
 ## 3. Limits
 
 - Maximum file size: 10 MB.
-- Accepted formats: JPG, PNG, WebP, GIF, AVIF and SVG.
+- Accepted formats: JPG, PNG, WebP, GIF, and AVIF.
 - Each website's files are stored under `<user-id>/<site-id>/`.
 - The media browser lists the latest 100 assets for that website.
