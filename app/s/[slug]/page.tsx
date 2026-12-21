@@ -7,7 +7,7 @@ import { wzBody, wzRounded, wzSerif } from '@/app/builder/new/fonts';
 
 export const dynamic = 'force-dynamic';
 
-async function getPublished(slug: string) {
+export async function getPublished(slug: string) {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   if (!base || !key) return null;
   const response = await fetch(base + '/rest/v1/builder_sites?select=id,name,slug,industry,theme,settings,published_version_id,status&slug=eq.' + encodeURIComponent(slug) + '&status=eq.published', { headers: { apikey: key }, cache: 'no-store' });
@@ -25,7 +25,7 @@ async function getPublished(slug: string) {
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
 /** Colours and font chosen in the website wizard. Sites made before the wizard have none and keep the original look. */
-function themeVars(settings: any): CSSProperties | undefined {
+export function themeVars(settings: any): CSSProperties | undefined {
   const t = { ...(settings?.theme || {}), ...(settings?.design || {}) };
   if (!Object.keys(t).length) return undefined;
   const hex = (v: unknown, fallback: string) => (typeof v === 'string' && HEX.test(v) ? v : fallback);
