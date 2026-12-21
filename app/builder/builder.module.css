@@ -402,3 +402,16 @@
 .draftPublishButton{background:#e75b35;color:#fff}
 .draftSaveButton:disabled,.draftPublishButton:disabled{opacity:.55;cursor:wait}
 @media(max-width:600px){.editorSaveBar{bottom:10px;width:calc(100vw - 20px);padding:11px;gap:8px}.editorSaveBar span{max-width:160px}.draftSaveButton,.draftPublishButton{padding:10px 11px;font-size:11px}.editorSaveBar>div:last-child{gap:5px}}
+
+/* Stage 5: unsaved-state cue, collapsible branding panel, mobile editor polish, themed dashboard cards. */
+.unsavedText{color:#b94a2d!important}
+.brandingToggle{grid-column:1/-1;justify-self:start;padding:10px 16px;border:1px solid #e6dcd0;border-radius:999px;background:#fff;color:#24221f;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.brandingToggle:hover{background:#fcfaf7}
+.draftSaveButton:disabled{opacity:.55;cursor:default}
+.siteBand{height:64px;position:relative}
+.siteBand span{position:absolute;left:18px;bottom:-16px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;border:3px solid #fff;box-sizing:border-box}
+.siteBand+.dashboardSiteInfo{padding-top:26px}
+@media(max-width:760px){
+  .top .primary,.top .publish{display:none}
+  .editor{padding-bottom:96px}
+}

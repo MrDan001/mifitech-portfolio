@@ -14,6 +14,7 @@ type Site = {
   status: string;
   created_at?: string;
   updated_at?: string;
+  settings?: any;
 };
 
 const navigation = [
@@ -33,6 +34,13 @@ const comingSoon: Record<string, { title: string; description: string }> = {
   domains: { title: 'Domains', description: 'Connect and manage a custom domain for your website. Domain management is not yet available in this workspace.' },
   billing: { title: 'Billing & plans', description: 'Your plan, invoices and payment history will be shown here when online billing is enabled.' },
 };
+
+const HEX = /^#[0-9a-fA-F]{6}$/;
+function siteColors(settings: any) {
+  const t = { ...(settings?.theme || {}), ...(settings?.design || {}) };
+  const ok = (v: unknown, d: string) => (typeof v === 'string' && HEX.test(v) ? v : d);
+  return { primary: ok(t.primary, '#20251e'), accent: ok(t.accent, '#e8a33d') };
+}
 
 function formatDate(value?: string) {
   if (!value) return 'Not yet updated';
@@ -187,6 +195,7 @@ export default function DashboardExperience() {
               <div className={styles.dashboardSiteGrid}>
                 {filteredSites.slice(0, active === 'overview' ? 4 : undefined).map(site => (
                   <article className={styles.dashboardSiteCard} key={site.id}>
+                    <div className={styles.siteBand} style={{ background: siteColors(site.settings).primary }} aria-hidden="true"><span style={{ background: siteColors(site.settings).accent }}>{(site.name.trim()[0] || 'W').toUpperCase()}</span></div>
                     <div className={styles.dashboardSiteInfo}>
                       <div className={styles.dashboardSiteMeta}><span className={site.status === 'published' ? styles.publishedPill : styles.draftPill}>{site.status === 'published' ? 'Published' : 'Draft'}</span><small>{formatDate(site.updated_at || site.created_at)}</small></div>
                       <h3>{site.name}</h3><p>{site.slug}.mifitech.top</p>
