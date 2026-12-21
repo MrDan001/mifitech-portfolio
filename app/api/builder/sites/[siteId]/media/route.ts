@@ -93,6 +93,20 @@ export async function DELETE(request: Request, context: { params: Promise<{ site
   const path = typeof body?.path === 'string' ? body.path : '';
   const prefix = user.id + '/' + siteId + '/';
   if (!path.startsWith(prefix) || path.split('/').length !== 3 || path.includes('..')) return NextResponse.json({ error: 'Invalid media item.' }, { status: 400 });
+  // Enforce the editor's "in use" safeguard on the server too; callers must
+  // not be able to delete an image still referenced by a saved page or logo.
+  const [pagesResponse, siteResponse] = await Promise.all([
+    builderRest('builder_pages?select=content_json&site_id=eq.' + encodeURIComponent(siteId), token),
+    builderRest('builder_sites?select=settings&id=eq.' + encodeURIComponent(siteId) + '&owner_id=eq.' + encodeURIComponent(user.id), token)
+  ]);
+  const pageRows = await pagesResponse.json().catch(() => []);
+  const siteRows = await siteResponse.json().catch(() => []);
+  if (!pagesResponse.ok || !siteResponse.ok) return NextResponse.json({ error: 'Could not verify whether this image is still in use.' }, { status: 502 });
+  const targetUrl = publicUrl(path);
+  const usedOnPage = Array.isArray(pageRows) && pageRows.some((row: any) => Array.isArray(row.content_json) && row.content_json.some((block: any) => block && (block.image === targetUrl || (Array.isArray(block.images) && block.images.includes(targetUrl)))));
+  const logoUrl = siteRows?.[0]?.settings?.siteChrome?.headerLogoUrl;
+  if (usedOnPage || logoUrl === targetUrl) return NextResponse.json({ error: 'This image is still used on a page or as your website logo. Replace it before deleting.' }, { status: 409 });
+
   const { url } = authConfig();
   const response = await fetch(url + '/storage/v1/object/' + encodeURIComponent(BUCKET), {
     method: 'DELETE',
