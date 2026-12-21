@@ -1,7 +1,7 @@
 // Path: app/builder/new/wizard-config.ts
 export type StepId = 'basics' | 'category' | 'contact' | 'offerings' | 'look' | 'story' | 'review';
 
-export type Service = { name: string; price: string; description: string };
+export type Service = { name: string; price: string; description: string; image?: string };
 
 export type WizardData = {
   name: string;
@@ -202,6 +202,7 @@ export function sanitizeData(raw: unknown): WizardData {
         name: typeof s.name === 'string' ? s.name.slice(0, 80) : '',
         price: typeof s.price === 'string' ? s.price.slice(0, 30) : '',
         description: typeof s.description === 'string' ? s.description.slice(0, 160) : '',
+        image: typeof s.image === 'string' && s.image.startsWith('data:image/') ? s.image.slice(0, 420000) : '',
       }));
     if (list.length) out.services = list;
   }
