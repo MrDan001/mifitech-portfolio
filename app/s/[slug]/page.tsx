@@ -24,6 +24,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
   const headerBrand = typeof chrome.headerBrand === 'string' && chrome.headerBrand.trim() ? chrome.headerBrand : data.site.name;
   const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Contact', url: '#contact' }];
   const fontClasses = themed ? [wzBody.variable, wzSerif.variable, wzRounded.variable].join(' ') : '';
+  const safeHref = (value: unknown) => typeof value === 'string' && /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(value) ? value : '#contact';
 
   return (
     <main className={[styles.site, themed ? styles.themed : '', fontClasses].join(' ').trim()} style={vars}>
@@ -51,7 +52,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
               </div>
             )}
             {block.button && (
-              <a className={styles.cta} href="#contact">
+              <a className={styles.cta} href={safeHref(block.buttonUrl)}>
                 {block.button}
               </a>
             )}
