@@ -354,3 +354,6 @@
 .mediaCard button:disabled{opacity:.5}
 .mediaEmpty{padding:18px;margin:14px 0 0;border:1px dashed #ded3c8;border-radius:8px;text-align:center;color:#8a8179;font-size:11px;line-height:1.6}
 @media(max-width:650px){.mediaPanel{grid-column:auto}.mediaPanelHead{flex-direction:column}.mediaUploadButton{width:100%;box-sizing:border-box}}
+
+.inlineToolButton{justify-self:start;padding:7px 10px;border:1px solid #e6dcd0;border-radius:7px;background:#fff;color:#9b452d;font-size:10px;font-weight:800;cursor:pointer}
+.inlineToolButton:hover{background:#fff0e9;border-color:#e7b6a5}
