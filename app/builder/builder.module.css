@@ -376,3 +376,9 @@
 .pageNavRow>span button{width:25px;height:32px;border:1px solid #e8dfd5;border-radius:6px;background:#fff;color:#71685f;font-size:12px;cursor:pointer}
 .pageNavRow>span button:disabled{opacity:.3;cursor:not-allowed}
 .pageNavRow>span button:hover:not(:disabled){background:#fff0e9;color:#b84327}
+
+.cardImagePicker{display:grid;gap:9px;padding:12px;border:1px solid #e8dfd5;border-radius:9px;background:#fcfaf7}
+.cardImagePicker>b{font-size:11px;color:#5d554d}
+.cardImagePicker label{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,1fr);align-items:center;gap:10px;font-size:11px}
+.cardImagePicker select{min-width:0;width:100%;padding:8px;border:1px solid #e6dcd0;border-radius:7px;background:#fff;color:#29251f;font:inherit}
+@media(max-width:540px){.cardImagePicker label{grid-template-columns:1fr}}
