@@ -15,7 +15,7 @@ export function proxy(request: NextRequest) {
 
   // Keep Next assets and real static files on their original paths.
   const pathname = request.nextUrl.pathname;
-  if (pathname.startsWith('/_next/') || pathname === '/favicon.ico' || /\\.[a-z0-9]{2,8}$/i.test(pathname)) return NextResponse.next();
+  if (pathname.startsWith('/_next/') || pathname === '/favicon.ico' || /\.[a-z0-9]{2,8}$/i.test(pathname)) return NextResponse.next();
 
   // Rewrite every customer-domain route, not just the homepage. This lets each
   // customer's pages resolve at clean URLs such as shop.mifitech.top/about.
