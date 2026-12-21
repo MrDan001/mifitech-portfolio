@@ -55,7 +55,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
   const themed = !!vars;
   const chrome = data.site.settings?.siteChrome || {};
   const headerBrand = typeof chrome.headerBrand === 'string' && chrome.headerBrand.trim() ? chrome.headerBrand : data.site.name;
-  const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Contact', url: '#contact' }];
+  const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Contact', url: '#contact' }];
   const fontClasses = themed ? [wzBody.variable, wzSerif.variable, wzRounded.variable].join(' ') : '';
 
   return (
