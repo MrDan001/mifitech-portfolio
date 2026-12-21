@@ -63,7 +63,7 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
   if (!ALLOWED.has(file.type)) return NextResponse.json({ error: 'Use a JPG, PNG, WebP, GIF, AVIF image.' }, { status: 415 });
   if (file.size < 1 || file.size > MAX_BYTES) return NextResponse.json({ error: 'Images must be smaller than 10 MB.' }, { status: 413 });
 
-  const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif': 'svg' } as Record<string, string>)[file.type];
+  const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif' } as Record<string, string>)[file.type];
   const path = user.id + '/' + siteId + '/' + crypto.randomUUID() + '.' + ext;
   const { url } = authConfig();
   const response = await fetch(url + '/storage/v1/object/' + encodeURIComponent(BUCKET) + '/' + path.split('/').map(encodeURIComponent).join('/'), {
