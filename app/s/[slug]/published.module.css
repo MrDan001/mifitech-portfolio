@@ -85,3 +85,14 @@
 .footerNav{display:flex;justify-content:center;align-items:center;gap:12px 22px;flex-wrap:wrap;margin:14px auto}
 .footerNav a{color:inherit;font-size:13px;text-decoration:none}
 .footerNav a:hover{text-decoration:underline;text-underline-offset:3px}
+
+.faqItem{display:block;text-align:left}
+.faqItem summary{font-weight:750;cursor:pointer;line-height:1.5}
+.faqItem p{font-size:14px;margin:12px 0 0}
+.testimonialItem{margin:0;text-align:left}
+.testimonialItem p{font-size:18px;font-family:var(--hf,inherit);line-height:1.6}
+.contactActions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:22px auto 0}
+.contactActions a{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border:1px solid currentColor;border-radius:var(--card-radius,10px);color:inherit;text-decoration:none;font-size:13px;font-weight:750}
+.contactActions a:hover{background:rgba(0,0,0,.06)}
+.block_booking .cta{min-width:180px}
+.block_hours>p{white-space:pre-line}
