@@ -67,6 +67,19 @@ export default function DashboardExperience() {
   }, [sites]);
   const filteredSites = sites.filter(site => [site.name, site.slug, site.industry, site.status].join(' ').toLowerCase().includes(search.toLowerCase()));
 
+  async function deleteSite(site: Site) {
+    const confirmed = window.confirm(`Delete "${site.name}" permanently? This will remove the website and its saved pages.`);
+    if (!confirmed) return;
+    try {
+      const response = await fetch(`/api/builder/sites/${site.id}`, { method: 'DELETE' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not delete this website.');
+      setSites(current => current.filter(item => item.id !== site.id));
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : 'Could not delete this website.');
+    }
+  }
+
   async function logout() {
     await fetch('/api/builder/auth/logout', { method: 'POST' });
     window.location.href = '/builder/login';
@@ -135,7 +148,7 @@ export default function DashboardExperience() {
                     <div className={styles.dashboardSiteInfo}>
                       <div className={styles.dashboardSiteMeta}><span className={site.status === 'published' ? styles.publishedPill : styles.draftPill}>{site.status === 'published' ? 'Published' : 'Draft'}</span><small>{formatDate(site.updated_at || site.created_at)}</small></div>
                       <h3>{site.name}</h3><p>{site.slug}.mifitech.top</p>
-                      <div className={styles.dashboardSiteFooter}><span>{site.industry}</span><Link href={`/builder/sites/${site.id}/editor`}>Open editor</Link></div>
+                      <div className={styles.dashboardSiteFooter}><span>{site.industry}</span><div className={styles.dashboardSiteActions}><Link href={`/builder/sites/${site.id}/editor`}>Open editor</Link><button type="button" className={styles.dashboardDeleteButton} onClick={() => deleteSite(site)}>Delete</button></div></div>
                     </div>
                   </article>
                 ))}
