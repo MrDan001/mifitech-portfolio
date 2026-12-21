@@ -31,6 +31,7 @@ function themeVars(settings: any): CSSProperties | undefined {
   const hex = (v: unknown, fallback: string) => (typeof v === 'string' && HEX.test(v) ? v : fallback);
   const font = FONTS.find((f) => f.id === t.fontId) || FONTS[0];
   const width = ['960px','1120px','1320px'].includes(t.width) ? t.width : '1120px';
+  const radius = ['0px','8px','14px','24px'].includes(t.radius) ? t.radius : '14px';
   return {
     '--bg': hex(t.background, '#faf9f4'),
     '--ink': hex(t.ink, '#20251e'),
@@ -38,6 +39,7 @@ function themeVars(settings: any): CSSProperties | undefined {
     '--ac': hex(t.accent, '#819568'),
     '--hf': font.stack,
     '--site-width': width,
+    '--card-radius': radius,
   } as CSSProperties;
 }
 
@@ -67,9 +69,12 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
         <nav className={styles.headerNav}>{headerLinks.map((link: {label:string;url:string}, index: number) => <a key={index} href={link.url}>{link.label}</a>)}</nav>
       </header>
       {blocks.map((block: any, index: number) => {
-        const isHero = themed && block.type === 'hero';
+        const isHero = block.type === 'hero';
+        const layout = ['standard','cards','split','banner'].includes(block.layout) ? block.layout : 'standard';
+        const alignment = ['left','center','right'].includes(block.alignment) ? block.alignment : 'center';
+        const safeColor = (value: unknown) => typeof value === 'string' && HEX.test(value) ? value : undefined;
         const section = (
-          <section className={styles.section} key={isHero ? undefined : index} id={block.type === 'contact' ? 'contact' : undefined}>
+          <section className={[styles.section, styles['layout_' + layout]].join(' ')} key={index} id={block.type === 'contact' ? 'contact' : undefined} style={{ background: safeColor(block.background), color: safeColor(block.textColor), textAlign: alignment as any }}>
             <span className={styles.kicker}>{block.type === 'hero' ? 'WELCOME' : block.type?.toUpperCase()}</span>
             {block.type === 'hero' ? <h1>{block.title}</h1> : <h2>{block.title}</h2>}
             {block.image && <img className={styles.sectionImage} src={block.image} alt={block.title || ''} loading="lazy" />}
