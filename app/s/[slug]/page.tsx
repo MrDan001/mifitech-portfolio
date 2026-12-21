@@ -71,14 +71,14 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
         const section = (
           <section className={styles.section} key={isHero ? undefined : index} id={block.type === 'contact' ? 'contact' : undefined}>
             <span className={styles.kicker}>{block.type === 'hero' ? 'WELCOME' : block.type?.toUpperCase()}</span>
-            <h1>{block.title}</h1>
+            {block.type === 'hero' ? <h1>{block.title}</h1> : <h2>{block.title}</h2>}
             {block.image && <img className={styles.sectionImage} src={block.image} alt={block.title || ''} loading="lazy" />}
             {block.subtitle && <p className={styles.lead}>{block.subtitle}</p>}
             {block.body && <p>{block.body}</p>}
             {block.items && (
               <div className={styles.itemGrid}>
                 {block.items.map((item: string, i: number) => (
-                  <article className={styles.itemCard} key={i}>{item}</article>
+                  <article className={styles.itemCard} key={i}>{Array.isArray(block.images) && block.images[i] && <img className={styles.itemImage} src={block.images[i]} alt={item.split(" — ")[0]} loading="lazy" />}<span>{item}</span></article>
                 ))}
               </div>
             )}
