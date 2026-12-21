@@ -45,6 +45,18 @@ export default function DashboardExperience() {
   const [active, setActive] = useState('overview');
   const [search, setSearch] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sitePendingDelete, setSitePendingDelete] = useState<Site | null>(null);
+  const [deleteError, setDeleteError] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!sitePendingDelete) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !deleting) setSitePendingDelete(null);
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [sitePendingDelete, deleting]);
 
   useEffect(() => {
     let mounted = true;
@@ -67,16 +79,25 @@ export default function DashboardExperience() {
   }, [sites]);
   const filteredSites = sites.filter(site => [site.name, site.slug, site.industry, site.status].join(' ').toLowerCase().includes(search.toLowerCase()));
 
-  async function deleteSite(site: Site) {
-    const confirmed = window.confirm(`Delete "${site.name}" permanently? This will remove the website and its saved pages.`);
-    if (!confirmed) return;
+  function requestDeleteSite(site: Site) {
+    setDeleteError('');
+    setSitePendingDelete(site);
+  }
+
+  async function confirmDeleteSite() {
+    if (!sitePendingDelete || deleting) return;
+    setDeleting(true);
+    setDeleteError('');
     try {
-      const response = await fetch(`/api/builder/sites/${site.id}`, { method: 'DELETE' });
+      const response = await fetch(`/api/builder/sites/${sitePendingDelete.id}`, { method: 'DELETE' });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Could not delete this website.');
-      setSites(current => current.filter(item => item.id !== site.id));
+      setSites(current => current.filter(item => item.id !== sitePendingDelete.id));
+      setSitePendingDelete(null);
     } catch (error) {
-      window.alert(error instanceof Error ? error.message : 'Could not delete this website.');
+      setDeleteError(error instanceof Error ? error.message : 'Could not delete this website. Please try again.');
+    } finally {
+      setDeleting(false);
     }
   }
 
@@ -148,7 +169,7 @@ export default function DashboardExperience() {
                     <div className={styles.dashboardSiteInfo}>
                       <div className={styles.dashboardSiteMeta}><span className={site.status === 'published' ? styles.publishedPill : styles.draftPill}>{site.status === 'published' ? 'Published' : 'Draft'}</span><small>{formatDate(site.updated_at || site.created_at)}</small></div>
                       <h3>{site.name}</h3><p>{site.slug}.mifitech.top</p>
-                      <div className={styles.dashboardSiteFooter}><span>{site.industry}</span><div className={styles.dashboardSiteActions}><Link href={`/builder/sites/${site.id}/editor`}>Open editor</Link><button type="button" className={styles.dashboardDeleteButton} onClick={() => deleteSite(site)}>Delete</button></div></div>
+                      <div className={styles.dashboardSiteFooter}><span>{site.industry}</span><div className={styles.dashboardSiteActions}><Link href={`/builder/sites/${site.id}/editor`}>Open editor</Link><button type="button" className={styles.dashboardDeleteButton} onClick={() => requestDeleteSite(site)}>Delete</button></div></div>
                     </div>
                   </article>
                 ))}
@@ -170,6 +191,46 @@ export default function DashboardExperience() {
           <div className={styles.dashboardContent}><div className={styles.dashboardWelcome}><div><p className={styles.dashboardEyebrow}>WORKSPACE TOOLS</p><h1>{comingSoon[active]?.title || 'Help & support'}</h1><p>{comingSoon[active]?.description || 'Help resources and support options will be available here.'}</p></div></div><div className={styles.dashboardPanel}><h3>This area is not available yet</h3><p className={styles.workspaceNote}>We’re building this feature into MifiTech Builder. Your existing websites and editor are ready to use in the meantime.</p><button className={styles.dashboardCreateButton} onClick={() => selectSection('websites')}>Go to my websites</button></div></div>
         )}
       </section>
+
+      {sitePendingDelete && (
+        <div
+          className={styles.deleteModalOverlay}
+          role="presentation"
+          onMouseDown={event => {
+            if (event.target === event.currentTarget && !deleting) setSitePendingDelete(null);
+          }}
+        >
+          <section
+            className={styles.deleteModal}
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="delete-modal-title"
+            aria-describedby="delete-modal-description"
+          >
+            <div className={styles.deleteModalIcon} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16M9 7V4h6v3m3 0-.8 13H6.8L6 7m4 4v5m4-5v5" />
+              </svg>
+            </div>
+            <p className={styles.deleteModalEyebrow}>WEBSITE REMOVAL</p>
+            <h2 id="delete-modal-title">Delete this website?</h2>
+            <p id="delete-modal-description" className={styles.deleteModalDescription}>
+              You’re about to permanently delete <strong>{sitePendingDelete.name}</strong>.
+              Its saved pages and website data will be removed. This action cannot be undone.
+            </p>
+            {deleteError && <p className={styles.deleteModalError} role="alert">{deleteError}</p>}
+            <div className={styles.deleteModalActions}>
+              <button type="button" className={styles.deleteCancelButton} onClick={() => setSitePendingDelete(null)} disabled={deleting}>
+                Keep website
+              </button>
+              <button type="button" className={styles.deleteConfirmButton} onClick={confirmDeleteSite} disabled={deleting}>
+                {deleting ? 'Deleting…' : 'Yes, delete website'}
+              </button>
+            </div>
+            <p className={styles.deleteModalFootnote}>Please make sure you no longer need this website before continuing.</p>
+          </section>
+        </div>
+      )}
     </main>
   );
 }
