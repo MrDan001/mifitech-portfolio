@@ -141,5 +141,5 @@
 .passwordField{position:relative;display:block;width:100%}.passwordField input{padding-right:54px!important}.passwordToggle{position:absolute!important;right:7px;top:50%;transform:translateY(-50%);width:38px;height:38px;padding:8px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#68635d!important;display:grid!important;place-items:center!important;cursor:pointer}.passwordToggle:hover{background:#f5eee7!important;color:#b84327!important}.passwordToggle svg{width:20px;height:20px;display:block}
 
 
-/* Keep the login and registration page edges aligned with the site footer container. */
-.auth{width:min(1240px,calc(100% - clamp(44px,10vw,152px)));margin-inline:auto;padding:50px 0;box-sizing:border-box}
+/* Match login and registration page gutters to the site footer's content gutters. */
+.auth{width:100%;margin:0;padding:50px clamp(22px,5vw,76px);box-sizing:border-box}
