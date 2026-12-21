@@ -152,3 +152,38 @@
 .authCard,.panel{box-sizing:border-box;width:min(510px,100%);min-width:0;}
 .panel{margin:55px auto;}
 @media(max-width:760px){.auth,.shell{padding-top:22px;padding-bottom:48px}.auth>.authCard{width:min(510px,calc(100% - clamp(44px,10vw,152px)));padding:25px 20px}.panel{padding:25px 20px;margin:32px auto}.welcome{padding:36px 0 28px}}
+
+
+/* Keep authentication form controls inside the card on narrow screens. */
+.authCard,
+.authCard *,
+.authCard *::before,
+.authCard *::after {
+  box-sizing: border-box;
+}
+.authCard {
+  min-width: 0;
+  max-width: 100%;
+}
+.authCard form,
+.authCard label,
+.authCard .passwordField {
+  width: 100%;
+  min-width: 0;
+}
+.authCard input,
+.authCard .passwordField input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+@media (max-width: 520px) {
+  .authCard {
+    padding: 22px 18px;
+  }
+  .authCard form {
+    gap: 15px;
+  }
+}
