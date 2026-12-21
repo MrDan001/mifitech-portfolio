@@ -387,3 +387,5 @@
 
 .previewItemName{margin:0;font-weight:750;font-size:14px}
 .previewItemPrice{display:block;margin-top:5px;color:#9b452d;font-size:13px}
+
+.mediaCard small{display:block;color:#8a8179;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mediaCard a{display:block;padding:6px 7px;border:1px solid #e8dfd5;border-radius:6px;color:#8a3b12;text-align:center;text-decoration:none;font-size:10px;font-weight:750}.mediaCard a:hover{background:#fff0e9;border-color:#e7b6a5}
