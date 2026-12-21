@@ -68,5 +68,5 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     ],
   };
 
-  return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />{!isCustomerSubdomain && siteContent && <SiteNav items={siteContent.navigation} />}{children}{!isCustomerSubdomain && siteContent && <SiteFooter items={siteContent.navigation} tagline={siteContent.footer.tagline} />}</body></html>;
+  return <html lang="en"><body suppressHydrationWarning><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />{!isCustomerSubdomain && siteContent && <SiteNav items={siteContent.navigation} />}{children}{!isCustomerSubdomain && siteContent && <SiteFooter items={siteContent.navigation} tagline={siteContent.footer.tagline} />}</body></html>;
 }
