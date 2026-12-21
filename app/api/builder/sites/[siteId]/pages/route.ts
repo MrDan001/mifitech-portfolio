@@ -1,0 +1,40 @@
+import { NextResponse } from 'next/server';
+import { builderToken, builderUser, builderRest } from '@/lib/builder-auth';
+
+export async function POST(request: Request, context: { params: Promise<{ siteId: string }> }) {
+  const token = await builderToken();
+  if (!token) return NextResponse.json({ error: 'Sign in required.' }, { status: 401 });
+  const user = await builderUser(token);
+  if (!user?.id) return NextResponse.json({ error: 'Please sign in again.' }, { status: 401 });
+  const { siteId } = await context.params;
+  const owned = await builderRest('builder_sites?select=id,name,industry&owner_id=eq.' + user.id + '&id=eq.' + encodeURIComponent(siteId), token);
+  const sites = await owned.json();
+  if (!owned.ok || !sites?.length) return NextResponse.json({ error: 'Website not found.' }, { status: 404 });
+  const body = await request.json().catch(() => ({}));
+  const title = String(body.title || 'New page').trim().slice(0, 70);
+  const slug = title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+  if (title.length < 2 || !slug || slug === 'home') return NextResponse.json({ error: 'Enter a page name with at least two characters.' }, { status: 400 });
+  const pagesResponse = await builderRest('builder_pages?select=id,slug&site_id=eq.' + encodeURIComponent(siteId), token);
+  const pages = await pagesResponse.json();
+  if (!pagesResponse.ok) return NextResponse.json({ error: 'Could not check existing pages.' }, { status: pagesResponse.status });
+  if (pages.some((page: any) => page.slug === slug)) return NextResponse.json({ error: 'A page with that name already exists.' }, { status: 409 });
+  const created = await builderRest('builder_pages?select=*', token, {
+    method: 'POST',
+    headers: { Prefer: 'return=representation' },
+    body: JSON.stringify({
+      site_id: siteId,
+      slug,
+      title,
+      content_json: [
+        { type: 'hero', title, subtitle: 'Introduce this page to your visitors.' },
+        { type: 'text', title: 'Tell your story', body: 'Add useful details for your customers here.' },
+        { type: 'contact', title: 'Get in touch', body: 'We would love to hear from you.' }
+      ],
+      seo_json: { title: title + ' | ' + sites[0].name, description: 'Learn more about ' + title + ' at ' + sites[0].name + '.' },
+      is_homepage: false
+    })
+  });
+  const rows = await created.json();
+  if (!created.ok || !rows?.length) return NextResponse.json({ error: 'Could not create this page.' }, { status: created.status || 500 });
+  return NextResponse.json({ page: rows[0] }, { status: 201 });
+}
