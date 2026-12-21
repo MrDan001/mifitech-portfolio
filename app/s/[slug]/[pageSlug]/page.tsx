@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug, pageSlug } = await params;
   const data = await getPublished(slug);
   const page = data?.snapshot?.pages?.find((item: any) => item.slug === pageSlug);
-  if (!page) return { title: 'Page not found' };
+  if (!data || !page) return { title: 'Page not found' };
   const title = page.seo_json?.title || page.title + ' | ' + data.site.name;
   const description = page.seo_json?.description || data.site.name;
   const logo = data.site.settings?.siteChrome?.headerLogoUrl;
