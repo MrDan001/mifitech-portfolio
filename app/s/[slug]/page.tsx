@@ -25,7 +25,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
   const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Contact', url: '#contact' }];
   const fontClasses = themed ? [wzBody.variable, wzSerif.variable, wzRounded.variable].join(' ') : '';
   const contact = data.site.settings?.contact || {};
-  const whatsappNumber = String(contact.whatsapp || contact.phone || '').replace(/\\D/g, '');
+  const whatsappNumber = String(contact.whatsapp || contact.phone || '').replace(/\D/g, '');
   const bookingHref = whatsappNumber.length >= 10 ? 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Hello, I would like to make an enquiry.') : contact.email ? 'mailto:' + contact.email : contact.phone ? 'tel:' + String(contact.phone).replace(/[^+0-9]/g, '') : '#contact';
   const safeHref = (value: unknown) => typeof value === 'string' && /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(value) ? value : '#contact';
 
