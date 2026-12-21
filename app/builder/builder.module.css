@@ -415,3 +415,10 @@
 .saveStatusDirty{color:#b94a2d}
 .top .primary:disabled{opacity:.55;cursor:default}
 @media(max-width:760px){.top .actions{flex-wrap:wrap;justify-content:flex-end}.saveStatus,.saveStatusDirty{width:100%;text-align:right}}
+
+
+/* Editor header actions: keep Preview distinct and group the draft/publish controls. */
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:nowrap}
+.editorActionGroup{display:flex;align-items:center;gap:8px;padding-left:12px;border-left:1px solid #e6dcd0}
+.editorActionGroup button{white-space:nowrap}
+@media(max-width:760px){.actions{width:100%;justify-content:flex-start;flex-wrap:wrap}.editorActionGroup{gap:6px;padding-left:0;border-left:0;flex-wrap:wrap}.editorActionGroup button{flex:1 1 auto}}
