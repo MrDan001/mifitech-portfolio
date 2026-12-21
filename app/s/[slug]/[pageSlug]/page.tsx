@@ -11,9 +11,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const data = await getPublished(slug);
   const page = data?.snapshot?.pages?.find((item: any) => item.slug === pageSlug);
   if (!page) return { title: 'Page not found' };
+  const title = page.seo_json?.title || page.title + ' | ' + data.site.name;
+  const description = page.seo_json?.description || data.site.name;
+  const logo = data.site.settings?.siteChrome?.headerLogoUrl;
   return {
-    title: page.seo_json?.title || page.title + ' | ' + data.site.name,
-    description: page.seo_json?.description || data.site.name
+    title,
+    description,
+    openGraph: { title, description, siteName: data.site.name, type: 'website', images: logo ? [{ url: logo }] : undefined },
+    twitter: { card: logo ? 'summary_large_image' : 'summary', title, description, images: logo ? [logo] : undefined },
+    icons: logo ? { icon: logo } : undefined
   };
 }
 
