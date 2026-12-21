@@ -69,7 +69,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
         <nav className={styles.headerNav}>{headerLinks.map((link: {label:string;url:string}, index: number) => <a key={index} href={link.url}>{link.label}</a>)}</nav>
       </header>
       {blocks.map((block: any, index: number) => {
-        const isHero = block.type === 'hero';
+        const isHero = themed && block.type === 'hero';
         const layout = ['standard','cards','split','banner'].includes(block.layout) ? block.layout : 'standard';
         const alignment = ['left','center','right'].includes(block.alignment) ? block.alignment : 'center';
         const safeColor = (value: unknown) => typeof value === 'string' && HEX.test(value) ? value : undefined;
