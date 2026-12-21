@@ -366,3 +366,6 @@
 .previewItem p{font-size:13px;line-height:1.6;color:inherit}
 .previewItem summary{cursor:pointer;font-weight:750}
 .previewCta{display:inline-flex;margin-top:16px;padding:11px 18px;border-radius:9px;background:var(--pr,#20251e);color:white;text-decoration:none;font-size:12px;font-weight:800}
+
+.previewContactActions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:16px auto}
+.previewContactActions a{padding:8px 12px;border:1px solid currentColor;border-radius:8px;color:inherit;text-decoration:none;font-size:11px;font-weight:750}
