@@ -57,7 +57,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
                 ) : block.type === 'testimonials' ? (
                   <blockquote className={styles.itemCard + ' ' + styles.testimonialItem} key={i}><p>“{item}”</p></blockquote>
                 ) : (
-                  <article className={styles.itemCard} key={i}>{Array.isArray(block.images) && block.images[i] && <img className={styles.itemImage} src={block.images[i]} alt={item.split(' — ')[0]} loading="lazy" />}<span>{item}</span></article>
+                  <article className={styles.itemCard} key={i}>{Array.isArray(block.images) && block.images[i] && <img className={styles.itemImage} src={block.images[i]} alt={item.split(' — ')[0]} loading="lazy" />}<span>{item}</span>{['menu','products','properties','courses','services'].includes(block.type) && whatsappNumber.length >= 10 && <a className={styles.itemAction} href={'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Hello, I am interested in: ' + item)} target="_blank" rel="noreferrer">{block.type === 'menu' || block.type === 'products' ? 'Order on WhatsApp' : block.type === 'properties' ? 'Enquire on WhatsApp' : 'Ask about this'}</a>}</article>
                 ))}
               </div>
             )}
