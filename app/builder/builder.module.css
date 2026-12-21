@@ -299,3 +299,18 @@
 .customerPreviewHeader a{color:#292725;text-decoration:none;font-size:12px;font-weight:700}
 .customerPreviewFooter{margin-top:18px;padding:20px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;font-size:12px;line-height:1.7}
 @media(max-width:650px){.brandingPanel{grid-template-columns:1fr;margin:10px auto;padding:16px}.brandingPanel>div{grid-column:auto}.customerPreviewHeader{align-items:flex-start;flex-direction:column}.customerPreviewHeader nav{gap:10px}}
+
+/* Expanded visual website studio */
+.designControls{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px;border:1px solid #eee6dc;border-radius:10px;background:#fcfaf7}
+.designControls label{display:grid;gap:7px;font-size:12px;font-weight:700}
+.designControls input,.designControls select{width:100%;min-width:0;box-sizing:border-box;padding:9px;border:1px solid #e6dcd0;border-radius:8px;background:#fff;color:#24221f;font:inherit}
+.designControls input[type=color]{height:40px;padding:3px}
+.sectionToolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sectionToolbar>div{display:flex;gap:5px;flex-wrap:wrap}
+.sectionToolbar button,.addSectionPanel button{border:1px solid #e6dcd0;background:#fff;color:#34312c;border-radius:7px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.sectionToolbar button:disabled{opacity:.35;cursor:not-allowed}
+.addSectionPanel{padding:20px;border:1px dashed #d7c9b8;border-radius:12px;background:#fffcf8}
+.addSectionPanel p{margin:7px 0 14px;color:#777067;font-size:12px}
+.addSectionPanel>div{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.designControls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.designControls{grid-template-columns:1fr}}
