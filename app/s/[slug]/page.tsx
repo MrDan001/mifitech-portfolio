@@ -33,10 +33,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
 
   return (
     <main className={[styles.site, themed ? styles.themed : '', fontClasses].join(' ').trim()} style={vars}>
-      <header className={styles.header} style={{ background: typeof chrome.headerBackground === 'string' ? chrome.headerBackground : undefined }}>
-        {typeof chrome.headerLogoUrl === 'string' && chrome.headerLogoUrl ? <img className={styles.headerLogo} src={chrome.headerLogoUrl} alt={headerBrand} /> : <strong>{headerBrand}</strong>}
-        <nav className={styles.headerNav}>{headerLinks.map((link: {label:string;url:string}, index: number) => <a key={index} href={safeHref(link.url)}>{link.label}</a>)}</nav>
-      </header>
+      <SiteHeader siteName={data.site.name} pages={data.snapshot.pages || []} sections={blocks} chrome={chrome} safeHref={safeHref} />
       {blocks.map((block: any, index: number) => {
         const isHero = themed && block.type === 'hero';
         const layout = ['standard','cards','split','banner'].includes(block.layout) ? block.layout : 'standard';
