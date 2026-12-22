@@ -45,13 +45,14 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
         const safeColor = (value: unknown) => typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value) ? value : undefined;
         const section = (
           <section className={[styles.section, styles['layout_' + layout], styles['block_' + (['hero','text','contact','services','menu','products','properties','courses','testimonials','faq','hours','booking','gallery','team','agents','projects','features'].includes(block.type) ? block.type : 'default')]].join(' ')} key={index} id={block.type === 'contact' ? 'contact' : ['services','menu','products','properties','courses'].includes(block.type) ? 'services' : block.type === 'text' ? 'about' : block.type === 'hero' ? 'home' : undefined} style={{ background: safeColor(block.background), color: safeColor(block.textColor), textAlign: alignment as any }}>
-            <span className={styles.kicker}>{block.type === 'hero' ? 'WELCOME' : block.type?.toUpperCase()}</span>
+            <span className={styles.kicker}>{block.type === 'hero' ? 'WELCOME' : block.type === 'features' ? 'OUR PROMISE' : block.type?.toUpperCase()}</span>
             {block.type === 'hero' ? <h1>{block.title}</h1> : <h2>{block.title}</h2>}
             {block.image && <img className={styles.sectionImage} src={block.image} alt={block.title || ''} loading="lazy" />}
             {block.subtitle && <p className={styles.lead}>{block.subtitle}</p>}
             {block.body && <p>{block.body}</p>}
             {block.type === 'products' && Array.isArray(block.items) && <ProductStore siteSlug={data.site.slug} siteName={data.site.name} products={block.items.map((item: string, i: number) => ({ name: item.split('|')[0].trim(), price: item.split('|')[1]?.trim() || '', details: item.split('|').slice(2).join('|').trim(), image: block.images?.[i] || '', stock: block.stockCounts?.[i] }))} bankName={chrome.paymentBankName || ''} accountName={chrome.paymentAccountName || ''} accountNumber={chrome.paymentAccountNumber || ''} instructions={chrome.paymentInstructions || ''} />}
-            {block.type !== 'products' && Array.isArray(block.items) && block.items.length > 0 && (
+            {block.type === 'features' && Array.isArray(block.items) && block.items.length > 0 && <div className={styles.featureGrid}>{block.items.map((item: string, i: number) => { const [title, ...copy] = item.split('|'); return <article className={styles.featureItem} key={i}><span className={styles.featureNumber}>0{i + 1}</span><div><h3>{title.trim()}</h3>{copy.join('|').trim() && <p>{copy.join('|').trim()}</p>}</div><span className={styles.featureMark} aria-hidden="true">↗</span></article>; })}</div>}
+            {block.type !== 'products' && block.type !== 'features' && Array.isArray(block.items) && block.items.length > 0 && (
               <div className={styles.itemGrid}>
                 {block.items.map((item: string, i: number) => block.type === 'faq' ? (
                   <details className={styles.itemCard + ' ' + styles.faqItem} key={i}><summary>{item.split('|')[0].trim()}</summary><p>{item.split('|').slice(1).join('|').trim() || block.body || 'Contact us and our team will be happy to help.'}</p></details>

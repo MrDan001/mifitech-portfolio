@@ -112,6 +112,20 @@
 .stockState{display:inline-flex;width:max-content;margin-top:12px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.2}
 .inStock{background:#e7f4eb;color:#28613a}.lowStock{background:#fff2d9;color:#815400}.outOfStock{background:#fde9e6;color:#9b2b20}
 
+/* A more considered benefits section for store and service sites. */
+.block_features{width:min(calc(100% - 48px),var(--site-width,1120px));max-width:none;margin:clamp(30px,5vw,64px) auto;padding:clamp(30px,5vw,58px);border:0;border-radius:26px;background:var(--ink,#2a1a10);color:var(--bg,#fff7ea);text-align:left!important;box-shadow:0 24px 60px rgba(42,26,16,.12)}
+.block_features .kicker{color:var(--ac,#e8a33d);letter-spacing:2px}
+.block_features h2{max-width:680px;margin:12px 0 0;color:var(--bg,#fff7ea);font-size:clamp(30px,4.2vw,48px);letter-spacing:-1.5px}
+.block_features>.lead{max-width:620px;margin:16px 0 0;color:var(--bg,#fff7ea);font-size:16px!important;opacity:.72}
+.featureGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,46px);border-top:1px solid rgba(255,247,234,.2)}
+.featureItem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-content:start;gap:16px;padding:24px 20px 8px 0;color:var(--bg,#fff7ea)}
+.featureItem+.featureItem{padding-left:22px;border-left:1px solid rgba(255,247,234,.2)}
+.featureNumber{padding-top:3px;color:var(--ac,#e8a33d);font-family:var(--hf,inherit);font-size:12px;font-weight:800;letter-spacing:.08em}
+.featureItem h3{margin:0;color:inherit;font-family:var(--hf,inherit);font-size:16px;font-weight:750;line-height:1.4;letter-spacing:-.2px}
+.featureItem p{margin:9px 0 0;color:inherit;font-size:13px;line-height:1.7;opacity:.7}
+.featureMark{color:var(--ac,#e8a33d);font-size:16px;line-height:1}
+@media(max-width:700px){.block_features{width:calc(100% - 32px);margin:34px auto;padding:26px 22px;border-radius:20px}.featureGrid{grid-template-columns:1fr;margin-top:25px}.featureItem,.featureItem+.featureItem{padding:18px 0;grid-template-columns:32px minmax(0,1fr) auto;border-left:0}.featureItem+.featureItem{border-top:1px solid rgba(255,247,234,.2)}}
+
 /* Polished customer-owned header and footer. */
 .customerHeader{position:relative;z-index:5;box-sizing:border-box;max-width:none;width:100%;padding:14px max(24px,calc((100% - var(--site-width,1120px))/2));gap:32px;background:rgba(255,255,255,.94);border-bottom:1px solid rgba(32,37,30,.1);box-shadow:0 8px 24px rgba(25,31,27,.045);backdrop-filter:blur(14px)}
 .brandLockup{display:inline-flex;align-items:center;gap:11px;min-width:0;color:var(--ink,#20251e)!important;text-decoration:none!important}

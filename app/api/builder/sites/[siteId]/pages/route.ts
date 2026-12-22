@@ -30,7 +30,7 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
       content_json: isStore ? [
         { type: 'hero', title: 'Find your next favourite', subtitle: 'Thoughtful products, selected with care. Browse the collection and order directly with our team.', button: 'Explore the collection', buttonUrl: '#services' },
         { type: 'products', title: 'Shop the collection', subtitle: 'Discover the pieces customers come back for.', items: ['Everyday essential|₦12,500|A considered staple, made for daily use.','Studio favourite|₦18,000|A customer-loved pick with thoughtful details.','The signature set|₦32,000|A ready-to-gift collection of our best-loved pieces.'], images: [], stockCounts: [12, 8, 5], lowStockThresholds: [3, 3, 2] },
-        { type: 'features', title: 'A better way to shop', items: ['Carefully selected quality','Friendly help before and after you order','Convenient delivery across Lagos'] },
+        { type: 'features', title: 'Thoughtful details. A smoother way to shop.', items: ['Picked with care|Useful, well-made finds chosen for the everyday.','Easy from the start|A clear, simple way to order and arrange local delivery.','Real people, here to help|Ask us anything and we’ll help you choose with confidence.'] },
         { type: 'contact', title: 'Need a hand choosing?', body: 'Message our team and we will help you find the right fit.' }
       ] : [
         { type: 'hero', title, subtitle: 'Introduce this page to your visitors.' },
