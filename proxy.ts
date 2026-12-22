@@ -4,11 +4,12 @@ const RESERVED_SUBDOMAINS = new Set([
   'www', 'app', 'api', 'admin', 'mail', 'ftp', 'builder', 'dashboard',
   'support', 'help', 'status', 'cdn', 'assets', 'static',
 ]);
+const HTTPS_READY_CUSTOMER_HOSTS = new Set(['cedarco-general.mifitech.top']);
 
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const requestHost = request.headers.get('host')?.split(':')[0]?.toLowerCase();
-  if (requestHost?.endsWith('.mifitech.top') && request.nextUrl.protocol !== 'https:') {
+  if (requestHost && HTTPS_READY_CUSTOMER_HOSTS.has(requestHost) && request.nextUrl.protocol !== 'https:') {
     const secureUrl = request.nextUrl.clone();
     secureUrl.protocol = 'https:';
     return NextResponse.redirect(secureUrl, 308);
