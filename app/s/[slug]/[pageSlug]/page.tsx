@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { getPublished, themeVars } from '@/lib/published-site';
 import styles from '../published.module.css';
 import { wzBody, wzRounded, wzSerif } from '@/app/builder/new/fonts';
+import { SiteFooter, SiteHeader } from '../SiteChrome';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,8 +34,6 @@ export default async function PublishedSubpage({ params }: { params: Promise<{ s
   const vars = themeVars(data.site.settings);
   const themed = !!vars;
   const chrome = data.site.settings?.siteChrome || {};
-  const headerBrand = typeof chrome.headerBrand === 'string' && chrome.headerBrand.trim() ? chrome.headerBrand : data.site.name;
-  const headerLinks = typeof chrome.headerLinks === 'string' ? chrome.headerLinks.split('\n').filter(Boolean).map((line: string) => { const [label, url] = line.split('|'); return { label: label || url || '', url: url || '#' }; }) : [{ label: 'Home', url: '/' }];
   const fontClasses = themed ? [wzBody.variable, wzSerif.variable, wzRounded.variable].join(' ') : '';
   const contact = data.site.settings?.contact || {};
   const whatsappNumber = String(contact.whatsapp || contact.phone || '').replace(/\D/g, '');
@@ -53,7 +52,7 @@ export default async function PublishedSubpage({ params }: { params: Promise<{ s
         const layout = ['standard','cards','split','banner'].includes(block.layout) ? block.layout : 'standard';
         const alignment = ['left','center','right'].includes(block.alignment) ? block.alignment : 'center';
         const section = (
-          <section className={[styles.section, styles['layout_' + layout], styles['block_' + (['hero','text','contact','services','menu','products','properties','courses','testimonials','faq','hours','booking','gallery','team','agents','projects','features'].includes(block.type) ? block.type : 'default')]].join(' ')} key={index} style={{ background: safeColor(block.background), color: safeColor(block.textColor), textAlign: alignment as any }}>
+          <section className={[styles.section, styles['layout_' + layout], styles['block_' + (['hero','text','contact','services','menu','products','properties','courses','testimonials','faq','hours','booking','gallery','team','agents','projects','features'].includes(block.type) ? block.type : 'default')]].join(' ')} key={index} id={block.type === 'contact' ? 'contact' : ['services','menu','products','properties','courses'].includes(block.type) ? 'services' : block.type === 'text' ? 'about' : undefined} style={{ background: safeColor(block.background), color: safeColor(block.textColor), textAlign: alignment as any }}>
             <span className={styles.kicker}>{block.type === 'hero' ? 'WELCOME' : block.type?.toUpperCase()}</span>
             {block.type === 'hero' ? <h1>{block.title}</h1> : <h2>{block.title}</h2>}
             {block.image && <img className={styles.sectionImage} src={block.image} alt={block.title || ''} loading="lazy" />}
@@ -66,11 +65,7 @@ export default async function PublishedSubpage({ params }: { params: Promise<{ s
         );
         return isHero ? <div className={styles.heroBand} key={index}>{section}</div> : section;
       })}
-      <footer className={styles.footer} style={{ background: typeof chrome.footerBackground === 'string' ? chrome.footerBackground : undefined }}>
-        {typeof chrome.footerText === 'string' && chrome.footerText.trim() && <div className={styles.footerBusiness}>{chrome.footerText}</div>}
-        {typeof chrome.footerLinks === 'string' && chrome.footerLinks.trim() && <nav className={styles.footerNav}>{chrome.footerLinks.split('\n').filter(Boolean).map((line: string, index: number) => { const [label, url] = line.split('|'); return <a key={index} href={safeHref(url || '#')}>{label || url}</a>; })}</nav>}
-        <div className={styles.footerPlatform}><span>Powered by <a href="https://mifitech.top" target="_blank" rel="noreferrer">MifiTech</a></span><span>© {new Date().getFullYear()} MifiTech. All rights reserved.</span></div>
-      </footer>
+      <SiteFooter siteName={data.site.name} pages={data.snapshot.pages || []} sections={blocks} contact={contact} chrome={chrome} safeHref={safeHref} />
     </main>
   );
 }

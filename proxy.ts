@@ -7,12 +7,18 @@ const RESERVED_SUBDOMAINS = new Set([
 
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  const requestHost = request.headers.get('host')?.split(':')[0]?.toLowerCase();
+  if (requestHost?.endsWith('.mifitech.top') && request.nextUrl.protocol !== 'https:') {
+    const secureUrl = request.nextUrl.clone();
+    secureUrl.protocol = 'https:';
+    return NextResponse.redirect(secureUrl, 308);
+  }
   if (pathname.startsWith('/s/')) {
     const headers = new Headers(request.headers);
     headers.set('x-mifitech-customer-route', '1');
     return NextResponse.next({ request: { headers } });
   }
-  const hostname = request.headers.get('host')?.split(':')[0]?.toLowerCase();
+  const hostname = requestHost;
   if (!hostname || !hostname.endsWith('.mifitech.top')) return NextResponse.next();
 
   const slug = hostname.slice(0, -'.mifitech.top'.length);
