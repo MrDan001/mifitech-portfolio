@@ -12,6 +12,7 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
   if (!owned.ok || !sites?.length) return NextResponse.json({ error: 'Website not found.' }, { status: 404 });
   const body = (await request.json().catch(() => ({}))) || {};
   const title = String(body.title || 'New page').trim().slice(0, 70);
+  const isStore = body.kind === 'store';
   const slug = title.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
   if (title.length < 2 || !slug || slug === 'home') return NextResponse.json({ error: 'Enter a page name with at least two characters.' }, { status: 400 });
   const pagesResponse = await builderRest('builder_pages?select=id,slug&site_id=eq.' + encodeURIComponent(siteId), token);
@@ -26,7 +27,12 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
       site_id: siteId,
       slug,
       title,
-      content_json: [
+      content_json: isStore ? [
+        { type: 'hero', title: 'Find your next favourite', subtitle: 'Thoughtful products, selected with care. Browse the collection and order directly with our team.', button: 'Explore the collection', buttonUrl: '#services' },
+        { type: 'products', title: 'Shop the collection', subtitle: 'Discover the pieces customers come back for.', items: ['Everyday essential|₦12,500|A considered staple, made for daily use.','Studio favourite|₦18,000|A customer-loved pick with thoughtful details.','The signature set|₦32,000|A ready-to-gift collection of our best-loved pieces.'], images: [], stockCounts: [12, 8, 5], lowStockThresholds: [3, 3, 2] },
+        { type: 'features', title: 'A better way to shop', items: ['Carefully selected quality','Friendly help before and after you order','Convenient delivery across Lagos'] },
+        { type: 'contact', title: 'Need a hand choosing?', body: 'Message our team and we will help you find the right fit.' }
+      ] : [
         { type: 'hero', title, subtitle: 'Introduce this page to your visitors.' },
         { type: 'text', title: 'Tell your story', body: 'Add useful details for your customers here.' },
         { type: 'contact', title: 'Get in touch', body: 'We would love to hear from you.' }
