@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { builderToken, builderUser, builderRest } from '@/lib/builder-auth';
+import { buildPageDraft } from '@/lib/builder-page-draft';
 
 export async function POST(request: Request, context: { params: Promise<{ siteId: string }> }) {
   const token = await builderToken();
@@ -7,7 +8,7 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
   const user = await builderUser(token);
   if (!user?.id) return NextResponse.json({ error: 'Please sign in again.' }, { status: 401 });
   const { siteId } = await context.params;
-  const owned = await builderRest('builder_sites?select=id,name,industry&owner_id=eq.' + user.id + '&id=eq.' + encodeURIComponent(siteId), token);
+  const owned = await builderRest('builder_sites?select=id,name,industry,settings&owner_id=eq.' + user.id + '&id=eq.' + encodeURIComponent(siteId), token);
   const sites = await owned.json();
   if (!owned.ok || !sites?.length) return NextResponse.json({ error: 'Website not found.' }, { status: 404 });
   const body = (await request.json().catch(() => ({}))) || {};
@@ -32,11 +33,7 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
         { type: 'products', title: 'Shop the collection', subtitle: 'Discover the pieces customers come back for.', items: ['Everyday essential|₦12,500|A considered staple, made for daily use.','Studio favourite|₦18,000|A customer-loved pick with thoughtful details.','The signature set|₦32,000|A ready-to-gift collection of our best-loved pieces.'], images: [], stockCounts: [12, 8, 5], lowStockThresholds: [3, 3, 2] },
         { type: 'features', title: 'Thoughtful details. A smoother way to shop.', items: ['Picked with care|Useful, well-made finds chosen for the everyday.','Easy from the start|A clear, simple way to order and arrange local delivery.','Real people, here to help|Ask us anything and we’ll help you choose with confidence.'] },
         { type: 'contact', title: 'Need a hand choosing?', body: 'Message our team and we will help you find the right fit.' }
-      ] : [
-        { type: 'hero', title, subtitle: 'Introduce this page to your visitors.' },
-        { type: 'text', title: 'Tell your story', body: 'Add useful details for your customers here.' },
-        { type: 'contact', title: 'Get in touch', body: 'We would love to hear from you.' }
-      ],
+      ] : buildPageDraft(title, String(sites[0].industry || 'General Business'), String(sites[0].name || 'Our business')),
       seo_json: { title: title + ' | ' + sites[0].name, description: 'Learn more about ' + title + ' at ' + sites[0].name + '.' },
       is_homepage: false
     })

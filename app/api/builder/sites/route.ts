@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { builderToken, builderUser, builderRest } from '@/lib/builder-auth';
-import { buildDraft, parseWizardPayload } from '@/lib/builder-site-draft';
+import { buildDraft, buildQuickDraft, parseWizardPayload } from '@/lib/builder-site-draft';
 export async function GET() {
   const token = await builderToken(); if (!token) return NextResponse.json({ error: 'Sign in required.' }, { status: 401 });
   const user = await builderUser(token); if (!user?.id) return NextResponse.json({ error: 'Your session has expired. Please sign in again.' }, { status: 401 });
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const sites = await created.json();
   if (!created.ok) return NextResponse.json({ error: created.status === 409 ? 'That subdomain is already taken.' : (sites.message || sites.details || 'Could not create your website.') }, { status: created.status });
   const site = sites[0];
-  const content = draft ? draft.content : [{ type: 'hero', title: 'Welcome to ' + name, subtitle: 'A better way to introduce your business online.', button: 'Contact us' }, { type: 'text', title: 'About our business', body: 'Tell visitors what makes your business special.' }, { type: 'services', title: 'What we offer', items: ['Service one', 'Service two', 'Service three'] }, { type: 'contact', title: 'Get in touch', body: 'We would love to hear from you.' }];
+  const content = draft ? draft.content : buildQuickDraft(name, industry);
   const page = await builderRest('builder_pages', token, { method: 'POST', body: JSON.stringify({ site_id: site.id, slug: 'home', title: 'Home', content_json: content, seo_json: draft ? draft.seo : { title: name, description: 'Welcome to ' + name }, is_homepage: true }) });
   if (!page.ok) return NextResponse.json({ error: 'Website created, but the first page could not be created. Contact support.' }, { status: 500 });
   return NextResponse.json(site, { status: 201 });

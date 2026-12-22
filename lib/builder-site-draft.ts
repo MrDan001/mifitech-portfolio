@@ -1,113 +1,63 @@
-// Path: lib/builder-site-draft.ts
 import { CATEGORIES, FONTS, PALETTES, ctaFor, filledServices, formatPrice, sanitizeData, STEPS, validateStep } from '../app/builder/new/wizard-config';
 import type { WizardData } from '../app/builder/new/wizard-config';
 
-export type DraftBlock = { type: string; title: string; subtitle?: string; body?: string; items?: string[]; images?: (string | null)[]; stockCounts?: number[]; lowStockThresholds?: number[]; button?: string; buttonUrl?: string };
+export type DraftBlock = { type: string; title: string; subtitle?: string; body?: string; items?: string[]; images?: (string | null)[]; stockCounts?: number[]; lowStockThresholds?: number[]; button?: string; buttonUrl?: string; layout?: string; alignment?: string };
+export type SiteDraft = { settings: Record<string, unknown>; content: DraftBlock[]; seo: { title: string; description: string } };
 
-export type SiteDraft = {
-  settings: Record<string, unknown>;
-  content: DraftBlock[];
-  seo: { title: string; description: string };
-};
-
-/**
- * Re-checks everything the wizard collected. The browser already validates, but the
- * server never trusts it: every step is validated again on the cleaned data.
- */
 export function parseWizardPayload(body: unknown): { ok: true; data: WizardData } | { ok: false; error: string; field?: string } {
   const data = sanitizeData(body);
-  data.name = data.name.trim();
-  data.slug = data.slug.toLowerCase().trim();
+  data.name = data.name.trim(); data.slug = data.slug.toLowerCase().trim();
   data.services = filledServices(data.services).map((s) => ({ name: s.name.trim(), price: s.price.trim(), description: s.description.trim(), image: s.image || '' }));
-  for (let i = 0; i < STEPS.length - 1; i++) {
-    const errors = validateStep(STEPS[i].id, data);
-    const field = Object.keys(errors)[0];
-    if (field) return { ok: false, error: errors[field] as string, field };
-  }
+  for (let i = 0; i < STEPS.length - 1; i++) { const errors = validateStep(STEPS[i].id, data); const field = Object.keys(errors)[0]; if (field) return { ok: false, error: errors[field] as string, field }; }
   return { ok: true, data };
 }
 
-const clip = (text: string, max: number) => {
-  const t = text.trim().replace(/\s+/g, ' ');
-  if (t.length <= max) return t;
-  const cut = t.slice(0, max);
-  return cut.slice(0, Math.max(cut.lastIndexOf(' '), Math.floor(max * 0.6))).replace(/[,.;:\s]+$/, '') + '…';
+const clip = (text: string, max: number) => { const t = text.trim().replace(/\s+/g, ' '); if (t.length <= max) return t; const cut = t.slice(0, max); return cut.slice(0, Math.max(cut.lastIndexOf(' '), Math.floor(max * 0.6))).replace(/[,.;:\s]+$/, '') + '…'; };
+const offerings: Record<string, { type: string; title: string; story: string; proof: string; process: string; cta: string; values: string[] }> = {
+  'General Business': { type:'services', title:'A closer look at what we do', story:'Good work starts with listening. We learn what matters to you, then shape a practical way forward with care and clear communication.', proof:'A thoughtful experience, from the first conversation to the finished work.', process:'Tell us what you need. We will help you choose the right next step.', cta:'Let’s talk about your plans', values:['A personal approach|We take time to understand what a good result looks like for you.','Clear from the start|Straight answers, sensible recommendations and no unnecessary complexity.','Here when you need us|A friendly team ready to help before, during and after the work.'] },
+  'Retail & Ecommerce': { type:'products', title:'Good things, chosen with care', story:'Explore a considered collection of useful, well-made favourites. Need a closer look or a little advice? Our team is happy to help you find the right fit.', proof:'Selected for quality, usefulness and the little details that make a difference.', process:'Browse the collection, choose your favourites and message us to arrange an order.', cta:'Find your new favourite', values:['Selected with intention|Every piece earns its place in the collection.','Easy to make yours|Clear product details and a simple way to ask questions or order.','A real person to help|Get friendly guidance on fit, availability and delivery.'] },
+  'Professional Services': { type:'services', title:'Expertise with a clear way forward', story:'We turn complex decisions into considered action. Get experienced guidance, a clear scope and a team that stays accountable from first conversation to delivery.', proof:'Thoughtful advice, practical plans and dependable follow-through.', process:'Start with a short conversation. We will listen, clarify the scope and agree on the next steps.', cta:'Arrange an introductory conversation', values:['Understand the brief|We ask the right questions before recommending a solution.','Agree on the scope|You know what is included, who is responsible and what comes next.','Deliver with care|Experienced people stay close to the work through to completion.'] },
+  'Food & Hospitality': { type:'menu', title:'Made with care. Best enjoyed together.', story:'Come in for something comforting, celebrate a special moment or order a favourite to share. We put care into the ingredients, the welcome and every plate.', proof:'Freshly prepared favourites and warm, attentive service.', process:'Take a look at what is on the menu, then call or message us to reserve or order.', cta:'See what is cooking', values:['Made fresh|Carefully prepared with ingredients chosen for flavour.','A warm welcome|Thoughtful service for a quick visit or a special occasion.','Easy to plan|Ask us about today’s menu, reservations and takeaway.'] },
+  'Beauty & Wellness': { type:'services', title:'A little time, just for you', story:'Step away from the rush and enjoy thoughtful care in a welcoming space. We tailor each treatment to your needs, comfort and the result you have in mind.', proof:'Skilled hands, considered treatments and time to feel looked after.', process:'Browse the treatments and tell us what you are looking for. We will help find a time that works.', cta:'Choose your treatment', values:['Care that listens|Every visit begins with your goals and comfort in mind.','Skilled by design|Experienced practitioners and considered products.','Room to reset|A calm, welcoming setting to take time for yourself.'] },
+  'Real Estate': { type:'properties', title:'Find a place for what comes next', story:'A property decision deserves local knowledge and honest guidance. We help you explore the options, understand the details and move forward at your own pace.', proof:'Local insight, careful listings and personal support through every step.', process:'Browse available properties or tell our team what you are looking for. We can arrange a conversation or viewing.', cta:'Explore available properties', values:['Local perspective|Practical knowledge of neighbourhoods, pricing and the market.','Details that matter|Useful listing information to help you compare with confidence.','Support to the next step|A real person to help with questions, viewings and decisions.'] },
+  Education: { type:'courses', title:'Build knowledge that stays with you', story:'Learning works best when the path is clear and support is close by. Explore programmes designed to build confidence, practical skills and lasting progress.', proof:'Focused teaching, useful materials and encouragement at every stage.', process:'Find a programme that fits your goals, then contact us to discuss dates and enrolment.', cta:'Find your next course', values:['A clear learning path|Know what you will cover and how each step builds on the last.','Support that adapts|Guidance shaped around different goals and starting points.','Skills for real life|Put learning into practice with relevant examples and exercises.'] },
+  Technology: { type:'services', title:'Make technology work for people', story:'The right technology should remove friction and make good work easier. We help teams choose, build and support solutions that fit their day-to-day needs.', proof:'Practical thinking, dependable delivery and support that continues after launch.', process:'Tell us where work gets stuck. We will map the problem and recommend a useful next step.', cta:'Discuss a technology challenge', values:['Start with the real need|We learn how your team works before choosing tools.','Built to fit|Solutions shaped around your people, process and priorities.','Support beyond launch|Clear handover and ongoing help when your team needs it.'] },
 };
+const planFor = (industry: string) => offerings[industry] || offerings['General Business'];
+
+export function buildQuickDraft(name: string, industry: string): DraftBlock[] {
+  const plan = planFor(industry);
+  return [
+    { type:'hero', title: name + ' — ' + plan.title, subtitle: plan.proof, button: ctaFor(industry), buttonUrl:'#services', layout:'split', alignment:'left' },
+    { type:'features', title:'A better experience, at every step', subtitle:plan.story, items:plan.values, layout:'cards' },
+    { type:plan.type, title:plan.title, subtitle:plan.process, items:['A considered first step||Tell us what you have in mind and we will help you find the right option.','Made around your needs||Get the details, guidance and support that make the choice easier.','A good next step||Contact our team to check availability and move forward.'], images:[], layout:'cards' },
+    { type:'text', title:'The thinking behind ' + name, body:plan.story, layout:'split', alignment:'left' },
+    { type:'faq', title:'A few useful answers', items:['How do I get started?|Tell us what you are looking for and our team will guide you through the next step.','Can I ask a question first?|Of course. Get in touch and we will gladly share the details you need.','Where do you work?|Contact us to confirm the areas, dates or arrangements available.'], layout:'cards' },
+    { type:'contact', title:plan.cta, subtitle:'We would love to hear what you have in mind. Get in touch and a member of our team will help you from here.', body:'', button:'Contact us', buttonUrl:'#contact' },
+  ];
+}
 
 export function buildDraft(d: WizardData): SiteDraft {
-  const palette = PALETTES.find((p) => p.id === d.paletteId) || PALETTES[0];
-  const font = FONTS.find((f) => f.id === d.fontId) || FONTS[0];
-  const industry = CATEGORIES.some((c) => c.name === d.industry) ? d.industry : 'General Business';
-  const instagram = d.instagram.trim().replace(/^@/, '');
-  const whatsapp = d.whatsapp.trim();
-
-  const itemRecords = filledServices(d.services).map((service) => ({
-    name: service.name.trim(),
-    price: formatPrice(service.price),
-    description: service.description.trim(),
-    image: service.image || null,
-  }));
-  const items = itemRecords.map((item) => [item.name, item.price, item.description].join('|'));
-  const itemImages = itemRecords.map((item) => item.image);
-  const offeringsType = industry === 'Retail & Ecommerce' ? 'products'
-    : industry === 'Food & Hospitality' ? 'menu'
-    : industry === 'Real Estate' ? 'properties'
-    : industry === 'Education' ? 'courses'
-    : industry === 'Technology' ? 'services'
-    : 'services';
-  const offeringsTitle = industry === 'Retail & Ecommerce' ? 'Shop our products'
-    : industry === 'Food & Hospitality' ? 'Our menu'
-    : industry === 'Professional Services' ? 'Our services'
-    : industry === 'Beauty & Wellness' ? 'Treatments and services'
-    : industry === 'Real Estate' ? 'Available properties'
-    : industry === 'Education' ? 'Courses and programmes'
-    : industry === 'Technology' ? 'Solutions and services'
-    : 'What we offer';
-  const offeringBlock: DraftBlock = { type: offeringsType, title: offeringsTitle, items, images: itemImages };
-  const nicheBlocks: DraftBlock[] = industry === 'Beauty & Wellness'
-    ? [{ type: 'booking', title: 'Request an appointment', body: 'Tell us which treatment you are interested in and when you would like to visit.', button: 'Request an appointment' }]
-    : industry === 'Education'
-      ? [{ type: 'faq', title: 'Enrolment questions', items: ['How do I ask about a course?|Contact our team and tell us which course you are interested in.', 'Can I ask about course dates and fees?|Send us an enquiry and we will share the current details.'] }]
-      : industry === 'Real Estate'
-        ? [{ type: 'agents', title: 'Talk to our property team', body: 'Ask about availability, viewing times, location and the next steps for a property.' }]
-        : industry === 'Professional Services'
-          ? [{ type: 'features', title: 'How we work', items: ['Understand your needs', 'Agree on a clear scope', 'Deliver the agreed work'] }]
-          : industry === 'Technology'
-            ? [{ type: 'features', title: 'Technology support for your business', items: ['Practical recommendations', 'Implementation support', 'Ongoing help when you need it'] }]
-            : industry === 'Food & Hospitality'
-              ? [{ type: 'features', title: 'Visit or place an order', items: ['Ask about today’s menu', 'Check availability before visiting', 'Contact us to place an order'] }]
-              : industry === 'Retail & Ecommerce'
-                ? [{ type: 'features', title: 'Shop with confidence', items: ['Ask us about product availability', 'Get help choosing the right item', 'Contact us about delivery'] }]
-                : [{ type: 'features', title: 'Why customers choose us', items: ['Clear communication', 'Friendly, helpful service', 'A straightforward way to get started'] }];
-  const heroButton = ctaFor(industry);
-
-  const contactLines = [
-    'Phone: ' + d.phone.trim(),
-    whatsapp ? 'WhatsApp: ' + whatsapp : '',
-    'Email: ' + d.email.trim(),
-    'Address: ' + d.address.trim(),
-    instagram ? 'Instagram: @' + instagram : '',
-  ].filter(Boolean);
-
+  const palette = PALETTES.find((p) => p.id === d.paletteId) || PALETTES[0]; const font = FONTS.find((f) => f.id === d.fontId) || FONTS[0];
+  const industry = CATEGORIES.some((c) => c.name === d.industry) ? d.industry : 'General Business'; const plan = planFor(industry);
+  const instagram = d.instagram.trim().replace(/^@/, ''); const whatsapp = d.whatsapp.trim();
+  const records = filledServices(d.services).map((s) => ({ name:s.name.trim(), price:formatPrice(s.price), description:s.description.trim(), image:s.image || null }));
+  const items = records.map((item) => [item.name,item.price,item.description].join('|'));
+  const contactLines = ['Phone: ' + d.phone.trim(), whatsapp ? 'WhatsApp: ' + whatsapp : '', 'Email: ' + d.email.trim(), 'Address: ' + d.address.trim(), instagram ? 'Instagram: @' + instagram : ''].filter(Boolean);
+  const intro = d.about.trim();
   const content: DraftBlock[] = [
-    { type: 'hero', title: d.tagline.trim(), subtitle: clip(d.about, 140), button: heroButton },
-    { type: 'text', title: 'About ' + d.name, body: d.about.trim() },
-    offeringBlock,
-    ...nicheBlocks,
-    { type: 'contact', title: industry === 'Real Estate' ? 'Contact our property team' : industry === 'Education' ? 'Ask about enrolment' : 'Get in touch', body: contactLines.join('\n') },
+    { type:'hero', title:d.tagline.trim(), subtitle:clip(intro,145), button:ctaFor(industry), buttonUrl:'#services', layout:'split', alignment:'left' },
+    { type:'features', title:plan.proof, subtitle:'A closer look at what makes working with ' + d.name + ' feel different.', items:plan.values, layout:'cards' },
+    { type:plan.type, title:plan.title, subtitle:plan.process, items, images:records.map((item) => item.image), stockCounts:records.map(() => 12), lowStockThresholds:records.map(() => 3), layout:'cards' },
+    { type:'text', title:'A little about ' + d.name, body:intro, layout:'split', alignment:'left' },
   ];
-
-  return {
-    settings: {
-      businessName: d.name,
-      city: d.city.trim(),
-      tagline: d.tagline.trim(),
-      industry,
-      contact: { phone: d.phone.trim(), whatsapp, email: d.email.trim(), address: d.address.trim(), instagram },
-      theme: { paletteId: palette.id, fontId: font.id, primary: palette.primary, accent: palette.accent, background: palette.background, ink: palette.ink },
-      wizardVersion: 1,
-    },
-    content,
-    seo: { title: d.name + ' | ' + d.city.trim(), description: clip(d.about, 155) },
-  };
+  if (industry === 'Beauty & Wellness') content.push({ type:'booking', title:'Make time for your visit', subtitle:'Tell us what you are interested in and when you would like to come in. We will confirm a time with you.', button:'Request an appointment', layout:'banner' });
+  else if (industry === 'Real Estate') content.push({ type:'agents', title:'A local team, ready to help', subtitle:'Ask about an area, request property details or arrange a viewing.', body:'We will listen to what matters to you and help you explore the next step.', layout:'split' });
+  else if (industry === 'Food & Hospitality') content.push({ type:'hours', title:'Plan a visit', subtitle:'Call ahead for today’s menu, a table or takeaway availability.', body:'For group bookings and special occasions, please get in touch so we can help plan the details.', layout:'cards' });
+  else if (industry === 'Education') content.push({ type:'faq', title:'Questions before you enrol?', items:['How do I choose a programme?|Tell us about your goals and we can help you find a good place to begin.','Can I ask about dates and fees?|Yes. Contact our team for the latest schedule and course information.','Will I get support while learning?|We will explain the learning format and support available for each programme.'], layout:'cards' });
+  else if (industry === 'Retail & Ecommerce') content.push({ type:'features', title:'From browsing to delivery, made simple', items:['Find the right fit|Ask our team about sizing, details and availability.','Order with confidence|We will confirm your order and delivery arrangements clearly.','Personal help|Get recommendations from people who know the collection.'], layout:'cards' });
+  else if (industry === 'Technology') content.push({ type:'projects', title:'Useful work, built around real needs', subtitle:'We focus on the problems your team needs to solve and the outcomes that make a difference.', items:['A clear starting point|Understand the need and priorities.','A practical plan|Choose a solution that fits your team.','A reliable handover|Make sure people can use and maintain the result.'], layout:'cards' });
+  else content.push({ type:'faq', title:'What it is like to work with us', items:['How do we get started?|Share what you are looking for and we will help you work out the right next step.','Can the work be tailored?|We will discuss your needs and explain the options that fit.','How do I reach the team?|Call, email or message us and we will get back to you.'], layout:'cards' });
+  content.push({ type:'contact', title:plan.cta, subtitle:'Have a question or ready to get started? We are here to help.', body:contactLines.join('\n') });
+  return { settings:{ businessName:d.name, city:d.city.trim(), tagline:d.tagline.trim(), industry, contact:{ phone:d.phone.trim(), whatsapp, email:d.email.trim(), address:d.address.trim(), instagram }, theme:{ paletteId:palette.id, fontId:font.id, primary:palette.primary, accent:palette.accent, background:palette.background, ink:palette.ink }, wizardVersion:2 }, content, seo:{ title:d.name + ' | ' + d.city.trim(), description:clip(intro,155) } };
 }
