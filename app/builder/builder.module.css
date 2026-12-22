@@ -273,6 +273,25 @@
 @media(max-width:480px){.deleteModal{padding:29px 21px 23px;border-radius:15px}.deleteModal h2{font-size:24px}.deleteModalActions{grid-template-columns:1fr}.deleteModalActions button{min-height:46px}}
 @media(prefers-reduced-motion:reduce){.deleteModalOverlay,.deleteModal{animation:none}.deleteModalActions button{transition:none}}
 
+.publishSuccessOverlay{position:fixed;inset:0;z-index:1300;display:grid;place-items:center;padding:22px;background:rgba(24,24,22,.56);backdrop-filter:blur(8px);animation:deleteModalFade .2s ease-out}
+.publishSuccessModal{width:min(100%,480px);box-sizing:border-box;padding:38px 36px 30px;background:linear-gradient(155deg,#fff 0%,#fffdfa 65%,#fff4ed 100%);border:1px solid rgba(255,255,255,.9);border-radius:24px;box-shadow:0 30px 100px rgba(20,18,16,.3);text-align:center;animation:deleteModalRise .35s cubic-bezier(.2,.8,.2,1)}
+.publishSuccessIcon{width:116px;height:116px;margin:0 auto 20px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff 0%,#e8f8ed 38%,#c5ebd0 100%);box-shadow:0 14px 35px rgba(56,143,83,.18),inset 0 2px 8px #fff;animation:publishPop .5s cubic-bezier(.18,.89,.32,1.28) both}
+.publishSuccessIcon svg{width:82px;height:82px;overflow:visible}
+.publishSuccessRing{stroke:#31945a;stroke-width:3;stroke-dasharray:170;stroke-dashoffset:170;animation:publishRing .55s .15s ease-out forwards}
+.publishSuccessCheck{stroke:#25834d;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:44;stroke-dashoffset:44;animation:publishCheck .45s .55s ease-out forwards}
+.publishSuccessModal h2{font-size:30px;line-height:1.15;letter-spacing:-.8px;margin:8px 0 10px;color:#20251e}
+.publishSuccessModal .deleteModalDescription{font-size:14px;line-height:1.65;color:#68635d}
+.publishSuccessAddress{display:block;margin:18px 0 20px;padding:12px 14px;border:1px solid #e9e3da;border-radius:10px;background:#faf8f4;color:#38734a;text-decoration:none;font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.publishSuccessActions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.publishSuccessActions a,.publishSuccessActions button{display:grid;place-items:center;min-height:48px;padding:10px 14px;border:1px solid #e4d9ce;border-radius:11px;background:#fff;color:#34322f;text-decoration:none;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.publishSuccessActions a{border-color:#31844e;background:#31844e;color:#fff;box-shadow:0 7px 16px rgba(49,132,78,.18)}
+.publishSuccessActions a span{margin-left:4px}
+@keyframes publishPop{0%{transform:scale(.45);opacity:0}72%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+@keyframes publishRing{to{stroke-dashoffset:0}}
+@keyframes publishCheck{to{stroke-dashoffset:0}}
+@media(max-width:480px){.publishSuccessModal{padding:29px 22px 23px;border-radius:18px}.publishSuccessIcon{width:98px;height:98px}.publishSuccessModal h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.publishSuccessOverlay,.publishSuccessModal,.publishSuccessIcon,.publishSuccessRing,.publishSuccessCheck{animation:none}.publishSuccessRing,.publishSuccessCheck{stroke-dashoffset:0}}
+
 
 /* Unpublish confirmation: use the MifiTech orange brand palette consistently */
 .unpublishModalIcon{width:58px;height:58px;margin:0 auto 19px;display:grid;place-items:center;border-radius:16px;background:#fff0e9;color:#c94a2b}
@@ -422,3 +441,20 @@
 .editorActionGroup{display:flex;align-items:center;gap:8px;padding-left:12px;border-left:1px solid #e6dcd0}
 .editorActionGroup button{white-space:nowrap}
 @media(max-width:760px){.actions{width:100%;justify-content:flex-start;flex-wrap:wrap}.editorActionGroup{gap:6px;padding-left:0;border-left:0;flex-wrap:wrap}.editorActionGroup button{flex:1 1 auto}}
+
+.productInventoryEditor{display:grid;gap:12px;margin:18px 0}.productInventoryHeading,.productInventoryRowHead{display:flex;align-items:center;justify-content:space-between;gap:12px}.productInventoryHeading b,.productInventoryHeading small{display:block}.productInventoryHeading small,.productStockHint{font-size:11px;color:#746b63;margin:5px 0 0}.productInventoryHeading button,.productInventoryRowHead button{border:1px solid #e7d9cd;background:#fff;border-radius:7px;padding:9px 12px;color:#a94327;font-size:11px;font-weight:800;cursor:pointer}.productInventoryRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:14px;border:1px solid #eee4da;border-radius:9px;background:#fff}.productInventoryRowHead{grid-column:1/-1}.productInventoryRow>label,.productStockFields label{display:grid;gap:6px;font-size:11px;font-weight:700}.productInventoryRow input{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #e6dcd0;border-radius:7px;font:inherit}.productStockFields{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:11px}.productStockHint{grid-column:1/-1;margin:0}.productInventoryEmpty{color:#746b63;font-size:12px}@media(max-width:600px){.productInventoryRow{grid-template-columns:1fr}.productInventoryRowHead,.productStockFields,.productStockHint{grid-column:1}}
+.ordersPanel{margin:0 0 18px;padding:20px;border:1px solid #e8e2da;border-radius:14px;background:#fff}.ordersPanel h3{margin:5px 0}.orderRow{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid #eee}.orderRow>div{display:grid;gap:5px}.orderRow span,.orderRow small{color:#68645f;font-size:12px}.orderRow a,.orderRow button{margin:3px;padding:8px 10px;border:1px solid #d8d1c8;border-radius:7px;background:#fff;color:#292724;font:inherit;font-size:12px;text-decoration:none;cursor:pointer}.paymentSettings{display:grid;gap:10px;margin:16px 0;padding:16px;border:1px solid #e6dfd6;border-radius:10px;background:#faf9f6}.paymentSettings p{margin:0;color:#666;font-size:12px}
+
+.editorTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 18px;border-bottom:1px solid #e6dcd0;background:#fff}
+.editorTab,.editorTabActive{display:grid;gap:5px;min-height:64px;padding:12px 14px;text-align:left;border:1px solid #e6dcd0;border-radius:11px;background:#fff;color:#32362d;cursor:pointer}
+.editorTab b,.editorTabActive b{font-size:13px}
+.editorTab small,.editorTabActive small{font-size:11px;line-height:1.4;color:#716a61}
+.editorTab:hover{background:#fcf8f2;border-color:#d8c7b3}
+.editorTabActive{border-color:#e75b35;background:#fff7f2;box-shadow:inset 3px 0 #e75b35}
+.editorSectionPanel{padding:20px;background:#fff}
+.editorSectionPanel>.paymentSettings{margin:0 0 18px}
+.editorSectionPanel .paymentSettings label{display:grid;grid-template-columns:minmax(120px,.65fr) minmax(0,1.35fr);align-items:center;gap:12px;font-size:13px;font-weight:700}
+.editorSectionPanel .paymentSettings input,.editorSectionPanel .paymentSettings textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #e2dbd1;border-radius:8px;background:#fff;color:#24221f;font:inherit;font-weight:500}
+.editorSectionPanel .paymentSettings textarea{min-height:76px;resize:vertical}
+.editorSectionPanel>.ordersPanel{margin:0}
+@media(max-width:760px){.editorTabs{grid-template-columns:1fr;padding:12px}.editorTab,.editorTabActive{min-height:54px}.editorSectionPanel{padding:12px}.editorSectionPanel .paymentSettings label{grid-template-columns:minmax(0,1fr);gap:7px}}
