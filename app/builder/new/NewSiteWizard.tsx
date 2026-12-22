@@ -8,7 +8,7 @@ import { wzBody, wzRounded, wzSerif } from './fonts';
 import Preview from './Preview';
 import { StepBody } from './steps';
 import type { StepContext } from './steps';
-import { EMPTY_DATA, FIELD_LABELS, REQUIRED, STEPS, filledServices, sanitizeData, slugFromName, validateStep } from './wizard-config';
+import { EMPTY_DATA, FIELD_LABELS, REQUIRED, STEPS, filledServices, industryCopy, sanitizeData, slugFromName, validateStep } from './wizard-config';
 import type { Errors, Service, WizardData } from './wizard-config';
 
 const STORAGE_KEY = 'mifitech.builder.wizard.v1';
@@ -190,6 +190,9 @@ export default function NewSiteWizard() {
   }
 
   const current = STEPS[step];
+  const copy = industryCopy(data.industry);
+  const stepTitle = current.id === 'offerings' ? 'Add your ' + copy.offeringLabel.toLowerCase() : current.title;
+  const stepSubtitle = current.id === 'offerings' ? 'Add your ' + copy.offeringLabel.toLowerCase() + ' so the first draft shows the right information to customers. You can add more in the editor.' : current.subtitle;
   const isReview = step === LAST;
 
   return (
@@ -203,7 +206,7 @@ export default function NewSiteWizard() {
         </Link>
       </header>
 
-      <nav className={styles.stepper} aria-label="Progress">
+      <nav className={styles.stepper} aria-label="Website setup steps">
         {STEPS.map((s, i) => {
           const state = i < step ? 'done' : i === step ? 'cur' : 'todo';
           const canOpen = i <= maxStep && i !== step;
@@ -224,27 +227,26 @@ export default function NewSiteWizard() {
           );
         })}
       </nav>
-      <div className={styles.stepperMobile} aria-hidden="true">
-        <div>
-          <span>
-            Step {step + 1} of {STEPS.length}
-          </span>
-          <span>{current.label}</span>
+      <div className={styles.stepperMobile} aria-label={`Step ${step + 1} of ${STEPS.length}: ${current.label}`}>
+        <div className={styles.mobileStepMeta}>
+          <span className={styles.mobileStepNumber}>STEP {step + 1} <i>OF {STEPS.length}</i></span>
+          <b>{current.label}</b>
         </div>
-        <div className={styles.bar}>
+        <div className={styles.bar} role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={step + 1} aria-label="Setup progress">
           <i style={{ width: ((step + 1) / STEPS.length) * 100 + '%' }} />
         </div>
       </div>
 
       <div className={styles.main}>
         <form className={styles.card} onSubmit={onSubmit} noValidate>
-          <p className={styles.eyebrow}>
-            STEP {step + 1} OF {STEPS.length}
-          </p>
+          <div className={styles.cardMeta}>
+            <span className={styles.eyebrow}>{current.label}</span>
+            <span className={styles.savedHint}><Check /> Progress saved on this device</span>
+          </div>
           <h1 ref={headingRef} tabIndex={-1} className={styles.h1}>
-            {current.title}
+            {stepTitle}
           </h1>
-          <p className={styles.sub}>{current.subtitle}</p>
+          <p className={styles.sub}>{stepSubtitle}</p>
 
           <StepBody id={current.id} ctx={ctx} />
 

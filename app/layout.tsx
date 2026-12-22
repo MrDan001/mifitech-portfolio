@@ -10,9 +10,12 @@ import './mobile-layout.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const seo = await getSeo();
+  const requestHeaders = await headers();
+  const host = (requestHeaders.get('host') || '').split(':')[0].toLowerCase();
+  const customerSite = (host.endsWith('.mifitech.top') && host !== 'www.mifitech.top') || requestHeaders.get('x-mifitech-customer-route') === '1';
   return {
     metadataBase: new URL(String(seo.canonicalUrl)),
-    title: { default: String(seo.title), template: '%s | MifiTech' },
+    title: { default: String(seo.title), template: customerSite ? '%s' : '%s | MifiTech' },
     description: String(seo.description),
     applicationName: 'MifiTech',
     keywords: Array.isArray(seo.keywords) ? seo.keywords.map(String) : [],
@@ -34,8 +37,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const hostname = (requestHeaders.get('host') || '').split(':')[0].toLowerCase();
   // Customer websites are served on their own *.mifitech.top subdomains.
   // Keep MifiTech's platform navigation/footer on the main and www domains only.
-  const isCustomerSubdomain = hostname.endsWith('.mifitech.top')
-    && hostname !== 'www.mifitech.top';
+  const isCustomerSubdomain = ((hostname.endsWith('.mifitech.top') && hostname !== 'www.mifitech.top')
+    || requestHeaders.get('x-mifitech-customer-route') === '1');
   const siteContent = isCustomerSubdomain ? null : await getSiteContent();
   const structuredData = {
     '@context': 'https://schema.org',

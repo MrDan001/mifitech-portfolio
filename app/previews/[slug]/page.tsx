@@ -27,7 +27,7 @@ const concepts: Record<string, Concept> = {
     headline: 'Many industries. One connected story.',
     intro: 'A group-level experience that introduces the organisation clearly, helps visitors explore its business interests and creates a direct path for partnership enquiries.',
     accent: '#c18a4a',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1800&q=85',
+    image: '/media/stock/photo-1486406146926-c627a92ad1ab.jpg',
     facts: ['Manufacturing', 'Real estate', 'Hospitality', 'Travel & tourism', 'Publishing', 'Telecommunications', 'Agriculture', 'Financial services'],
     services: [
       { title: 'Explore the group', body: 'A clear introduction to the group and the range of industries represented across its business portfolio.' },
@@ -47,7 +47,7 @@ const concepts: Record<string, Concept> = {
     headline: 'Specialist capabilities, easier to explore.',
     intro: 'A group website concept that brings healthcare, oil and gas services, laboratory capabilities and industrial operations into a clearer, more connected visitor experience.',
     accent: '#3c9b91',
-    image: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1800&q=85',
+    image: '/media/stock/photo-1581092921461-eab62e97a780.jpg',
     facts: ['Diagnostic healthcare', 'Core analysis & oilfield services', 'Industrial production', 'Facilities & laboratories'],
     services: [
       { title: 'Ansett Diagnostic Hospital', body: 'A dedicated healthcare pathway for hospital information, care areas, location details and patient enquiries.' },
@@ -67,7 +67,7 @@ const concepts: Record<string, Concept> = {
     headline: 'Find the right space for every occasion.',
     intro: 'A venue-led experience designed to help event planners compare locations, explore the atmosphere and take the next step towards a venue tour or event enquiry.',
     accent: '#b48b52',
-    image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1800&q=85',
+    image: '/media/stock/photo-1519167758481-83f550bb49b3.jpg',
     facts: ['Ikoyi', 'Victoria Island', 'Ikeja', 'Oregun'],
     services: [
       { title: 'Discover the venues', body: 'A visual overview of the group’s event spaces, with clear location and venue details.' },

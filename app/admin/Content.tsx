@@ -10,7 +10,7 @@ type Props = { content: any; setContent: (fn: (old: any) => any) => void; notify
 const TABS: Array<[string, string]> = [['home', 'Homepage'], ['headings', 'Contact & footer'], ['services', 'Services'], ['demos', 'Demos'], ['projects', 'Projects'], ['process', 'Process & FAQ'], ['people', 'Profile & reviews'], ['guide', 'Guide page']];
 const VISIBLE: Array<[string, string]> = [['yes', 'Visible on the website'], ['no', 'Hidden']];
 const nested = (item: any, key: string) => (key.startsWith('caseStudy.') ? item.caseStudy?.[key.slice(10)] : item[key]);
-const UNSPLASH = 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85';
+const UNSPLASH = '/media/stock/photo-1497366754035-f200968a6e72.jpg';
 const slugify = (value: string) => value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export default function Content({ content, setContent, notify }: Props) {

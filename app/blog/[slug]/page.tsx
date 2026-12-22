@@ -7,8 +7,8 @@ import { SITE_URL } from '@/lib/contact';
 export const dynamicParams = false;
 
 const articleImages: Record<string, string> = {
-  'what-your-business-website-needs-to-win-customers': 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=88',
-  'how-to-prepare-for-an-ecommerce-website-in-nigeria': 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1800&q=88',
+  'what-your-business-website-needs-to-win-customers': '/media/stock/photo-1497366754035-f200968a6e72.jpg',
+  'how-to-prepare-for-an-ecommerce-website-in-nigeria': '/media/stock/photo-1556742049-0cfed4f6a45d.jpg',
 };
 
 export function generateStaticParams() {

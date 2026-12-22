@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
 import styles from './wizard.module.css';
-import { FONTS, PALETTES, ctaFor, filledServices, formatPrice } from './wizard-config';
+import { FONTS, PALETTES, ctaFor, filledServices, formatPrice, industryCopy } from './wizard-config';
 import type { WizardData } from './wizard-config';
 
 const NEUTRAL = { bg: '#f4f1ec', ink: '#2b2b2b', pr: '#55524d', ac: '#cfc8bc' };
@@ -35,14 +35,17 @@ export default function Preview({ stepIndex, data }: { stepIndex: number; data: 
   const name = data.name.trim();
   const items = filledServices(data.services).slice(0, 3);
   const showCategory = stepIndex >= 1 && !!data.industry;
-  const menuLabel = showCategory && data.industry === 'Food & Hospitality' ? 'Menu' : 'Services';
+  const copy = industryCopy(data.industry);
+  const menuLabel = showCategory ? copy.navLabel : 'Services';
   const hasContact = !!(data.phone.trim() || data.email.trim() || data.address.trim());
   const tagline = data.tagline.trim();
   const about = data.about.trim();
   const cta = ctaFor(data.industry);
 
-  let hero: 'skeleton' | 'sample' | 'real' = 'skeleton';
-  if (stepIndex === 4) hero = 'sample';
+  // Keep the preview useful from the first interaction instead of showing a
+  // skeleton until the design step. The category gives the early draft shape;
+  // the user's copy replaces it once the story step is reached.
+  let hero: 'skeleton' | 'sample' | 'real' = name ? 'sample' : 'skeleton';
   if (stepIndex >= 5) hero = tagline ? 'real' : 'sample';
 
   const slug = data.slug || 'yourname';
@@ -88,8 +91,8 @@ export default function Preview({ stepIndex, data }: { stepIndex: number; data: 
             )}
             {hero === 'sample' && (
               <div>
-                <h2>Fresh, local, made with care</h2>
-                <p>This is how your colours and fonts will look on your real website.</p>
+                <h2>{copy.previewHeadline}</h2>
+                <p>{copy.previewIntro}</p>
                 <span className={styles.siteCta}>{cta}</span>
               </div>
             )}
@@ -156,13 +159,18 @@ export default function Preview({ stepIndex, data }: { stepIndex: number; data: 
         </div>
       </div>
 
+      <div className={styles.previewDetails} aria-label="Website details">
+        <span><i aria-hidden="true" />{showCategory ? data.industry : 'Business website'}</span>
+        {data.city.trim() && <span>{data.city.trim()}</span>}
+      </div>
+
       <p className={styles.pvNote} aria-live="polite">
         {stepIndex >= 4 && palette ? (
           <>
             Showing <b>{palette.name}</b> with <b>{font.name}</b>.{' '}
           </>
         ) : null}
-        {NOTES[Math.min(stepIndex, NOTES.length - 1)]}
+        {stepIndex === 1 ? 'Your first draft will be shaped for ' + data.industry + '.' : NOTES[Math.min(stepIndex, NOTES.length - 1)]}
       </p>
     </aside>
   );

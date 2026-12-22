@@ -51,7 +51,7 @@
 .studio-browser-nav strong{font:800 12px var(--display,sans-serif);letter-spacing:-.4px}
 .studio-browser-nav strong span{color:var(--s-accent)}
 .studio-browser-nav>span{font-size:6px;color:#8b8980;letter-spacing:.8px;font-weight:800}
-.studio-browser-image{flex:1;min-height:260px;margin-top:10px;background:linear-gradient(90deg,rgba(27,30,25,.57),rgba(27,30,25,.02)),url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85') center/cover;position:relative;display:flex;align-items:center;padding:23px}
+.studio-browser-image{flex:1;min-height:260px;margin-top:10px;background:linear-gradient(90deg,rgba(27,30,25,.57),rgba(27,30,25,.02)),url('/media/stock/photo-1497366754035-f200968a6e72.jpg') center/cover;position:relative;display:flex;align-items:center;padding:23px}
 .studio-browser-image>div{display:grid;gap:12px;color:#fff}
 .studio-browser-image small{font-size:7px;letter-spacing:1.8px;font-weight:800}
 .studio-browser-image strong{font:800 clamp(26px,3vw,37px)/.96 var(--display,sans-serif);letter-spacing:-1.4px}
@@ -293,7 +293,7 @@
 .studio-button-outline { border-color:#948d86; color:var(--s-ink); background:transparent; }
 .studio-hero-foot { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin-top:35px; color:#969089; font-size:7px; font-weight:800; letter-spacing:.9px; }
 .studio-hero-foot i { width:3px; height:3px; background:var(--s-accent); border-radius:50%; }
-.studio-visual { position:relative; min-height:500px; width:100%; border-radius:190px 190px 8px 8px; overflow:hidden; background:#e9e5dc url('https://images.unsplash.com/photo-1610473199899-fc0ec6e204bb?auto=format&fit=crop&fm=jpg&q=85&w=1800') center 43%/cover no-repeat; box-shadow:0 24px 55px rgba(48,46,43,.10); }
+.studio-visual { position:relative; min-height:500px; width:100%; border-radius:190px 190px 8px 8px; overflow:hidden; background:#e9e5dc url('/media/stock/photo-1610473199899-fc0ec6e204bb.jpg') center 43%/cover no-repeat; box-shadow:0 24px 55px rgba(48,46,43,.10); }
 .studio-visual:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(29,27,25,0) 48%,rgba(29,27,25,.22)); pointer-events:none; }
 .studio-photo-note { position:absolute; z-index:1; top:18%; left:-20px; padding:12px 16px; background:var(--s-white); color:var(--s-ink); border:1px solid var(--s-line); border-radius:8px; font:italic 700 13px/1.25 Georgia,serif; box-shadow:0 12px 30px #29272518; transform:rotate(-5deg); }
 .studio-photo-note b { display:inline-block; color:var(--s-accent); padding-left:5px; font:normal 18px Arial,sans-serif; }

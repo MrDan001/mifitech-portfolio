@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import styles from './wizard.module.css';
-import { CATEGORIES, FONTS, PALETTES, STEPS, cleanSlug, filledServices, formatPrice } from './wizard-config';
+import { CATEGORIES, FONTS, PALETTES, STEPS, cleanSlug, filledServices, formatPrice, industryCopy } from './wizard-config';
 import type { Errors, Service, StepId, WizardData } from './wizard-config';
 
 export type StepContext = {
@@ -151,6 +151,7 @@ function Offerings({ ctx }: { ctx: StepContext }) {
   const [draft, setDraft] = useState<Service>({ name: '', price: '', description: '', image: '' });
   const [draftError, setDraftError] = useState('');
   const saved = data.services.filter((s) => s.name.trim().length > 0);
+  const copy = industryCopy(data.industry);
 
   const add = () => {
     if (draft.name.trim().length < 2) {
@@ -181,13 +182,13 @@ function Offerings({ ctx }: { ctx: StepContext }) {
 
   return (
     <div className={styles.fields} style={{ gap: 12 }}>
-      {saved.length === 0 && <p className={styles.emptyBox}>No items yet. Add your first product or service below.</p>}
+      {saved.length === 0 && <p className={styles.emptyBox}>No items yet. Add your first {copy.offeringSingular} below.</p>}
       {saved.map((s, i) => (
         <div className={styles.itemCard} key={i + s.name}>
           <span className={styles.grip} aria-hidden="true">
             ⋮⋮
           </span>
-          {s.image ? <img className={styles.thumbImage} src={s.image} alt={s.name + " product"} /> : <span className={styles.thumb} aria-hidden="true" />}
+          {s.image ? <img className={styles.thumbImage} src={s.image} alt={s.name + " " + copy.offeringSingular} /> : <span className={styles.thumb} aria-hidden="true" />}
           <div className={styles.itemText}>
             <b>{s.name}</b>
             {s.description && <p>{s.description}</p>}
@@ -203,11 +204,11 @@ function Offerings({ ctx }: { ctx: StepContext }) {
       ))}
 
       <div className={styles.addBox}>
-        <b>{saved.length ? 'Add another' : 'Add an item'}</b>
+        <b>{saved.length ? 'Add another ' + copy.offeringSingular : 'Add a ' + copy.offeringSingular}</b>
         <div className={styles.itemRow}>
           <label className={styles.field}>
-            <span>Item name</span>
-            <input id="f-draft-name" className={styles.input} value={draft.name} maxLength={80} placeholder="e.g. Meat pie" onChange={(e) => setDraft({ ...draft, name: e.target.value })} onKeyDown={enterToAdd} />
+            <span>{copy.offeringSingular.charAt(0).toUpperCase()+copy.offeringSingular.slice(1)} name</span>
+            <input id="f-draft-name" className={styles.input} value={draft.name} maxLength={80} placeholder={copy.itemPlaceholder} onChange={(e) => setDraft({ ...draft, name: e.target.value })} onKeyDown={enterToAdd} />
           </label>
           <label className={styles.field}>
             <span>Price (₦)</span>
@@ -215,7 +216,7 @@ function Offerings({ ctx }: { ctx: StepContext }) {
           </label>
         </div>
         <label className={styles.imageUpload}>
-          <span className={styles.imageUploadLabel}>Item image <em>Optional</em></span>
+          <span className={styles.imageUploadLabel}>{copy.offeringSingular.charAt(0).toUpperCase()+copy.offeringSingular.slice(1)} image <em>Optional</em></span>
           <input
             type="file"
             accept="image/*"
@@ -236,15 +237,15 @@ function Offerings({ ctx }: { ctx: StepContext }) {
             }}
           />
           {draft.image && <span className={styles.imageUploadPreview}><img src={draft.image} alt="Selected item" /><button type="button" className={styles.ghostSmall} onClick={() => setDraft((current) => ({ ...current, image: '' }))}>Remove image</button></span>}
-          <small>Upload a photo for this product or service. You can skip this.</small>
+          <small>Add a photo for this {copy.offeringSingular}. You can skip this.</small>
         </label>
         <div className={styles.addRow}>
           <label className={styles.field} style={{ flex: '1 1 220px' }}>
-            <span>Short description</span>
-            <input className={styles.input} value={draft.description} maxLength={160} placeholder="One line about it" onChange={(e) => setDraft({ ...draft, description: e.target.value })} onKeyDown={enterToAdd} />
+            <span>{copy.descriptionLabel}</span>
+            <input className={styles.input} value={draft.description} maxLength={160} placeholder="A useful detail for customers" onChange={(e) => setDraft({ ...draft, description: e.target.value })} onKeyDown={enterToAdd} />
           </label>
           <button type="button" className={styles.ghost} onClick={add}>
-            + Add item
+            + Add {copy.offeringSingular}
           </button>
         </div>
         {draftError && (

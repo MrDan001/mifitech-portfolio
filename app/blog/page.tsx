@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 };
 
 const stories = [
-  { slug: 'what-your-business-website-needs-to-win-customers', image: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=88', alt: 'A bright, thoughtfully designed modern workspace', eyebrow: 'THE DIGITAL BUSINESS', tone: 'warm' },
-  { slug: 'how-to-prepare-for-an-ecommerce-website-in-nigeria', image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=88', alt: 'A customer completing an online purchase', eyebrow: 'COMMERCE, REIMAGINED', tone: 'cool' },
+  { slug: 'what-your-business-website-needs-to-win-customers', image: '/media/stock/photo-1497366754035-f200968a6e72.jpg', alt: 'A bright, thoughtfully designed modern workspace', eyebrow: 'THE DIGITAL BUSINESS', tone: 'warm' },
+  { slug: 'how-to-prepare-for-an-ecommerce-website-in-nigeria', image: '/media/stock/photo-1556742049-0cfed4f6a45d.jpg', alt: 'A customer completing an online purchase', eyebrow: 'COMMERCE, REIMAGINED', tone: 'cool' },
 ];
 
 const dateLabel = (value: string) => new Date(value + 'T12:00:00Z').toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

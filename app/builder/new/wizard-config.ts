@@ -62,9 +62,26 @@ export const FONTS = [
 export function ctaFor(industry: string) {
   if (industry === 'Food & Hospitality') return 'Order now';
   if (industry === 'Retail & Ecommerce') return 'Shop now';
-  if (industry === 'Beauty & Wellness') return 'Book now';
+  if (industry === 'Beauty & Wellness') return 'Book an appointment';
+  if (industry === 'Professional Services') return 'Request a consultation';
+  if (industry === 'Real Estate') return 'Explore properties';
+  if (industry === 'Education') return 'Explore courses';
+  if (industry === 'Technology') return 'Explore solutions';
   return 'Get in touch';
 }
+
+
+export const INDUSTRY_COPY: Record<string, { offeringLabel:string; offeringSingular:string; itemPlaceholder:string; priceLabel:string; descriptionLabel:string; navLabel:string; previewHeadline:string; previewIntro:string; draftSectionTitle:string }> = {
+  'General Business': { offeringLabel:'Products and services', offeringSingular:'item', itemPlaceholder:'e.g. Business consulting', priceLabel:'Price or starting rate', descriptionLabel:'Short description', navLabel:'Services', previewHeadline:'A business customers can count on', previewIntro:'Show visitors what you do and how to reach you.', draftSectionTitle:'What we offer' },
+  'Retail & Ecommerce': { offeringLabel:'Products', offeringSingular:'product', itemPlaceholder:'e.g. Handwoven tote bag', priceLabel:'Product price', descriptionLabel:'Product details', navLabel:'Shop', previewHeadline:'Find something you will love', previewIntro:'Browse products from this store and ask about availability.', draftSectionTitle:'Shop our products' },
+  'Professional Services': { offeringLabel:'Services', offeringSingular:'service', itemPlaceholder:'e.g. Business registration support', priceLabel:'Price or starting rate', descriptionLabel:'What is included', navLabel:'Services', previewHeadline:'Expert support for your next step', previewIntro:'Explain the work you do and how a client can get started.', draftSectionTitle:'Our services' },
+  'Food & Hospitality': { offeringLabel:'Menu items or experiences', offeringSingular:'menu item', itemPlaceholder:'e.g. Jollof rice and grilled chicken', priceLabel:'Menu price', descriptionLabel:'Ingredients or details', navLabel:'Menu', previewHeadline:'Good food, made with care', previewIntro:'See what is on the menu and contact the kitchen to order.', draftSectionTitle:'Our menu' },
+  'Beauty & Wellness': { offeringLabel:'Treatments and services', offeringSingular:'treatment', itemPlaceholder:'e.g. Natural hair styling', priceLabel:'Price or starting rate', descriptionLabel:'Treatment details', navLabel:'Treatments', previewHeadline:'Make time for your wellbeing', previewIntro:'Explore treatments and request an appointment that suits you.', draftSectionTitle:'Treatments and services' },
+  'Real Estate': { offeringLabel:'Properties or listings', offeringSingular:'listing', itemPlaceholder:'e.g. Two-bedroom flat in Ikeja', priceLabel:'Sale price or rent', descriptionLabel:'Location and property details', navLabel:'Properties', previewHeadline:'Find a place that fits your plans', previewIntro:'Browse property listings and ask the agent for details.', draftSectionTitle:'Available properties' },
+  Education: { offeringLabel:'Courses and programmes', offeringSingular:'course', itemPlaceholder:'e.g. WAEC mathematics tutoring', priceLabel:'Course fee', descriptionLabel:'Who it is for and what is covered', navLabel:'Courses', previewHeadline:'Learn with a clear plan', previewIntro:'Explore courses and contact the school to ask about enrolment.', draftSectionTitle:'Courses and programmes' },
+  Technology: { offeringLabel:'Solutions and services', offeringSingular:'solution', itemPlaceholder:'e.g. Managed IT support', priceLabel:'Price or starting rate', descriptionLabel:'What the solution covers', navLabel:'Solutions', previewHeadline:'Technology that moves work forward', previewIntro:'See how this team can help your business work better.', draftSectionTitle:'Solutions and services' },
+};
+export function industryCopy(industry:string) { return INDUSTRY_COPY[industry] || INDUSTRY_COPY['General Business']; }
 
 /** "25,000" becomes "₦25,000"; anything else the user typed is shown as written. */
 export function formatPrice(price: string) {
