@@ -2,7 +2,9 @@ import { notFound } from 'next/navigation';
 import styles from './published.module.css';
 import { wzBody, wzRounded, wzSerif } from '@/app/builder/new/fonts';
 import { getPublished, themeVars } from '@/lib/published-site';
+import ProductCheckout from './ProductCheckout';
 import { SiteFooter, SiteHeader } from './SiteChrome';
+import Carousel from './Carousel';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,12 +31,14 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
   const contact = data.site.settings?.contact || {};
   const whatsappNumber = String(contact.whatsapp || contact.phone || '').replace(/\D/g, '');
   const bookingHref = whatsappNumber.length >= 10 ? 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Hello, I would like to make an enquiry.') : contact.email ? 'mailto:' + contact.email : contact.phone ? 'tel:' + String(contact.phone).replace(/[^+0-9]/g, '') : '#contact';
-  const safeHref = (value: unknown) => typeof value === 'string' && /^(https?:\/\/|mailto:|tel:|#|\/)/i.test(value) ? value : '#contact';
+  const platformFallback = data.site.slug ? '/s/' + encodeURIComponent(data.site.slug) : '/';
+  const safeHref = (value: unknown) => { if (typeof value !== 'string' || !/^(https?:\/\/|mailto:|tel:|#|\/)/i.test(value)) return '#contact'; if (value === '/') return platformFallback; if (value.startsWith('/') && !value.startsWith('/s/')) return platformFallback + value; return value; };
 
   return (
     <main className={[styles.site, themed ? styles.themed : '', fontClasses].join(' ').trim()} style={vars}>
       <SiteHeader siteName={data.site.name} pages={data.snapshot.pages || []} sections={blocks} chrome={chrome} safeHref={safeHref} />
-      {blocks.map((block: any, index: number) => {
+      {blocks.filter((block: any) => block.type === 'carousel').slice(0, 1).map((block: any) => <Carousel key="site-carousel" slides={Array.isArray(block.slides) ? block.slides : []} safeHref={safeHref} />)}
+      {blocks.filter((block: any) => block.type !== 'carousel').map((block: any, index: number) => {
         const isHero = themed && block.type === 'hero';
         const layout = ['standard','cards','split','banner'].includes(block.layout) ? block.layout : 'standard';
         const alignment = ['left','center','right'].includes(block.alignment) ? block.alignment : 'center';
@@ -53,7 +57,7 @@ export default async function PublishedSite({ params }: { params: Promise<{ slug
                 ) : block.type === 'testimonials' ? (
                   <blockquote className={styles.itemCard + ' ' + styles.testimonialItem} key={i}><p>“{item}”</p></blockquote>
                 ) : (
-                  <article className={styles.itemCard} key={i}>{Array.isArray(block.images) && block.images[i] && <img className={styles.itemImage} src={block.images[i]} alt={item.split(' — ')[0]} loading="lazy" />}<span className={styles.itemName}>{item.split('|')[0].trim()}</span>{['products','menu','services','courses','properties'].includes(block.type)&&item.split('|')[1]?.trim()&&<strong className={styles.itemPrice}>{item.split('|')[1].trim()}</strong>}{item.split('|')[2]?.trim()&&<p className={styles.itemDescription}>{item.split('|').slice(2).join('|').trim()}</p>}{['menu','products','properties','courses','services'].includes(block.type) && whatsappNumber.length >= 10 && <a className={styles.itemAction} href={'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Hello, I am interested in: ' + item.split('|')[0].trim() + (item.split('|')[1]?.trim()?' ('+item.split('|')[1].trim()+')':''))} target="_blank" rel="noreferrer">{block.type === 'menu' || block.type === 'products' ? 'Order on WhatsApp' : block.type === 'properties' ? 'Enquire on WhatsApp' : 'Ask about this'}</a>}</article>
+                  <article className={styles.itemCard} key={i}>{Array.isArray(block.images) && block.images[i] && <img className={styles.itemImage} src={block.images[i]} alt={item.split(' — ')[0]} loading="lazy" />}<span className={styles.itemName}>{item.split('|')[0].trim()}</span>{['products','menu','services','courses','properties'].includes(block.type)&&item.split('|')[1]?.trim()&&<strong className={styles.itemPrice}>{item.split('|')[1].trim()}</strong>}{item.split('|')[2]?.trim()&&<p className={styles.itemDescription}>{item.split('|').slice(2).join('|').trim()}</p>}{block.type==='products'&&Array.isArray(block.stockCounts)&&block.stockCounts[i]!==undefined&&<span className={styles.stockState + ' ' + ((Number(block.stockCounts[i])||0)<=0?styles.outOfStock:(Number(block.stockCounts[i])||0)<=Number(block.lowStockThresholds?.[i]??5)?styles.lowStock:styles.inStock)}>{(Number(block.stockCounts[i])||0)<=0?'Out of stock':(Number(block.stockCounts[i])||0)<=Number(block.lowStockThresholds?.[i]??5)?'Low stock: '+Number(block.stockCounts[i])+' left':'In stock: '+Number(block.stockCounts[i])+' left'}</span>}{block.type==='products'&&<ProductCheckout siteSlug={data.site.slug} product={item.split('|')[0].trim()} price={item.split('|')[1]?.trim()||''} available={!(Array.isArray(block.stockCounts)&&block.stockCounts[i]!==undefined&&(Number(block.stockCounts[i])||0)<=0)} bankName={chrome.paymentBankName||''} accountName={chrome.paymentAccountName||''} accountNumber={chrome.paymentAccountNumber||''} instructions={chrome.paymentInstructions||''} />}{['menu','products','properties','courses','services'].includes(block.type) && whatsappNumber.length >= 10 && !(block.type==='products'&&Array.isArray(block.stockCounts)&&block.stockCounts[i]!==undefined&&(Number(block.stockCounts[i])||0)<=0) && <a className={styles.itemAction} href={'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Hello, I am interested in: ' + item.split('|')[0].trim() + (item.split('|')[1]?.trim()?' ('+item.split('|')[1].trim()+')':''))} target="_blank" rel="noreferrer">{block.type === 'menu' || block.type === 'products' ? 'Order on WhatsApp' : block.type === 'properties' ? 'Enquire on WhatsApp' : 'Ask about this'}</a>}</article>
                 ))}
               </div>
             )}

@@ -7,6 +7,7 @@ type ChromeSettings = {
   headerBrand?: string;
   headerLogoUrl?: string;
   headerBackground?: string;
+  headerTextColor?: string;
   headerLinks?: string;
   headerStyle?: string;
   headerCta?: string;
@@ -14,6 +15,7 @@ type ChromeSettings = {
   footerText?: string;
   footerLinks?: string;
   footerBackground?: string;
+  footerTextColor?: string;
   footerStyle?: string;
 };
 
@@ -50,7 +52,7 @@ export function SiteHeader({
     .filter((item, index, all) => all.findIndex((candidate) => candidate.url === item.url || candidate.label.toLowerCase() === item.label.toLowerCase()) === index)
     .slice(0, 6);
   if (!links.length) links.push({ label: 'Contact', url: '#contact' });
-  return <header className={[styles.header, styles.customerHeader, chrome.headerStyle === 'mifi' ? styles.headerMifi : ''].join(' ')} style={{ background: typeof chrome.headerBackground === 'string' ? chrome.headerBackground : undefined }}>
+  return <header className={[styles.header, styles.customerHeader, chrome.headerStyle === 'mifi' ? styles.headerMifi : ''].join(' ')} style={{ background: typeof chrome.headerBackground === 'string' ? chrome.headerBackground : undefined, color: typeof chrome.headerTextColor === 'string' ? chrome.headerTextColor : undefined }}>
       <a className={styles.brandLockup} href={safeHref('/')} aria-label={brand + ' home'}>
         {chrome.headerLogoUrl ? <img className={styles.headerLogo} src={chrome.headerLogoUrl} alt="" /> : <span className={styles.brandMark} aria-hidden="true">{brand.trim().charAt(0).toUpperCase()}</span>}
         <span className={styles.brandName}>{brand}</span>
@@ -80,7 +82,7 @@ export function SiteFooter({ siteName, pages, sections = [], contact, chrome, sa
   const footerLinks = parseLinks(chrome.footerLinks);
   const phoneHref = contact.phone ? 'tel:' + contact.phone.replace(/[^+0-9]/g, '') : '';
   const whatsapp = String(contact.whatsapp || contact.phone || '').replace(/\D/g, '');
-  return <footer className={[styles.footer, styles.customerFooter, styles.footerMifi].join(' ')} style={{ background: typeof chrome.footerBackground === 'string' ? chrome.footerBackground : undefined }}>
+  return <footer className={[styles.footer, styles.customerFooter, styles.footerMifi].join(' ')} style={{ background: typeof chrome.footerBackground === 'string' ? chrome.footerBackground : undefined, color: typeof chrome.footerTextColor === 'string' ? chrome.footerTextColor : undefined }}>
       <div className={styles.footerGrid}>
         <div className={styles.footerIntro}>
           <a className={styles.footerBrand} href={safeHref('/')}>
