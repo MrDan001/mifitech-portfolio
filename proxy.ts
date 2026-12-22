@@ -6,6 +6,12 @@ const RESERVED_SUBDOMAINS = new Set([
 ]);
 
 export function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  if (pathname.startsWith('/s/')) {
+    const headers = new Headers(request.headers);
+    headers.set('x-mifitech-customer-route', '1');
+    return NextResponse.next({ request: { headers } });
+  }
   const hostname = request.headers.get('host')?.split(':')[0]?.toLowerCase();
   if (!hostname || !hostname.endsWith('.mifitech.top')) return NextResponse.next();
 
@@ -14,14 +20,15 @@ export function proxy(request: NextRequest) {
   if (!slug || slug.includes('.') || RESERVED_SUBDOMAINS.has(slug)) return NextResponse.next();
 
   // Keep Next assets and real static files on their original paths.
-  const pathname = request.nextUrl.pathname;
   if (pathname.startsWith('/_next/') || pathname === '/favicon.ico' || /\.[a-z0-9]{2,8}$/i.test(pathname)) return NextResponse.next();
 
   // Rewrite every customer-domain route, not just the homepage. This lets each
   // customer's pages resolve at clean URLs such as shop.mifitech.top/about.
   const destination = request.nextUrl.clone();
   destination.pathname = '/s/' + encodeURIComponent(slug) + (pathname === '/' ? '' : pathname);
-  return NextResponse.rewrite(destination);
+  const headers = new Headers(request.headers);
+  headers.set('x-mifitech-customer-route', '1');
+  return NextResponse.rewrite(destination, { request: { headers } });
 }
 
 export const config = {
