@@ -1,5 +1,6 @@
 /* Path: app/s/[slug]/published.module.css */
-.site{min-height:100vh;background:var(--bg,#faf9f4);color:var(--ink,#20251e);font-family:Arial,sans-serif}
+.site{box-sizing:border-box;width:100%;min-height:100vh;overflow-x:clip;background:var(--bg,#faf9f4);color:var(--ink,#20251e);font-family:Arial,sans-serif}
+.site *{box-sizing:border-box}
 .themed{font-family:var(--wz-body),Arial,sans-serif}
 .header{max-width:1080px;margin:auto;padding:24px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8e6dd}
 .header strong{font-size:21px;font-family:var(--hf,inherit)}
