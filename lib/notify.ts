@@ -112,3 +112,39 @@ export async function sendEnquiryAcknowledgement(input: {
     return false;
   }
 }
+
+/** Tell a store owner that a customer has placed an order and uploaded payment proof. Never throws. */
+export async function sendStoreOrderEmail(input: {
+  to: string; storeName: string; customerName: string; customerEmail: string;
+  summary: string; total: string; siteId: string;
+}): Promise<boolean> {
+  const apiKey = env('RESEND_API_KEY');
+  if (!apiKey) return false;
+  if (!/^\S+@\S+\.\S{2,}$/.test(input.to) || input.to.length > 254) return false;
+  const from = env('EMAIL_FROM') || env('ALERT_EMAIL_FROM') || 'MifiTech <hello@mifitech.top>';
+  const link = SITE_URL + '/builder/sites/' + encodeURIComponent(input.siteId) + '/editor';
+  const subject = 'New order from ' + input.customerName.slice(0, 60) + ' - ' + input.storeName.slice(0, 60);
+  const lines = [
+    'Customer: ' + input.customerName,
+    'Email: ' + input.customerEmail,
+    'Items: ' + input.summary,
+    'Total: ' + input.total,
+  ];
+  const text = [subject, '', ...lines, '', 'Open your store to check the payment screenshot and confirm or reject the order:', link].join('\n');
+  const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#222">' +
+    '<p><strong>You have a new order on ' + escapeHtml(input.storeName) + '</strong></p>' +
+    lines.map((line) => '<p style="margin:0">' + escapeHtml(line) + '</p>').join('') +
+    '<p style="margin-top:16px">Check the payment screenshot, then confirm or reject the order in your store.</p>' +
+    '<p><a href="' + link + '" style="color:#0b5fff">Open your store orders</a></p></div>';
+  try {
+    await send('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
+      body: JSON.stringify({ from, to: [input.to], reply_to: input.customerEmail, subject, text, html }),
+    });
+    return true;
+  } catch (error) {
+    console.error('Store order email failed:', error instanceof Error ? error.message : 'unknown error');
+    return false;
+  }
+}

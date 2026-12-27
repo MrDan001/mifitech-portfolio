@@ -1,9 +1,16 @@
 import { NextResponse } from 'next/server';
 import { authConfig, ACCESS_COOKIE, REFRESH_COOKIE } from '@/lib/builder-auth';
+import { clientIp, isLimited, record } from '@/lib/rate-limit';
+
+const HOUR = 60 * 60 * 1000;
 
 export async function POST(request: Request) {
   const { url, key } = authConfig();
   if (!url || !key) return NextResponse.json({ error: 'Account registration is temporarily unavailable. Please contact MifiTech support.' }, { status: 503 });
+
+  const ipKey = 'signup:ip:' + clientIp(request);
+  if (isLimited(ipKey, 8, HOUR)) return NextResponse.json({ error: 'Too many sign-up attempts from this connection. Please try again later.', code: 'rate_limited' }, { status: 429, headers: { 'Retry-After': '3600' } });
+  record(ipKey, HOUR);
 
   let body: Record<string, unknown>;
   try { body = await request.json(); } catch { return NextResponse.json({ error: 'Please check your registration details and try again.' }, { status: 400 }); }

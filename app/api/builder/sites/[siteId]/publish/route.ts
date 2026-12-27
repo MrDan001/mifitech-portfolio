@@ -17,6 +17,8 @@ export async function POST(_request: Request, context: { params: Promise<{ siteI
   const version = versions[0];
   const ur = await builderRest('builder_sites?id=eq.' + encodeURIComponent(siteId) + '&owner_id=eq.' + user.id, token, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ status: 'published', published_version_id: version.id }) });
   const updated = await ur.json(); if (!ur.ok) return NextResponse.json({ error: 'Version saved but publishing failed. Please retry.' }, { status: ur.status });
-  await builderRest('builder_publish_logs', token, { method: 'POST', body: JSON.stringify({ site_id: siteId, actor: user.id, version_id: version.id, outcome: 'published', validation: { pages: pages.length, version: nextVersion } }) });
+  // The audit row must not block a successful publish, but a failure should be visible in the logs.
+  const logged = await builderRest('builder_publish_logs', token, { method: 'POST', body: JSON.stringify({ site_id: siteId, actor: user.id, version_id: version.id, outcome: 'published', validation: { pages: pages.length, version: nextVersion } }) }).catch(() => null);
+  if (!logged?.ok) console.error('Publish log not written for site ' + siteId + ' (status ' + (logged?.status ?? 'network error') + ').');
   return NextResponse.json({ ok: true, url: '/s/' + sites[0].slug, version: nextVersion, status: updated[0]?.status });
 }
