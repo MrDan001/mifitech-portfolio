@@ -5,12 +5,9 @@ import { themeVars } from '@/lib/published-site';
 import ProductStore from './ProductStore';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import Carousel from './Carousel';
-import { displayPrice, parseListing, stockOf } from '@/lib/published-format';
+import { KICKERS, displayPrice, parseListing, stockOf } from '@/lib/published-format';
 
 /** One renderer for every published page, so the home page and inner pages always look the same. */
-/** Section labels shown above headings. Plain content sections get none, so visitors never see internal names like "TEXT". */
-const KICKERS: Record<string, string> = { features: 'OUR PROMISE', services: 'SERVICES', menu: 'MENU', products: 'SHOP', properties: 'PROPERTIES', courses: 'COURSES', testimonials: 'TESTIMONIALS', faq: 'QUESTIONS', hours: 'OPENING HOURS', booking: 'BOOKING', gallery: 'GALLERY', team: 'OUR TEAM', agents: 'OUR AGENTS', projects: 'OUR WORK', contact: 'CONTACT' };
-
 export default function PublishedView({ data, blocks, isHome }: { data: any; blocks: any[]; isHome: boolean }) {
   const vars = themeVars(data.site.settings);
   const themed = !!vars;
