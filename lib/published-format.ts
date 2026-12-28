@@ -1,0 +1,39 @@
+/** Display helpers shared by published sites, so every page formats listings the same way. */
+
+
+/** "₦18500", "18500" and "N18,500" all become "₦18,500". Ranges, "From ₦5,000" and other text are left as typed. */
+export function displayPrice(value: unknown): string {
+  const text = typeof value === 'string' ? value.trim() : '';
+  if (!text) return '';
+  const match = text.match(/^(₦|NGN|N|\$|£|€)?\s*(\d[\d,]*)(\.\d+)?$/i);
+  if (!match) return text;
+  const symbol = !match[1] || /^(n|ngn)$/i.test(match[1]) ? '₦' : match[1];
+  const whole = Number(match[2].replace(/,/g, ''));
+  if (!Number.isFinite(whole)) return text;
+  return symbol + whole.toLocaleString('en-NG') + (match[3] || '');
+}
+
+export type Listing = { name: string; price: string; details: string };
+
+/**
+ * Listings are stored as "Name|Price|Details". Older drafts used "Name — ₦6500: Details",
+ * so we read that too instead of showing the whole line as one bold name.
+ */
+export function parseListing(item: unknown): Listing {
+  const raw = typeof item === 'string' ? item : '';
+  if (raw.includes('|')) {
+    const [name, price = '', ...rest] = raw.split('|');
+    return { name: name.trim(), price: price.trim(), details: rest.join('|').trim() };
+  }
+  const legacy = raw.match(/^(.+?)\s+[—–]\s+((?:₦|NGN|N)?\s*\d[\d,]*(?:\.\d+)?)(?::\s*([\s\S]*))?$/);
+  if (legacy) return { name: legacy[1].trim(), price: legacy[2].trim(), details: (legacy[3] || '').trim() };
+  return { name: raw.trim(), price: '', details: '' };
+}
+
+/** Stock counts can be null or missing for items the owner doesn't track. Only real numbers count. */
+export function stockOf(value: unknown): number | undefined {
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : undefined;
+}
+
+/** Lets long email addresses wrap after the @ instead of mid-word. */
+export const emailBreak = (email: string) => email.replace('@', '@\u200b');

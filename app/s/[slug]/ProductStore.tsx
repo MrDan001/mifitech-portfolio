@@ -1,5 +1,6 @@
 'use client';
 
+import { displayPrice } from '@/lib/published-format';
 import { useMemo, useState } from 'react';
 import styles from './storefront-cart.module.css';
 
@@ -51,20 +52,20 @@ export default function ProductStore({ siteSlug, siteName, products, bankName, a
   return <>
     <div className={styles.grid}>
       {products.map((product, index) => <article className={styles.card} key={product.name + index}>
-        {product.image ? <img className={styles.image} src={product.image} alt={product.name} loading="lazy" /> : <div className={styles.imageFallback} aria-label="Product photo coming soon">MORROW / OBJECTS</div>}
-        <div className={styles.cardBody}><h3>{product.name}</h3><strong>{product.price}</strong><p>{product.details}</p>
+        {product.image ? <img className={styles.image} src={product.image} alt={product.name} loading="lazy" /> : <div className={styles.imageFallback} aria-label="Product photo coming soon">Photo coming soon</div>}
+        <div className={styles.cardBody}><h3>{product.name}</h3><strong>{displayPrice(product.price)}</strong><p>{product.details}</p>
           {product.stock !== undefined && <small className={styles.stock}>{product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}</small>}
           <button type="button" className={styles.addButton} disabled={product.stock !== undefined && product.stock <= 0} onClick={() => add(product)}>{product.stock !== undefined && product.stock <= 0 ? 'Out of stock' : 'Add to cart'}</button>
         </div>
       </article>)}
     </div>
-    <button type="button" className={styles.cartButton} onClick={() => setOpen(true)}>Cart <span>{count}</span></button>
+    {count > 0 && <button type="button" className={styles.cartButton} onClick={() => setOpen(true)}>View cart <span>{count}</span><em>₦{total.toLocaleString('en-NG')}</em></button>}
     {open && <div className={styles.overlay} onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) setOpen(false); }}>
       <section className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="cart-title">
         <button type="button" className={styles.close} onClick={() => setOpen(false)} aria-label="Close cart">×</button>
         <p className={styles.eyebrow}>{siteName}</p><h2 id="cart-title">Your cart</h2>
         {!cart.length && !order && <p>Your cart is empty. Add a product to get started.</p>}
-        {cart.map(({ product, quantity }) => <div className={styles.line} key={product.name}><div><b>{product.name}</b><span>{product.price}</span></div><label>Qty<input aria-label={'Quantity for ' + product.name} type="number" min="0" max={product.stock ?? 99} value={quantity} onChange={(event) => setQuantity(product, Number(event.target.value))} /></label></div>)}
+        {cart.map(({ product, quantity }) => <div className={styles.line} key={product.name}><div><b>{product.name}</b><span>{displayPrice(product.price)}</span></div><label>Qty<input aria-label={'Quantity for ' + product.name} type="number" min="0" max={product.stock ?? 99} value={quantity} onChange={(event) => setQuantity(product, Number(event.target.value))} /></label></div>)}
         {cart.length > 0 && <p className={styles.total}>Subtotal <strong>₦{total.toLocaleString('en-NG')}</strong></p>}
         {order ? <p className={styles.success}>{message}<br />Order reference: {order}</p> : cart.length > 0 && <>
           {!bankName || !accountNumber ? <p className={styles.note}>The store has not configured bank transfer checkout yet. Contact the store to order.</p> : <><div className={styles.bank}><b>Transfer payment to</b><p>{bankName}</p><p>{accountName}</p><strong>{accountNumber}</strong>{instructions && <small>{instructions}</small>}</div>

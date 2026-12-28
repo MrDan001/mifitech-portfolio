@@ -469,3 +469,15 @@
 .editorSectionPanel>.ordersPanel{margin:0}
 .carouselEditor{display:grid;gap:12px;margin:16px 0}.carouselSlideEditor{display:grid;gap:10px;padding:14px;border:1px solid #e8dfd5;border-radius:10px;background:#fcfaf7}.carouselSlideEditor>label{display:grid;gap:6px;font-size:11px;font-weight:700}.carouselSlideEditor input,.carouselSlideEditor select,.carouselSlideEditor textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #e6dcd0;border-radius:7px;background:#fff;font:inherit}.carouselSlideEditor>button{justify-self:end;border:1px solid #e7d9cd;border-radius:7px;background:white;color:#a94327;padding:8px 12px;font-weight:750;cursor:pointer}
 @media(max-width:760px){.editorTabs{grid-template-columns:1fr;padding:12px}.editorTab,.editorTabActive{min-height:54px}.editorSectionPanel{padding:12px}.editorSectionPanel .paymentSettings label{grid-template-columns:minmax(0,1fr);gap:7px}}
+
+/* Stage 2: comfortable tap targets on touch screens */
+.dashboardSiteActions{display:flex;align-items:center;gap:4px}
+.dashboardSiteActions a,.dashboardSiteActions button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:700}
+.dashboardSectionHeading>button{min-height:40px;padding:0 4px}
+@media(max-width:760px){
+  .dashboardSiteActions a,.dashboardSiteActions button{min-height:44px;min-width:44px}
+  .dashboardStats small,.dashboardStats article span{font-size:12px}
+  .dashboardSearch{width:44px;height:44px}
+  .dashboardSearch input{width:44px;height:44px}
+  .passwordToggle{width:44px;height:44px}
+}

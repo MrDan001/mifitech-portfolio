@@ -163,3 +163,26 @@
 @media(prefers-reduced-motion:reduce){.customerHeader .headerCta,.footerAction{transition:none}}
 .carousel{position:relative;height:min(68vw,560px);min-height:300px;overflow:hidden;background:#ede8df}.carousel>img{width:100%;height:100%;object-fit:cover;display:block}.carouselCaption{position:absolute;left:8%;bottom:12%;max-width:min(650px,82%);padding:clamp(20px,4vw,44px);border-radius:16px;background:rgba(22,24,22,.66);color:white;backdrop-filter:blur(9px)}.carouselCaption h1{margin:0;font-size:clamp(30px,5vw,62px);line-height:1.04}.carouselCaption p{font-size:clamp(15px,2vw,20px);line-height:1.55}.carouselCaption a{display:inline-flex;margin-top:8px;padding:12px 18px;border-radius:9px;background:#e8a33d;color:#1d201b;font-weight:800;text-decoration:none}.carouselArrow{position:absolute;top:50%;left:16px;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);font-size:28px;cursor:pointer}.carouselNext{left:auto;right:16px}.carouselDots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px}.carouselDots button{width:10px;height:10px;border:0;border-radius:99px;background:#ffffff88;cursor:pointer}.carouselDots button[aria-current=true]{background:white;width:25px}@media(max-width:600px){.carousel{min-height:250px}.carouselCaption{left:5%;bottom:12%;max-width:90%;padding:18px}.carouselArrow{width:36px;height:36px}}
 .customerHeader .brandLockup,.customerHeader .headerNav>a:not(.headerCta){color:inherit!important}.customerHeader .headerNav>a:not(.headerCta):hover{color:inherit!important}
+
+/* Comfortable tap targets and calmer phone spacing */
+.customerHeader .headerNav>a:not(.headerCta){display:inline-flex;align-items:center;min-height:44px;padding:0}
+.customerHeader .headerCta{min-height:44px}
+.contactActions a{min-height:44px;padding:0 20px}
+.itemAction{display:inline-flex;align-items:center;min-height:44px}
+.customerFooter .footerNav a,.footerContact a{display:inline-flex;align-items:center;min-height:36px}
+.cta{min-height:48px;align-items:center}
+@media(max-width:640px){
+  .customerHeader .headerNav{flex-wrap:wrap;overflow:visible;gap:0 16px;padding:0}
+  .customerHeader .headerNav>a:not(.headerCta){font-size:14px}
+  .customerHeader .headerCta{margin:4px 0 2px}
+  .themed .section{padding:48px 20px}
+  .section h1{letter-spacing:-1px}
+  .lead{font-size:18px!important}
+  .section p{font-size:16px;line-height:1.7}
+  .heroBand .section{padding-top:44px;padding-bottom:48px}
+  .contactActions a{flex:1 1 130px}
+}
+.brandLockup{min-height:44px;display:inline-flex;align-items:center}
+.footerBottom a{display:inline-flex;align-items:center;min-height:36px}
+.customerHeader a.brandLockup{min-height:44px}
+.customerFooter a.footerBrand,a.footerBrand{min-height:44px;display:inline-flex;align-items:center}

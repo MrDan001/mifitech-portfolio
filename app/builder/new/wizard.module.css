@@ -350,3 +350,6 @@ textarea.input,textarea.inputBad{line-height:1.6;resize:vertical}
   .footerRight .primary,.footerRight .primaryOff,.footerRight .createBtn{min-width:0}
 }
 @media(prefers-reduced-motion:reduce){.stepItem{transition:none}}
+
+/* Stage 2: larger tap targets on phones */
+@media(max-width:760px){.toggle button{min-height:44px;padding:0 16px;font-size:13px}}

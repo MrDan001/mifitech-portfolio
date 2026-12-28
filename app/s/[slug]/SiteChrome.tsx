@@ -1,4 +1,5 @@
 import styles from './published.module.css';
+import { emailBreak } from '@/lib/published-format';
 
 type SitePage = { title?: string; slug?: string; is_homepage?: boolean };
 type SiteSection = { type?: string };
@@ -94,7 +95,7 @@ export function SiteFooter({ siteName, pages, sections = [], contact, chrome, sa
         <div className={styles.footerColumn}>
           <h2>Explore</h2>
           <nav className={styles.footerNav} aria-label="Footer navigation">
-            {[...pageLinks, ...sectionLinks].slice(0, 5).map((link, index) => <a key={index} href={safeHref(link.url)}>{link.label}</a>)}
+            {[...pageLinks, ...sectionLinks].filter((link, index, all) => all.findIndex((other) => other.label.toLowerCase() === link.label.toLowerCase()) === index).slice(0, 5).map((link, index) => <a key={index} href={safeHref(link.url)}>{link.label}</a>)}
             {footerLinks.map((link, index) => <a key={'custom-' + index} href={safeHref(link.url)}>{link.label}</a>)}
           </nav>
         </div>
@@ -102,7 +103,7 @@ export function SiteFooter({ siteName, pages, sections = [], contact, chrome, sa
           <h2>Get in touch</h2>
           <div className={styles.footerContact}>
             {contact.phone && <a href={phoneHref}>{contact.phone}</a>}
-            {contact.email && <a href={'mailto:' + contact.email}>{contact.email}</a>}
+            {contact.email && <a href={'mailto:' + contact.email}>{emailBreak(contact.email)}</a>}
             {contact.address && <span>{contact.address}</span>}
             {!contact.phone && !contact.email && whatsapp.length >= 10 && <a href={'https://wa.me/' + whatsapp} target="_blank" rel="noreferrer">Message us on WhatsApp</a>}
           </div>
