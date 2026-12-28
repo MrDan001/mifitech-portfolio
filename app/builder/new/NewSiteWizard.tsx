@@ -289,6 +289,7 @@ export default function NewSiteWizard() {
           )}
         </form>
         <Preview stepIndex={step} data={data} />
+        <button type="button" className={styles.previewJump} onClick={() => document.getElementById('wizard-preview')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>See your website preview ↓</button>
       </div>
     </main>
   );

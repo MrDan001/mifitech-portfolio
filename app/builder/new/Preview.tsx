@@ -51,7 +51,7 @@ export default function Preview({ stepIndex, data }: { stepIndex: number; data: 
   const slug = data.slug || 'yourname';
 
   return (
-    <aside className={styles.pv} aria-label="Live preview of your website">
+    <aside className={styles.pv} id="wizard-preview" aria-label="Live preview of your website">
       <div className={styles.pvHead}>
         <span className={styles.eyebrow}>LIVE PREVIEW</span>
         <div className={styles.toggle} role="group" aria-label="Preview device">

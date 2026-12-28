@@ -1,3 +1,4 @@
+import { displayPrice } from '@/lib/published-format';
 // Path: app/builder/new/wizard-config.ts
 export type StepId = 'basics' | 'category' | 'contact' | 'offerings' | 'look' | 'story' | 'review';
 
@@ -87,7 +88,10 @@ export function industryCopy(industry:string) { return INDUSTRY_COPY[industry] |
 export function formatPrice(price: string) {
   const p = price.trim();
   if (!p) return '';
-  return /^[\d][\d,.\s]*$/.test(p) ? '₦' + p : p;
+  if (!/^[\d][\d,.\s]*$/.test(p)) return p;
+  const compact = p.replace(/\s/g, '');
+  const grouped = displayPrice(compact);
+  return grouped.startsWith('₦') ? grouped : '₦' + p;
 }
 
 export const EMPTY_DATA: WizardData = {
