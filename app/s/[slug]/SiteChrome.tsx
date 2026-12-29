@@ -20,8 +20,8 @@ type ChromeSettings = {
   footerStyle?: string;
 };
 
-function listingLabel(types: Set<string>) {
-  return types.has('products') ? 'Shop' : types.has('menu') ? 'Menu' : types.has('properties') ? 'Properties' : types.has('courses') ? 'Courses' : 'Services';
+function listingLabel(types: Set<string>, industry?: string) {
+  return types.has('products') ? 'Shop' : types.has('menu') ? 'Menu' : types.has('properties') ? 'Properties' : types.has('courses') ? 'Courses' : industry === 'Beauty & Wellness' ? 'Treatments' : industry === 'Technology' ? 'Solutions' : 'Services';
 }
 function footerPrompt(types: Set<string>) {
   return types.has('products') ? 'Ready to order?' : types.has('menu') ? 'Hungry? Ask us' : types.has('properties') ? 'Looking for a place?' : types.has('courses') ? 'Ready to learn?' : types.has('booking') ? 'Ready to book?' : 'Have a question?';
@@ -39,12 +39,14 @@ function parseLinks(value: unknown) {
 
 export function SiteHeader({
   siteName,
+  industry,
   pages,
   sections,
   chrome,
   safeHref,
 }: {
   siteName: string;
+  industry?: string;
   pages: SitePage[];
   sections?: SiteSection[];
   chrome: ChromeSettings;
@@ -55,7 +57,7 @@ export function SiteHeader({
   const sectionByType: { label: string; url: string }[] = [];
   const sectionTypes = new Set((sections || []).map((section) => (section.type || '').toLowerCase()));
   if ((sectionTypes.has('text') || sectionTypes.has('about')) && !pageLinks.some((item) => /about/i.test(item.label))) sectionByType.push({ label: 'About', url: '#about' });
-  if (['services', 'menu', 'products', 'properties', 'courses'].some((type) => sectionTypes.has(type)) && !pageLinks.some((item) => /service|shop|menu/i.test(item.label))) sectionByType.push({ label: listingLabel(sectionTypes), url: '#services' });
+  if (['services', 'menu', 'products', 'properties', 'courses'].some((type) => sectionTypes.has(type)) && !pageLinks.some((item) => /service|shop|menu/i.test(item.label))) sectionByType.push({ label: listingLabel(sectionTypes, industry), url: '#services' });
   if (sectionTypes.has('contact') && !pageLinks.some((item) => /contact/i.test(item.label))) sectionByType.push({ label: 'Contact', url: '#contact' });
   const customLinks = parseLinks(chrome.headerLinks);
   const links = [...pageLinks, ...sectionByType, ...customLinks]
@@ -74,8 +76,9 @@ export function SiteHeader({
     </header>;
 }
 
-export function SiteFooter({ siteName, pages, sections = [], contact, chrome, safeHref }: {
+export function SiteFooter({ siteName, industry, pages, sections = [], contact, chrome, safeHref }: {
   siteName: string;
+  industry?: string;
   pages: SitePage[];
   sections?: SiteSection[];
   contact: ContactInfo;
@@ -87,7 +90,7 @@ export function SiteFooter({ siteName, pages, sections = [], contact, chrome, sa
   const sectionLinks: { label: string; url: string }[] = [];
   const sectionTypes = new Set(sections.map((section) => (section.type || '').toLowerCase()));
   if (sectionTypes.has('text') || sectionTypes.has('about')) sectionLinks.push({ label: 'About', url: '#about' });
-  if (['services', 'menu', 'products', 'properties', 'courses'].some((type) => sectionTypes.has(type))) sectionLinks.push({ label: listingLabel(sectionTypes), url: '#services' });
+  if (['services', 'menu', 'products', 'properties', 'courses'].some((type) => sectionTypes.has(type))) sectionLinks.push({ label: listingLabel(sectionTypes, industry), url: '#services' });
   if (sectionTypes.has('contact')) sectionLinks.push({ label: 'Contact', url: '#contact' });
   const footerLinks = parseLinks(chrome.footerLinks);
   const phoneHref = contact.phone ? 'tel:' + contact.phone.replace(/[^+0-9]/g, '') : '';

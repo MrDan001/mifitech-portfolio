@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import styles from './wizard.module.css';
-import { CATEGORIES, FONTS, PALETTES, STEPS, cleanSlug, filledServices, formatPrice, industryCopy } from './wizard-config';
+import { CATEGORIES, FONTS, PALETTES, STEPS, cleanSlug, filledServices, formatPrice, industryCopy, STORY_HINTS } from './wizard-config';
 import type { Errors, Service, StepId, WizardData } from './wizard-config';
 
 export type StepContext = {
@@ -182,7 +182,7 @@ function Offerings({ ctx }: { ctx: StepContext }) {
 
   return (
     <div className={styles.fields} style={{ gap: 12 }}>
-      {saved.length === 0 && <p className={styles.emptyBox}>No items yet. Add your first {copy.offeringSingular} below.</p>}
+      {saved.length === 0 && <p className={styles.emptyBox}>No {copy.offeringSingular}s added yet. Add your first one below.</p>}
       {saved.map((s, i) => (
         <div className={styles.itemCard} key={i + s.name}>
           <span className={styles.grip} aria-hidden="true">
@@ -211,8 +211,8 @@ function Offerings({ ctx }: { ctx: StepContext }) {
             <input id="f-draft-name" className={styles.input} value={draft.name} maxLength={80} placeholder={copy.itemPlaceholder} onChange={(e) => setDraft({ ...draft, name: e.target.value })} onKeyDown={enterToAdd} />
           </label>
           <label className={styles.field}>
-            <span>Price (₦)</span>
-            <input className={styles.input} value={draft.price} maxLength={30} placeholder="1,000" inputMode="numeric" onChange={(e) => setDraft({ ...draft, price: e.target.value })} onKeyDown={enterToAdd} />
+            <span>{copy.priceLabel} (₦)</span>
+            <input className={styles.input} value={draft.price} maxLength={30} placeholder={['Real Estate', 'Professional Services', 'Technology'].includes(data.industry) ? 'e.g. 35,000,000 or 850,000/year' : 'e.g. 1,000'} inputMode={['Real Estate', 'Professional Services', 'Technology'].includes(data.industry) ? 'text' : 'numeric'} onChange={(e) => setDraft({ ...draft, price: e.target.value })} onKeyDown={enterToAdd} />
           </label>
         </div>
         <label className={styles.imageUpload}>
@@ -421,13 +421,10 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
           </span>
           <div>
             <b>
-              Upload your logo <span>(optional)</span>
+              Your logo <span>(optional)</span>
             </b>
-            <p>Logo upload is coming soon. For now we’ll use your business name as a text logo.</p>
+            <p>You can upload your logo in the editor after your site is created. Until then we’ll show your business name as a text logo.</p>
           </div>
-          <button type="button" className={styles.ghost} disabled>
-            Browse files
-          </button>
         </div>
       </div>
     );
@@ -437,7 +434,7 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
     const about = data.about.trim().length;
     return (
       <div className={styles.fields}>
-        <TextInput ctx={ctx} k="tagline" label="Your tagline" placeholder="e.g. Freshly baked, every morning." maxLength={60} />
+        <TextInput ctx={ctx} k="tagline" label="Your tagline" placeholder={(STORY_HINTS[data.industry] || STORY_HINTS['General Business']).tagline} maxLength={60} />
         <p className={styles.counter}>{data.tagline.trim().length} of 60 characters. A short line that becomes your homepage headline.</p>
         <Field id="f-about" label="About your business" error={errors.about}>
           <textarea
@@ -449,6 +446,7 @@ export function StepBody({ id, ctx }: { id: StepId; ctx: StepContext }) {
             aria-invalid={!!errors.about}
             aria-describedby={errors.about ? 'f-about-error' : undefined}
             onChange={(e) => ctx.set('about', e.target.value)}
+            placeholder={(STORY_HINTS[data.industry] || STORY_HINTS['General Business']).about}
             onBlur={() => ctx.touch('about')}
           />
         </Field>

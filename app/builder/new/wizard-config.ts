@@ -82,6 +82,16 @@ export const INDUSTRY_COPY: Record<string, { offeringLabel:string; offeringSingu
   Education: { offeringLabel:'Courses and programmes', offeringSingular:'course', itemPlaceholder:'e.g. WAEC mathematics tutoring', priceLabel:'Course fee', descriptionLabel:'Who it is for and what is covered', navLabel:'Courses', previewHeadline:'Learn with a clear plan', previewIntro:'Explore courses and contact the school to ask about enrolment.', draftSectionTitle:'Courses and programmes' },
   Technology: { offeringLabel:'Solutions and services', offeringSingular:'solution', itemPlaceholder:'e.g. Managed IT support', priceLabel:'Price or starting rate', descriptionLabel:'What the solution covers', navLabel:'Solutions', previewHeadline:'Technology that moves work forward', previewIntro:'See how this team can help your business work better.', draftSectionTitle:'Solutions and services' },
 };
+export const STORY_HINTS: Record<string, { tagline: string; about: string }> = {
+  'General Business': { tagline: 'e.g. Reliable help, done properly.', about: 'e.g. We are a small team in Port Harcourt helping local businesses with…' },
+  'Retail & Ecommerce': { tagline: 'e.g. Handmade bags for everyday life.', about: 'e.g. We design and sell…. Every item is checked before it ships and we deliver across Nigeria.' },
+  'Professional Services': { tagline: 'e.g. Clear advice for growing businesses.', about: 'e.g. We help small businesses with… Our team has X years of experience in…' },
+  'Food & Hospitality': { tagline: 'e.g. Freshly cooked, every single day.', about: 'e.g. We cook… using fresh ingredients. Visit us, order for delivery or book us for events.' },
+  'Beauty & Wellness': { tagline: 'e.g. Look good, feel even better.', about: 'e.g. Our studio offers… in a calm, clean space. Book ahead to get your preferred time.' },
+  'Real Estate': { tagline: 'e.g. Find your next home with confidence.', about: 'e.g. We list and manage homes and land in… Every property is inspected before we advertise it.' },
+  Education: { tagline: 'e.g. Learning that gets results.', about: 'e.g. We teach… to students aged… Classes run on weekdays and weekends, in person and online.' },
+  Technology: { tagline: 'e.g. Technology that keeps you moving.', about: 'e.g. We build and support… for businesses in… Our team handles setup, training and ongoing support.' },
+};
 export function industryCopy(industry:string) { return INDUSTRY_COPY[industry] || INDUSTRY_COPY['General Business']; }
 
 /** "25,000" becomes "₦25,000"; anything else the user typed is shown as written. */

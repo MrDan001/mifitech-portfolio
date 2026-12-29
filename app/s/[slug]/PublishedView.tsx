@@ -37,7 +37,7 @@ export default function PublishedView({ data, blocks, isHome }: { data: any; blo
 
   return (
     <main className={[styles.site, themed ? styles.themed : '', fontClasses].join(' ').trim()} style={vars as CSSProperties}>
-      <SiteHeader siteName={data.site.name} pages={data.snapshot.pages || []} sections={isHome ? blocks : undefined} chrome={chrome} safeHref={safeHref} />
+      <SiteHeader siteName={data.site.name} industry={data.site.industry} pages={data.snapshot.pages || []} sections={isHome ? blocks : undefined} chrome={chrome} safeHref={safeHref} />
       {blocks.filter((block: any) => block.type === 'carousel').slice(0, 1).map((block: any) => <Carousel key="site-carousel" slides={Array.isArray(block.slides) ? block.slides : []} safeHref={safeHref} />)}
       {blocks.filter((block: any) => block.type !== 'carousel').map((block: any, index: number) => {
         const isHero = themed && block.type === 'hero';
@@ -84,7 +84,7 @@ export default function PublishedView({ data, blocks, isHome }: { data: any; blo
           section
         );
       })}
-      <SiteFooter siteName={data.site.name} pages={data.snapshot.pages || []} sections={blocks} contact={contact} chrome={chrome} safeHref={safeHref} />
+      <SiteFooter siteName={data.site.name} industry={data.site.industry} pages={data.snapshot.pages || []} sections={blocks} contact={contact} chrome={chrome} safeHref={safeHref} />
     </main>
   );
 }

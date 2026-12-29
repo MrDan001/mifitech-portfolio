@@ -102,7 +102,7 @@ export default function NewSiteWizard() {
 
   const requiredKeys = REQUIRED[STEPS[step].id];
   const requiredDone = requiredKeys.filter((k) => !allErrors[k]).length;
-  const problemLabels = Object.keys(allErrors).map((k) => FIELD_LABELS[k] || k);
+  const problemLabels = Object.keys(allErrors).map((k) => (k === 'services' ? 'At least one ' + industryCopy(data.industry).offeringSingular : FIELD_LABELS[k] || k));
 
   const ctx: StepContext = {
     data,
