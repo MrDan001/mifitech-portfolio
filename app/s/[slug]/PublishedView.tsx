@@ -30,7 +30,7 @@ export default function PublishedView({ data, blocks, isHome }: { data: any; blo
         <span className={styles.itemName}>{l.name}</span>
         {price && <strong className={styles.itemPrice}>{price}</strong>}
         {l.details && <p className={styles.itemDescription}>{l.details}</p>}
-        {askable && <a className={styles.itemAction} href={'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Hello, I am interested in: ' + l.name + (price ? ' (' + price + ')' : ''))} target="_blank" rel="noreferrer">{block.type === 'menu' ? 'Order on WhatsApp' : block.type === 'properties' ? 'Enquire on WhatsApp' : 'Ask about this'}</a>}
+        {askable && <a className={styles.itemAction} href={'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent('Hello, I am interested in: ' + l.name + (price ? ' (' + price + ')' : ''))} target="_blank" rel="noreferrer">{block.type === 'menu' ? 'Order on WhatsApp' : block.type === 'properties' ? 'Enquire on WhatsApp' : data.site.industry === 'Beauty & Wellness' ? 'Book on WhatsApp' : block.type === 'courses' ? 'Ask about this course' : 'Ask about this'}</a>}
       </article>
     );
   };

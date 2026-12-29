@@ -48,7 +48,7 @@ export function buildDraft(d: WizardData): SiteDraft {
   const content: DraftBlock[] = [
     { type:'hero', title:d.tagline.trim(), subtitle:clip(intro,145), button:ctaFor(industry), buttonUrl:'#services', layout:'split', alignment:'left' },
     { type:'features', title:plan.proof, subtitle:'A closer look at what makes working with ' + d.name + ' feel different.', items:plan.values, layout:'cards' },
-    { type:plan.type, title:plan.title, subtitle:plan.process, items, images:records.map((item) => item.image), stockCounts:records.map(() => 12), lowStockThresholds:records.map(() => 3), layout:'cards' },
+    { type:plan.type, title:plan.title, subtitle:plan.process, items, images:records.map((item) => item.image), layout:'cards' },
     { type:'text', title:'A little about ' + d.name, body:intro, layout:'split', alignment:'left' },
   ];
   if (industry === 'Beauty & Wellness') content.push({ type:'booking', title:'Make time for your visit', subtitle:'Tell us what you are interested in and when you would like to come in. We will confirm a time with you.', button:'Request an appointment', layout:'banner' });
