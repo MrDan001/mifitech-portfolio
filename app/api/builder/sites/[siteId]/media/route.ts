@@ -63,6 +63,16 @@ export async function POST(request: Request, context: { params: Promise<{ siteId
   if (!ALLOWED.has(file.type)) return NextResponse.json({ error: 'Use a JPG, PNG, WebP, GIF, AVIF image.' }, { status: 415 });
   if (file.size < 1 || file.size > MAX_BYTES) return NextResponse.json({ error: 'Images must be smaller than 10 MB.' }, { status: 413 });
 
+  // Don't trust the browser's claim about the file type: check the file's own first bytes.
+  const head = new Uint8Array(await file.slice(0, 16).arrayBuffer());
+  const at = (offset: number, text: string) => [...text].every((ch, i) => head[offset + i] === ch.charCodeAt(0));
+  const sniffed = head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff ? 'image/jpeg'
+    : head[0] === 0x89 && at(1, 'PNG') ? 'image/png'
+    : at(0, 'RIFF') && at(8, 'WEBP') ? 'image/webp'
+    : at(0, 'GIF8') ? 'image/gif'
+    : at(4, 'ftyp') && (at(8, 'avif') || at(8, 'avis')) ? 'image/avif' : '';
+  if (sniffed !== file.type) return NextResponse.json({ error: 'That file is not a valid image. Try a different one.' }, { status: 415 });
+
   const ext = ({ 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif' } as Record<string, string>)[file.type];
   const path = user.id + '/' + siteId + '/' + crypto.randomUUID() + '.' + ext;
   const { url } = authConfig();
@@ -103,7 +113,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ site
   const siteRows = await siteResponse.json().catch(() => []);
   if (!pagesResponse.ok || !siteResponse.ok) return NextResponse.json({ error: 'Could not verify whether this image is still in use.' }, { status: 502 });
   const targetUrl = publicUrl(path);
-  const usedOnPage = Array.isArray(pageRows) && pageRows.some((row: any) => Array.isArray(row.content_json) && row.content_json.some((block: any) => block && (block.image === targetUrl || (Array.isArray(block.images) && block.images.includes(targetUrl)))));
+  const usedOnPage = Array.isArray(pageRows) && pageRows.some((row: any) => Array.isArray(row.content_json) && row.content_json.some((block: any) => block && (block.image === targetUrl || (Array.isArray(block.images) && block.images.includes(targetUrl)) || (Array.isArray(block.slides) && block.slides.some((slide: any) => slide && slide.image === targetUrl)))));
   const logoUrl = siteRows?.[0]?.settings?.siteChrome?.headerLogoUrl;
   if (usedOnPage || logoUrl === targetUrl) return NextResponse.json({ error: 'This image is still used on a page or as your website logo. Replace it before deleting.' }, { status: 409 });
 

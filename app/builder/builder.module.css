@@ -533,3 +533,11 @@
 .saveStatusDirty{color:#b45a1c}
 .saveStatus::before,.saveStatusDirty::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:7px}
 @media(max-width:760px){.saveStatus,.saveStatusDirty{order:3;grid-column:1/-1}}
+
+/* Upload right where the photo is needed */
+.uploadRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.inlineUpload{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px dashed #c9b9a4;border-radius:10px;background:#fffdf9;color:#8a3b12;font-size:13px;font-weight:700;cursor:pointer;width:auto!important}
+.inlineUpload:hover{background:#fbf3ea}
+.inlineUpload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.inlineUploadClear{min-height:44px;padding:0 12px;border:0;background:transparent;color:#a3472a;font-size:13px;font-weight:700;cursor:pointer}
+.thumb{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid #e6dcd0;background:#fff}
