@@ -20,6 +20,15 @@ type ChromeSettings = {
   footerStyle?: string;
 };
 
+function listingLabel(types: Set<string>) {
+  return types.has('products') ? 'Shop' : types.has('menu') ? 'Menu' : types.has('properties') ? 'Properties' : types.has('courses') ? 'Courses' : 'Services';
+}
+function footerPrompt(types: Set<string>) {
+  return types.has('products') ? 'Ready to order?' : types.has('menu') ? 'Hungry? Ask us' : types.has('properties') ? 'Looking for a place?' : types.has('courses') ? 'Ready to learn?' : types.has('booking') ? 'Ready to book?' : 'Have a question?';
+}
+function headerPrompt(types: Set<string>) {
+  return types.has('products') ? 'Shop now' : types.has('menu') ? 'Order now' : types.has('properties') ? 'View properties' : types.has('courses') ? 'See courses' : types.has('booking') ? 'Book now' : 'Contact us';
+}
 function parseLinks(value: unknown) {
   if (typeof value !== 'string') return [];
   return value.split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
@@ -46,7 +55,7 @@ export function SiteHeader({
   const sectionByType: { label: string; url: string }[] = [];
   const sectionTypes = new Set((sections || []).map((section) => (section.type || '').toLowerCase()));
   if ((sectionTypes.has('text') || sectionTypes.has('about')) && !pageLinks.some((item) => /about/i.test(item.label))) sectionByType.push({ label: 'About', url: '#about' });
-  if (['services', 'menu', 'products', 'properties', 'courses'].some((type) => sectionTypes.has(type)) && !pageLinks.some((item) => /service|shop|menu/i.test(item.label))) sectionByType.push({ label: sectionTypes.has('products') ? 'Shop' : sectionTypes.has('menu') ? 'Menu' : 'Services', url: '#services' });
+  if (['services', 'menu', 'products', 'properties', 'courses'].some((type) => sectionTypes.has(type)) && !pageLinks.some((item) => /service|shop|menu/i.test(item.label))) sectionByType.push({ label: listingLabel(sectionTypes), url: '#services' });
   if (sectionTypes.has('contact') && !pageLinks.some((item) => /contact/i.test(item.label))) sectionByType.push({ label: 'Contact', url: '#contact' });
   const customLinks = parseLinks(chrome.headerLinks);
   const links = [...pageLinks, ...sectionByType, ...customLinks]
@@ -60,7 +69,7 @@ export function SiteHeader({
       </a>
       <nav className={styles.headerNav} aria-label="Main navigation">
         {links.map((link, index) => <a key={index} href={safeHref(link.url)}>{link.label}</a>)}
-        <a className={styles.headerCta} href={safeHref(chrome.headerCtaUrl || '#contact')}>{chrome.headerCta?.trim() || 'Let’s talk'}<span aria-hidden="true">↗</span></a>
+        <a className={styles.headerCta} href={safeHref(chrome.headerCtaUrl || '#contact')}>{chrome.headerCta?.trim() || headerPrompt(new Set((sections || []).map((section) => (section.type || '').toLowerCase())))}<span aria-hidden="true">↗</span></a>
       </nav>
     </header>;
 }
@@ -78,7 +87,7 @@ export function SiteFooter({ siteName, pages, sections = [], contact, chrome, sa
   const sectionLinks: { label: string; url: string }[] = [];
   const sectionTypes = new Set(sections.map((section) => (section.type || '').toLowerCase()));
   if (sectionTypes.has('text') || sectionTypes.has('about')) sectionLinks.push({ label: 'About', url: '#about' });
-  if (['services', 'menu', 'products', 'properties', 'courses'].some((type) => sectionTypes.has(type))) sectionLinks.push({ label: sectionTypes.has('products') ? 'Shop' : sectionTypes.has('menu') ? 'Menu' : 'Services', url: '#services' });
+  if (['services', 'menu', 'products', 'properties', 'courses'].some((type) => sectionTypes.has(type))) sectionLinks.push({ label: listingLabel(sectionTypes), url: '#services' });
   if (sectionTypes.has('contact')) sectionLinks.push({ label: 'Contact', url: '#contact' });
   const footerLinks = parseLinks(chrome.footerLinks);
   const phoneHref = contact.phone ? 'tel:' + contact.phone.replace(/[^+0-9]/g, '') : '';
@@ -108,7 +117,7 @@ export function SiteFooter({ siteName, pages, sections = [], contact, chrome, sa
             {!contact.phone && !contact.email && whatsapp.length >= 10 && <a href={'https://wa.me/' + whatsapp} target="_blank" rel="noreferrer">Message us on WhatsApp</a>}
           </div>
         </div>
-        <a className={styles.footerAction} href={safeHref(chrome.headerCtaUrl || '#contact')}><span>Have a project in mind?</span><strong>{chrome.headerCta?.trim() || 'Get in touch'} <span aria-hidden="true">↗</span></strong></a>
+        <a className={styles.footerAction} href={safeHref(chrome.headerCtaUrl || '#contact')}><span>{footerPrompt(new Set(sections.map((section) => (section.type || '').toLowerCase())))}</span><strong>{chrome.headerCta?.trim() || 'Get in touch'} <span aria-hidden="true">↗</span></strong></a>
       </div>
       <div className={styles.footerBottom}><span>© {new Date().getFullYear()} {brand}. All rights reserved.</span><a href={safeHref('/')}>{siteName}</a></div>
     </footer>;

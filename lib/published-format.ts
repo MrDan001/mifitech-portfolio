@@ -5,12 +5,12 @@
 export function displayPrice(value: unknown): string {
   const text = typeof value === 'string' ? value.trim() : '';
   if (!text) return '';
-  const match = text.match(/^(₦|NGN|N|\$|£|€)?\s*(\d[\d,]*)(\.\d+)?$/i);
+  const match = text.match(/^((?:from|starting at|starts at)\s+)?(₦|NGN|N|\$|£|€)?\s*(\d[\d,]*)(\.\d+)?(\s*\/\s*[a-z ]{2,12})?$/i);
   if (!match) return text;
-  const symbol = !match[1] || /^(n|ngn)$/i.test(match[1]) ? '₦' : match[1];
-  const whole = Number(match[2].replace(/,/g, ''));
+  const symbol = !match[2] || /^(n|ngn)$/i.test(match[2]) ? '₦' : match[2];
+  const whole = Number(match[3].replace(/,/g, ''));
   if (!Number.isFinite(whole)) return text;
-  return symbol + whole.toLocaleString('en-NG') + (match[3] || '');
+  return (match[1] || '') + symbol + whole.toLocaleString('en-NG') + (match[4] || '') + (match[5] ? '/' + match[5].replace(/^\s*\/\s*/, '').trim() : '');
 }
 
 export type Listing = { name: string; price: string; details: string };
