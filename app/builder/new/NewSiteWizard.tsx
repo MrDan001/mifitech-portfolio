@@ -192,7 +192,7 @@ export default function NewSiteWizard() {
   const current = STEPS[step];
   const copy = industryCopy(data.industry);
   const stepTitle = current.id === 'offerings' ? 'Add your ' + copy.offeringLabel.toLowerCase() : current.title;
-  const stepSubtitle = current.id === 'offerings' ? 'Add your ' + copy.offeringLabel.toLowerCase() + ' so the first draft shows the right information to customers. You can add more in the editor.' : current.subtitle;
+  const stepSubtitle = current.id === 'offerings' ? 'Add your ' + copy.offeringLabel.toLowerCase() + '. This step is optional. You can skip it and add them later in the editor.' : current.subtitle;
   const isReview = step === LAST;
 
   return (
@@ -278,7 +278,7 @@ export default function NewSiteWizard() {
                 </span>
               )}
               <button type="submit" className={complete ? (isReview ? styles.createBtn : styles.primary) : styles.primaryOff} aria-disabled={!complete || busy}>
-                {isReview ? (busy ? 'Creating…' : 'Create my website') : 'Continue →'}
+                {isReview ? (busy ? 'Creating…' : 'Create my website') : current.id === 'offerings' && filledServices(data.services).length === 0 ? 'Skip for now →' : 'Continue →'}
               </button>
             </div>
           </div>

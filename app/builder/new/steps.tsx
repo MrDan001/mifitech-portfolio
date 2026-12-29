@@ -182,7 +182,8 @@ function Offerings({ ctx }: { ctx: StepContext }) {
 
   return (
     <div className={styles.fields} style={{ gap: 12 }}>
-      {saved.length === 0 && <p className={styles.emptyBox}>No {copy.offeringSingular}s added yet. Add your first one below.</p>}
+      {saved.length === 0 && <p className={styles.emptyBox}>No {copy.offeringSingular}s added yet. This is optional. Add one below, or skip for now.</p>}
+      {draft.name.trim().length > 0 && <p className={styles.emptyBox} role="status">Press “+ Add {copy.offeringSingular}” to save it before you continue.</p>}
       {saved.map((s, i) => (
         <div className={styles.itemCard} key={i + s.name}>
           <span className={styles.grip} aria-hidden="true">

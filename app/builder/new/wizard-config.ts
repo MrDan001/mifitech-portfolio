@@ -27,7 +27,7 @@ export const STEPS: { id: StepId; label: string; title: string; subtitle: string
   { id: 'basics', label: 'Basics', title: 'Let’s name your business', subtitle: 'This is how customers will find you. You can change the text later, so pick something you like now.' },
   { id: 'category', label: 'Category', title: 'What kind of business is it?', subtitle: 'We use this to suggest the right sections, wording and layout for your first draft. Pick the closest match.' },
   { id: 'contact', label: 'Contact', title: 'How can customers reach you?', subtitle: 'These details appear on your website so people can call, message or visit you.' },
-  { id: 'offerings', label: 'Offerings', title: 'What do you offer?', subtitle: 'List your products or services. Add at least one to continue. You can add photos and more items later.' },
+  { id: 'offerings', label: 'Offerings', title: 'What do you offer?', subtitle: 'List your products or services. This step is optional: skip it and add them later in the editor.' },
   { id: 'look', label: 'Look & feel', title: 'Choose your look and feel', subtitle: 'Pick a palette and a font style for your website.' },
   { id: 'story', label: 'Story', title: 'Tell your story', subtitle: 'A few words that make customers trust you. Your tagline becomes your homepage headline.' },
   { id: 'review', label: 'Review', title: 'Review and create your website', subtitle: 'Check your details, then we’ll build your first draft. You can change anything later in the editor.' },
@@ -126,7 +126,7 @@ export const REQUIRED: Record<StepId, string[]> = {
   basics: ['name', 'slug', 'city'],
   category: ['industry'],
   contact: ['phone', 'email', 'address'],
-  offerings: ['services'],
+  offerings: [],
   look: ['paletteId', 'fontId'],
   story: ['tagline', 'about'],
   review: [],
@@ -183,7 +183,6 @@ export function validateStep(id: StepId, d: WizardData): Errors {
     if (d.address.trim().length < 5) e.address = 'Enter your business address or area.';
   }
   if (id === 'offerings') {
-    if (filledServices(d.services).length < 1) e.services = 'Add at least one product or service with a name.';
   }
   if (id === 'look') {
     if (!PALETTES.some((p) => p.id === d.paletteId)) e.paletteId = 'Pick a brand palette.';
