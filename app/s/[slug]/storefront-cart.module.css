@@ -5,3 +5,9 @@
 .cartButton em{font-style:normal;font-weight:800;margin-left:4px;padding-left:12px;border-left:1px solid color-mix(in srgb,currentColor 28%,transparent)}
 .addButton,.checkout{min-height:46px}
 @media(max-width:600px){.cartButton{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));justify-content:center;border-radius:12px}}
+
+/* Stage 5: checkout tap targets and no-zoom inputs on phones */
+.close{width:44px;height:44px;top:4px;right:8px;display:flex;align-items:center;justify-content:center;line-height:1}
+.line input{min-height:44px;box-sizing:border-box;font-size:16px}
+.form input,.form textarea,.form select{box-sizing:border-box;max-width:100%;min-height:44px;font-size:16px}
+.form button{min-height:48px}

@@ -541,3 +541,18 @@
 .inlineUpload input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .inlineUploadClear{min-height:44px;padding:0 12px;border:0;background:transparent;color:#a3472a;font-size:13px;font-weight:700;cursor:pointer}
 .thumb{width:56px;height:56px;object-fit:cover;border-radius:10px;border:1px solid #e6dcd0;background:#fff}
+
+/* Stage 5: store/branding tabs on phones */
+.editorSectionPanel>p{font-size:14px;line-height:1.55;color:#4d4944;margin:6px 0 14px}
+.editorSectionPanel .paymentSettings input,.editorSectionPanel .paymentSettings textarea{box-sizing:border-box;max-width:100%}
+@media(max-width:760px){
+ .editorSectionPanel{box-sizing:border-box;min-width:0}
+ .editorSectionPanel .paymentSettings{padding:12px;box-sizing:border-box;max-width:100%}
+ .editorSectionPanel .paymentSettings input,.editorSectionPanel .paymentSettings textarea{min-height:44px;font-size:16px}
+ .editorSectionPanel .paymentSettings textarea{min-height:96px}
+ .editorSectionPanel button{min-height:44px}
+ .ordersPanel{padding:14px}
+ .orderRow{flex-direction:column;gap:10px}
+ .orderRow a,.orderRow button{min-height:44px;display:inline-flex;align-items:center}
+}
+@media(max-width:760px){.brandingToggle{min-height:44px}.brandingPanel{box-sizing:border-box;max-width:100%}}
