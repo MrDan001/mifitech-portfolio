@@ -11,3 +11,4 @@
 .line input{min-height:44px;box-sizing:border-box;font-size:16px}
 .form input,.form textarea,.form select{box-sizing:border-box;max-width:100%;min-height:44px;font-size:16px}
 .form button{min-height:48px}
+.line>div{text-align:left;min-width:0}.line>div>span{display:block}

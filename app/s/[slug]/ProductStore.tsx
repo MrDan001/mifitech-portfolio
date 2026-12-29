@@ -5,7 +5,7 @@ import { useMemo, useState } from 'react';
 import styles from './storefront-cart.module.css';
 
 type Product = { name: string; price: string; details: string; image?: string; stock?: number };
-type Props = { siteSlug: string; siteName: string; products: Product[]; bankName: string; accountName: string; accountNumber: string; instructions: string };
+type Props = { food?: boolean; siteSlug: string; siteName: string; products: Product[]; bankName: string; accountName: string; accountNumber: string; instructions: string };
 type CartLine = { product: Product; quantity: number };
 
 function amount(value: string) {
@@ -13,7 +13,8 @@ function amount(value: string) {
   return normalized ? Number(normalized[0]) : 0;
 }
 
-export default function ProductStore({ siteSlug, siteName, products, bankName, accountName, accountNumber, instructions }: Props) {
+export default function ProductStore({ food, siteSlug, siteName, products, bankName, accountName, accountNumber, instructions }: Props) {
+  const w = food ? { add: 'Add to order', view: 'View order', title: 'Your order', empty: 'Your order is empty. Add an item to get started.' } : { add: 'Add to cart', view: 'View cart', title: 'Your cart', empty: 'Your cart is empty. Add a product to get started.' };
   const [cart, setCart] = useState<CartLine[]>([]);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -55,16 +56,16 @@ export default function ProductStore({ siteSlug, siteName, products, bankName, a
         {product.image ? <img className={styles.image} src={product.image} alt={product.name} loading="lazy" /> : <div className={styles.imageFallback} aria-label="Product photo coming soon">Photo coming soon</div>}
         <div className={styles.cardBody}><h3>{product.name}</h3><strong>{displayPrice(product.price)}</strong><p>{product.details}</p>
           {product.stock !== undefined && <small className={styles.stock}>{product.stock > 0 ? `${product.stock} in stock` : 'Out of stock'}</small>}
-          <button type="button" className={styles.addButton} disabled={product.stock !== undefined && product.stock <= 0} onClick={() => add(product)}>{product.stock !== undefined && product.stock <= 0 ? 'Out of stock' : 'Add to cart'}</button>
+          <button type="button" className={styles.addButton} disabled={product.stock !== undefined && product.stock <= 0} onClick={() => add(product)}>{product.stock !== undefined && product.stock <= 0 ? 'Out of stock' : w.add}</button>
         </div>
       </article>)}
     </div>
-    {count > 0 && <button type="button" className={styles.cartButton} onClick={() => setOpen(true)}>View cart <span>{count}</span><em>₦{total.toLocaleString('en-NG')}</em></button>}
+    {count > 0 && <button type="button" className={styles.cartButton} onClick={() => setOpen(true)}>{w.view} <span>{count}</span><em>₦{total.toLocaleString('en-NG')}</em></button>}
     {open && <div className={styles.overlay} onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) setOpen(false); }}>
       <section className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="cart-title">
-        <button type="button" className={styles.close} onClick={() => setOpen(false)} aria-label="Close cart">×</button>
-        <p className={styles.eyebrow}>{siteName}</p><h2 id="cart-title">Your cart</h2>
-        {!cart.length && !order && <p>Your cart is empty. Add a product to get started.</p>}
+        <button type="button" className={styles.close} onClick={() => setOpen(false)} aria-label={food ? "Close order" : "Close cart"}>×</button>
+        <p className={styles.eyebrow}>{siteName}</p><h2 id="cart-title">{w.title}</h2>
+        {!cart.length && !order && <p>{w.empty}</p>}
         {cart.map(({ product, quantity }) => <div className={styles.line} key={product.name}><div><b>{product.name}</b><span>{displayPrice(product.price)}</span></div><label>Qty<input aria-label={'Quantity for ' + product.name} type="number" min="0" max={product.stock ?? 99} value={quantity} onChange={(event) => setQuantity(product, Number(event.target.value))} /></label></div>)}
         {cart.length > 0 && <p className={styles.total}>Subtotal <strong>₦{total.toLocaleString('en-NG')}</strong></p>}
         {order ? <p className={styles.success}>{message}<br />Order reference: {order}</p> : cart.length > 0 && <>
