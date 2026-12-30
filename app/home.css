@@ -44,7 +44,7 @@
 .mh h1{font-size:clamp(44px,7vw,84px);font-weight:800}
 .mh .mh-lead{font-size:19px;max-width:46ch;margin:24px 0 32px;color:#d5d2d0}
 .mh .mh-cta{display:flex;flex-wrap:wrap;gap:12px}
-.mh .mh-picker p{font-size:14px;color:#ada8a2;margin-bottom:10px}
+.mh .mh-picker p{font-size:14px;color:#6f6a64;margin-bottom:10px}
 .mh .mh-tabs{display:flex;flex-wrap:wrap;gap:8px}
 .mh .mh-tabs button{font:500 15px var(--body);padding:9px 16px;border-radius:99px;border:1px solid #ffffff30;background:transparent;color:#fff;cursor:pointer}
 .mh .mh-tabs button[aria-selected=true]{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}
@@ -470,3 +470,8 @@
   .mh .mh-builder-bar-inner span { font-size:12px; line-height:1.5; }
   .mh .mh-builder-bar-button { width:100%; min-height:52px; font-size:16px; }
 }
+
+/* Headings on dark panels were inheriting the dark site ink and vanished */
+.mh .mh-contact h2,.mh .mh-contact h3,.mh .mh-proj-main h3,.mh .mh-dark>.mh-wrap>h2{color:#fffefa}
+/* Anchor links land below the fixed header */
+html{scroll-padding-top:96px}
