@@ -156,7 +156,7 @@ export default function DashboardExperience() {
         </nav>
         <div className={styles.sidebarBottom}>
           <Link href="/#contact" className={styles.sidebarHelp}><b>Need a hand?</b><small>Get help with your website</small></Link>
-          <button className={styles.dashboardNavButton} onClick={() => selectSection('settings')}>Account settings</button>
+          <Link href="/builder/billing" className={styles.dashboardNavButton}>Billing</Link><button className={styles.dashboardNavButton} onClick={() => selectSection('settings')}>Account settings</button>
           <button className={styles.dashboardNavButton} onClick={logout}>Sign out</button>
           <div className={styles.sidebarBrandNote}>Made for growing businesses.<br /><b>Powered by MifiTech.</b></div>
         </div>

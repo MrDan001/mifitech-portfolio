@@ -1,0 +1,17 @@
+.status{display:grid;gap:4px;padding:16px;border:1px solid #e4e0d6;border-radius:14px;background:#fff;margin:8px 0}
+.status span{color:#5b5750}
+.perks{color:#5b5750;margin:10px 0 0}
+.h2{font-size:18px;margin:26px 0 10px}
+.periods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.period,.periodOn{display:grid;gap:4px;text-align:left;padding:14px;min-height:92px;border-radius:14px;border:1.5px solid #d8d3c6;background:#fff;color:#20251e;font:inherit;cursor:pointer}
+.periodOn{border-color:#20251e;box-shadow:0 0 0 2px #20251e inset}
+.period span,.periodOn span{font-size:18px;font-weight:700}
+.period small,.periodOn small{color:#2f7a3d;font-weight:700}
+.pay{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:16px;border:0;border-radius:12px;background:#20251e;color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.pay:disabled{opacity:.6;cursor:wait}
+.note{color:#5b5750;margin:12px 0 0}
+.contact{margin-top:18px;padding:16px;border:1px dashed #b9b3a3;border-radius:14px}
+.contact p{margin:6px 0 0;color:#5b5750}
+.history{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.history li{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #e4e0d6;border-radius:12px;background:#fff}
+@media(max-width:520px){.periods{grid-template-columns:1fr}.period,.periodOn{min-height:0}}
