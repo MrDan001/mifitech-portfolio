@@ -1,0 +1,7 @@
+'use client';
+import styles from './builder.module.css';
+
+/** The owner's list of visitor enquiries. */
+export default function EnquiriesPanel({ enquiries, enquiryError, loadEnquiries }: { enquiries: any[] | null; enquiryError: string; loadEnquiries: () => void }) {
+  return <section className={styles.brandingPanel}><div><span className={styles.blockType}>VISITOR MESSAGES</span><h3>Enquiries</h3><p>Messages sent from your website’s enquiry form. We also email each one to your contact email.</p></div>{enquiryError&&<p className={styles.mediaEmpty}>{enquiryError}</p>}{enquiries===null?<p className={styles.mediaEmpty}>Loading…</p>:enquiries.length===0&&!enquiryError?<p className={styles.mediaEmpty}>No enquiries yet. They will show here as soon as a visitor writes to you.</p>:enquiries.map((q:any)=>{const p=q.payload||{};const when=new Date(q.created_at).toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'});return <article className={styles.enquiryCard} key={q.id}><div><b>{p.name}</b><small>{when}</small></div><p>{p.message}</p><div className={styles.enquiryActions}>{p.phone&&<a href={'tel:'+String(p.phone).replace(/[^+0-9]/g,'')}>Call {p.phone}</a>}{p.phone&&<a href={'https://wa.me/'+String(p.phone).replace(/\D/g,'').replace(/^0/,'234')} target="_blank" rel="noreferrer">WhatsApp</a>}{p.email&&<a href={'mailto:'+p.email}>Email</a>}</div></article>;})}<button type="button" className={styles.brandingToggle} onClick={loadEnquiries}>Refresh</button></section>;
+}
