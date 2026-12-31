@@ -3,6 +3,7 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
 import { defaultSiteContent } from '@/lib/site-content-defaults';
+import BuilderUsers from './BuilderUsers';
 import Content from './Content';
 import Leads from './Leads';
 // HUNT is intentionally disabled for now. Keep its implementation in Hunt.tsx for later reactivation.
@@ -28,6 +29,7 @@ const TITLES: Record<string, [string, string]> = {
   content: ['Website content', 'Edit your pages. Nothing goes live until you save.'],
   media: ['Media library', 'Upload and reuse the images on your website.'],
   seo: ['Search & sharing', 'Control how your site looks on Google and WhatsApp.'],
+  builder: ['Builder users', 'Set each website builder user\'s price and paid access.'],
   security: ['Security', 'Change your password and sign out other devices.'],
   testimonials: ['Client testimonials', 'Review, approve and manage the ratings clients send to MifiTech.'],
   whatsapp: ['WhatsApp', 'Manage MifiTech conversations and approved outreach in one place.'],
@@ -213,6 +215,9 @@ export default function AdminPanel() {
       { key: 'testimonials', label: 'Testimonials', icon: 'star', detail: 'Client ratings and published feedback', count: testimonials.filter((item) => item.status === 'pending').length },
       { key: 'proposals', label: 'Proposals & Payments', icon: 'doc', detail: 'Quotes, proposals and payment progress', count: openCount },
     ]},
+    { label: 'WEBSITE BUILDER', items: [
+      { key: 'builder', label: 'Builder users', icon: 'users', detail: 'Prices, plans and payments' },
+    ]},
     { label: 'COMMUNICATIONS', items: [
       { key: 'whatsapp', label: 'WhatsApp', icon: 'message', detail: 'Business conversations and outreach' },
     ]},
@@ -296,6 +301,7 @@ export default function AdminPanel() {
             {tab === 'content' && <Content content={content} setContent={setContent} notify={notify} />}
             {tab === 'media' && <Media media={media} loading={loadingMedia} uploading={uploading} content={content} onRefresh={loadMedia} onUpload={uploadFiles} onDelete={deleteMedia} notify={notify} />}
             {tab === 'seo' && <Seo seo={seo} setSeo={setSeo} saving={savingSeo} onSave={saveSeo} />}
+            {tab === 'builder' && <BuilderUsers notify={notify} />}
             {tab === 'security' && <Security notify={notify} />}
           </div>
         </main>
