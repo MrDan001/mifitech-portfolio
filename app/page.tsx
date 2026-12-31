@@ -43,6 +43,7 @@ export default async function Home() {
                 <Link className="mh-btn mh-btn-line" href="/projects">View our work</Link>
               </div>
               <p className="mh-cta-note">Clear scope. Thoughtful execution. Practical support.</p>
+              <Link className="mh-app-link" href="/download"><span aria-hidden="true">⬇</span> Get the MifiTech Android app</Link>
             </div>
             <HeroPhone />
           </div>

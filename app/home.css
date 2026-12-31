@@ -475,3 +475,5 @@
 .mh .mh-contact h2,.mh .mh-contact h3,.mh .mh-proj-main h3,.mh .mh-dark>.mh-wrap>h2{color:#fffefa}
 /* Anchor links land below the fixed header */
 html{scroll-padding-top:96px}
+.mh .mh-app-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.mh .mh-app-link:hover{background:var(--ink);color:#fff}

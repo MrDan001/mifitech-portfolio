@@ -23,6 +23,7 @@ const defaultLinks: NavItem[] = [
   { label: 'Website guide', href: '/how-to-build-a-website-in-nigeria' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
+  { label: 'Android app', href: '/download' },
 ];
 
 export default function SiteNav({ items = defaultLinks }: { items?: NavItem[] }) {
