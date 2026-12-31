@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import styles from './published.module.css';
 import { wzBody, wzRounded, wzSerif } from '@/app/builder/new/fonts';
 import { themeVars } from '@/lib/published-site';
+import EnquiryForm from './EnquiryForm';
 import ProductStore from './ProductStore';
 import { SiteFooter, SiteHeader } from './SiteChrome';
 import Carousel from './Carousel';
@@ -45,7 +46,7 @@ export default function PublishedView({ data, blocks, isHome }: { data: any; blo
         const alignment = ['left','center','right'].includes(block.alignment) ? block.alignment : 'center';
         const safeColor = (value: unknown) => typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value) ? value : undefined;
         const section = (
-          <section className={[styles.section, styles['layout_' + layout], styles['block_' + (['hero','text','contact','services','menu','products','properties','courses','testimonials','faq','hours','booking','gallery','team','agents','projects','features'].includes(block.type) ? block.type : 'default')]].join(' ')} key={index} id={block.type === 'contact' ? 'contact' : ['services','menu','products','properties','courses'].includes(block.type) ? 'services' : block.type === 'text' ? 'about' : block.type === 'hero' ? 'home' : undefined} style={{ background: safeColor(block.background), color: safeColor(block.textColor), textAlign: alignment as any }}>
+          <section className={[styles.section, styles['layout_' + layout], styles['block_' + (['hero','text','contact','services','menu','products','properties','courses','testimonials','faq','hours','booking','gallery','team','agents','projects','features','enquiry'].includes(block.type) ? block.type : 'default')]].join(' ')} key={index} id={block.type === 'contact' ? 'contact' : block.type === 'enquiry' ? 'enquiry' : ['services','menu','products','properties','courses'].includes(block.type) ? 'services' : block.type === 'text' ? 'about' : block.type === 'hero' ? 'home' : undefined} style={{ background: safeColor(block.background), color: safeColor(block.textColor), textAlign: alignment as any }}>
             {KICKERS[block.type] && <span className={styles.kicker}>{KICKERS[block.type]}</span>}
             {block.type === 'hero' ? <h1>{block.title}</h1> : <h2>{block.title}</h2>}
             {block.image && <img className={styles.sectionImage} src={block.image} alt={block.title || ''} loading="lazy" />}
@@ -64,7 +65,8 @@ export default function PublishedView({ data, blocks, isHome }: { data: any; blo
                 ))}
               </div>
             )}
-            {(block.button || block.type === 'booking') && (
+            {block.type === 'enquiry' && <EnquiryForm siteSlug={data.site.slug} button={block.button} />}
+            {block.type !== 'enquiry' && (block.button || block.type === 'booking') && (
               <a className={styles.cta} href={block.type === 'booking' && !block.buttonUrl ? bookingHref : safeHref(block.buttonUrl)}>
                 {block.button || 'Request an appointment'}
               </a>

@@ -58,6 +58,14 @@ export function buildDraft(d: WizardData): SiteDraft {
   else if (industry === 'Retail & Ecommerce') content.push({ type:'features', title:'From browsing to delivery, made simple', items:['Find the right fit|Ask our team about sizing, details and availability.','Order with confidence|We will confirm your order and delivery arrangements clearly.','Personal help|Get recommendations from people who know the collection.'], layout:'cards' });
   else if (industry === 'Technology') content.push({ type:'projects', title:'Useful work, built around real needs', subtitle:'We focus on the problems your team needs to solve and the outcomes that make a difference.', items:['A clear starting point|Understand the need and priorities.','A practical plan|Choose a solution that fits your team.','A reliable handover|Make sure people can use and maintain the result.'], layout:'cards' });
   else content.push({ type:'faq', title:'What it is like to work with us', items:['How do we get started?|Share what you are looking for and we will help you work out the right next step.','Can the work be tailored?|We will discuss your needs and explain the options that fit.','How do I reach the team?|Call, email or message us and we will get back to you.'], layout:'cards' });
+  const ENQUIRY: Record<string,[string,string,string]> = {
+    'Real Estate':['Ask about a property','Tell us what you are looking for and we will get back to you with options.','Send enquiry'],
+    'Professional Services':['Tell us what you need','Share a few details and we will reply with the right next step.','Send enquiry'],
+    'Education':['Ask about a course','Tell us what you would like to learn and we will help you choose.','Send enquiry'],
+    'Technology':['Tell us about your project','A few lines is enough. We will reply to talk through it.','Send enquiry'],
+    'General Business':['Send us a message','Ask a question or tell us what you need. We will reply soon.','Send message'],
+  };
+  if (ENQUIRY[industry]) content.push({ type:'enquiry', title:ENQUIRY[industry][0], subtitle:ENQUIRY[industry][1], button:ENQUIRY[industry][2], layout:'standard' });
   content.push({ type:'contact', title:plan.cta, subtitle:'Have a question or ready to get started? We are here to help.', body:contactLines.join('\n') });
   return { settings:{ businessName:d.name, city:d.city.trim(), tagline:d.tagline.trim(), industry, contact:{ phone:d.phone.trim(), whatsapp, email:d.email.trim(), address:d.address.trim(), instagram }, theme:{ paletteId:palette.id, fontId:font.id, primary:palette.primary, accent:palette.accent, background:palette.background, ink:palette.ink }, wizardVersion:2 }, content, seo:{ title:d.name + ' | ' + d.city.trim(), description:clip(intro,155) } };
 }

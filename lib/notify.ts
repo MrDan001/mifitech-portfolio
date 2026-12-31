@@ -148,3 +148,33 @@ export async function sendStoreOrderEmail(input: {
     return false;
   }
 }
+
+/** Tell a site owner that a visitor sent an enquiry. Never throws. */
+export async function sendSiteEnquiryEmail(input: {
+  to: string; siteName: string; name: string; phone: string; email: string; message: string; siteId: string;
+}): Promise<boolean> {
+  const apiKey = env('RESEND_API_KEY');
+  if (!apiKey) return false;
+  if (!/^\S+@\S+\.\S{2,}$/.test(input.to) || input.to.length > 254) return false;
+  const from = env('EMAIL_FROM') || env('ALERT_EMAIL_FROM') || 'MifiTech <hello@mifitech.top>';
+  const link = SITE_URL + '/builder/sites/' + encodeURIComponent(input.siteId) + '/editor';
+  const subject = 'New enquiry from ' + input.name.slice(0, 60) + ' - ' + input.siteName.slice(0, 60);
+  const lines = ['Name: ' + input.name, 'Phone: ' + (input.phone || 'not given'), 'Email: ' + (input.email || 'not given'), 'Message: ' + input.message];
+  const text = [subject, '', ...lines, '', 'See all enquiries in your website editor:', link].join('\n');
+  const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#222">' +
+    '<p><strong>You have a new enquiry on ' + escapeHtml(input.siteName) + '</strong></p>' +
+    lines.map((line) => '<p style="margin:0">' + escapeHtml(line) + '</p>').join('') +
+    '<p style="margin-top:16px"><a href="' + link + '" style="color:#0b5fff">Open your enquiries</a></p></div>';
+  const replyTo = input.email && /^\S+@\S+\.\S{2,}$/.test(input.email) ? input.email : undefined;
+  try {
+    await send('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + apiKey },
+      body: JSON.stringify({ from, to: [input.to], reply_to: replyTo, subject, text, html }),
+    });
+    return true;
+  } catch (error) {
+    console.error('Site enquiry email failed:', error instanceof Error ? error.message : 'unknown error');
+    return false;
+  }
+}
