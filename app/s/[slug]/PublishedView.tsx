@@ -86,7 +86,7 @@ export default function PublishedView({ data, blocks, isHome }: { data: any; blo
           section
         );
       })}
-      <SiteFooter siteName={data.site.name} industry={data.site.industry} pages={data.snapshot.pages || []} sections={blocks} contact={contact} chrome={chrome} safeHref={safeHref} />
+      <SiteFooter siteName={data.site.name} industry={data.site.industry} pages={data.snapshot.pages || []} sections={blocks} contact={contact} chrome={chrome} safeHref={safeHref} showBadge={!data.paid} />
     </main>
   );
 }

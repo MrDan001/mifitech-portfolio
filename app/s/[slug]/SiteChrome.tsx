@@ -76,7 +76,8 @@ export function SiteHeader({
     </header>;
 }
 
-export function SiteFooter({ siteName, industry, pages, sections = [], contact, chrome, safeHref }: {
+export function SiteFooter({ siteName, industry, pages, sections = [], contact, chrome, safeHref, showBadge = false }: {
+  showBadge?: boolean;
   siteName: string;
   industry?: string;
   pages: SitePage[];
@@ -122,6 +123,6 @@ export function SiteFooter({ siteName, industry, pages, sections = [], contact, 
         </div>
         <a className={styles.footerAction} href={safeHref(chrome.headerCtaUrl || '#contact')}><span>{footerPrompt(new Set(sections.map((section) => (section.type || '').toLowerCase())))}</span><strong>{chrome.headerCta?.trim() || 'Get in touch'} <span aria-hidden="true">↗</span></strong></a>
       </div>
-      <div className={styles.footerBottom}><span>© {new Date().getFullYear()} {brand}. All rights reserved.</span><a href={safeHref('/')}>{siteName}</a></div>
+      <div className={styles.footerBottom}><span>© {new Date().getFullYear()} {brand}. All rights reserved.</span><a href={safeHref('/')}>{siteName}</a>{showBadge && <a href="https://mifitech.top/website-builder" rel="noopener" style={{ opacity: 0.75, fontSize: '0.85em' }}>Made with MifiTech</a>}</div>
     </footer>;
 }

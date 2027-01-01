@@ -13,7 +13,13 @@ export async function getPublished(slug: string) {
   if (!versionResponse.ok) return null;
   const versions = await versionResponse.json();
   if (!versions?.length) return null;
-  return { site, snapshot: versions[0].snapshot };
+  // Paid owners do not show the MifiTech badge.
+  let paid = false;
+  try {
+    const r = await fetch(base + '/rest/v1/rpc/builder_site_is_paid', { method: 'POST', headers: { apikey: key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_site_id: site.id }), cache: 'no-store' });
+    if (r.ok) paid = (await r.json()) === true;
+  } catch { /* show the badge if unsure */ }
+  return { site, snapshot: versions[0].snapshot, paid };
 }
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
