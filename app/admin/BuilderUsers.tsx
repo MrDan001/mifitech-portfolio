@@ -42,10 +42,11 @@ function UserCard({ u, notify, reload }: { u: U; notify: Notify; reload: () => v
           <span className={'ad-badge ' + (u.state === 'free' ? '' : 'paid')}>{badge}</span>
           <span className="ad-badge">{u.monthlyPrice ? money(u.monthlyPrice) + ' / month' : 'No price set'}</span>
         </span>
+        <span className="ad-sub" style={{ color: '#d9480f', fontWeight: 600 }}>{open ? 'Hide details ▴' : 'Set price and access ▾'}</span>
       </button>
       {open && (
         <div className="ad-stack" style={{ marginTop: 14 }}>
-          <p className="ad-sub">Joined {timeAgo(u.joined)}{u.lastSignIn ? ' · last seen ' + timeAgo(u.lastSignIn) : ''}</p>
+          <p className="ad-sub">Joined {niceDate(u.joined)}{u.lastSignIn ? ' · last seen ' + timeAgo(u.lastSignIn) : ''}</p>
           {u.sites.length > 0 && <p className="ad-sub">{u.sites.map((s) => s.name + ' (' + s.slug + '.mifitech.top, ' + s.status + ')').join(' · ')}</p>}
           <label className="ad-field"><span>Monthly price (₦)</span>
             <input className="ad-in" inputMode="numeric" value={price} onChange={(e) => setPrice(e.target.value.replace(/[^0-9,]/g, ''))} placeholder="e.g. 15000" /></label>
@@ -79,13 +80,14 @@ function UserCard({ u, notify, reload }: { u: U; notify: Notify; reload: () => v
 
 export default function BuilderUsers({ notify }: { notify: Notify }) {
   const [items, setItems] = useState<U[] | null>(null);
+  const [loadError, setLoadError] = useState('');
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<'all' | 'free' | 'paid' | 'noprice'>('all');
   const load = useCallback(async () => {
     const r = await fetch('/api/admin/builder-users').catch(() => null);
     const d = r ? await r.json().catch(() => ({})) : {};
-    if (!r || !r.ok) { notify(d.error || 'Could not load builder users.', 'err'); setItems([]); return; }
-    setItems(d.items || []);
+    if (!r || !r.ok) { const m = d.error || 'Could not load builder users.'; notify(m, 'err'); setLoadError(m); setItems([]); return; }
+    setLoadError(''); setItems(d.items || []);
   }, [notify]);
   useEffect(() => { load(); }, [load]);
   const shown = useMemo(() => (items || []).filter((u) => {
@@ -97,15 +99,18 @@ export default function BuilderUsers({ notify }: { notify: Notify }) {
   return (
     <div className="ad-stack">
       <section className="ad-card">
-        <div className="ad-card-head"><div><h2>Website builder users</h2><p className="ad-sub">{items ? items.length + ' users · ' + paid + ' on paid access' : 'Loading…'}</p></div></div>
+        <div className="ad-card-head"><div><h2>Website builder users</h2><p className="ad-sub">{items ? items.length + (items.length === 1 ? ' user · ' : ' users · ') + paid + ' on paid access' : 'Loading…'}</p></div></div>
         <div className="ad-row" style={{ gap: 8, flexWrap: 'wrap' }}>
-          <input className="ad-in" style={{ flex: '1 1 200px' }} placeholder="Search name, email or website" value={q} onChange={(e) => setQ(e.target.value)} />
+          <input className="ad-in" style={{ flex: '1 1 200px' }} placeholder="Search users" value={q} onChange={(e) => setQ(e.target.value)} />
           <select className="ad-in" style={{ width: 'auto' }} value={filter} onChange={(e) => setFilter(e.target.value as any)}>
             <option value="all">Everyone</option><option value="free">Free</option><option value="paid">Paid</option><option value="noprice">No price set</option>
           </select>
         </div>
       </section>
-      {items && shown.length === 0 && <Empty title="No users found" text="Builder accounts will appear here as people sign up." />}
+      {loadError && (
+        <section className="ad-card" role="alert"><b>We could not load your users.</b><p className="ad-sub">{loadError}</p><button type="button" className="ad-btn ghost" onClick={() => { setLoadError(''); setItems(null); load(); }}>Try again</button></section>
+      )}
+      {items && !loadError && shown.length === 0 && <Empty title="No users found" text="Builder accounts will appear here as people sign up." />}
       {shown.map((u) => <UserCard key={u.id} u={u} notify={notify} reload={load} />)}
     </div>
   );

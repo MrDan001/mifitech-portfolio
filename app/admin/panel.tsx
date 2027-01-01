@@ -208,20 +208,16 @@ export default function AdminPanel() {
   const dueCount = leads.filter((l) => l.follow_up && l.follow_up <= todayStr && !['converted', 'lost'].includes(l.status)).length;
   const openCount = proposals.filter((p) => ['sent', 'accepted', 'awaiting_payment', 'in_progress'].includes(p.status)).length;
   const navGroups: Array<{ label: string; items: NavItem[] }> = [
-    { label: 'WORKSPACE', items: [
+    { label: 'WORK', items: [
       { key: 'overview', label: 'Dashboard', icon: 'home', detail: 'Your studio at a glance' },
       // { key: 'hunt', label: 'HUNT', icon: 'search', detail: 'Find businesses to reach' }, // Temporarily disabled.
       { key: 'leads', label: 'Enquiries', icon: 'inbox', detail: 'Messages from potential clients', count: newCount },
-      { key: 'testimonials', label: 'Testimonials', icon: 'star', detail: 'Client ratings and published feedback', count: testimonials.filter((item) => item.status === 'pending').length },
       { key: 'proposals', label: 'Proposals & Payments', icon: 'doc', detail: 'Quotes, proposals and payment progress', count: openCount },
-    ]},
-    { label: 'WEBSITE BUILDER', items: [
-      { key: 'builder', label: 'Builder users', icon: 'users', detail: 'Prices, plans and payments' },
-    ]},
-    { label: 'COMMUNICATIONS', items: [
+      { key: 'builder', label: 'Builder users', icon: 'users', detail: 'Prices, plans and payments for website builder users' },
+      { key: 'testimonials', label: 'Testimonials', icon: 'star', detail: 'Client ratings and published feedback', count: testimonials.filter((item) => item.status === 'pending').length },
       { key: 'whatsapp', label: 'WhatsApp', icon: 'message', detail: 'Business conversations and outreach' },
     ]},
-    { label: 'WEBSITE CONTROL', items: [
+    { label: 'YOUR WEBSITE', items: [
       { key: 'content', label: 'Website content', icon: 'edit', detail: 'Edit your pages and sections' },
       { key: 'media', label: 'Media library', icon: 'image', detail: 'Images and uploaded files' },
       { key: 'seo', label: 'Search & sharing', icon: 'globe', detail: 'Google, metadata and social previews' },
@@ -318,8 +314,14 @@ export default function AdminPanel() {
       {moreOpen && <div className="apd-sheet-wrap" role="dialog" aria-modal="true" aria-label="All admin modules">
         <button type="button" className="apd-sheet-scrim" aria-label="Close menu" onClick={() => setMoreOpen(false)} />
         <section className="apd-sheet">
-          <div className="apd-sheet-head"><div><b>All modules</b><small>Everything in your MifiTech workspace</small></div><button type="button" onClick={() => setMoreOpen(false)} aria-label="Close">×</button></div>
-          <div className="apd-sheet-body">{navGroups.map((group) => <section key={group.label}><p className="apd-nav-label">{group.label}</p><div className="apd-sheet-grid">{group.items.map((item) => <button type="button" key={item.key} className="apd-sheet-item" onClick={() => go(item.key)}><span className="apd-sheet-icon"><Icon n={item.icon} /></span><b>{item.label}</b></button>)}</div></section>)}
+          <div className="apd-sheet-head"><b>Menu</b><button type="button" onClick={() => setMoreOpen(false)} aria-label="Close">×</button></div>
+          <div className="apd-sheet-body">
+            {navGroups.map((group) => <section key={group.label} className="apd-sheet-group">
+              <p className="apd-nav-label">{group.label}</p>
+              <div className="apd-sheet-list">{group.items.map((item) => <button type="button" key={item.key} className={'apd-sheet-row' + (tab === item.key ? ' is-active' : '')} aria-current={tab === item.key ? 'page' : undefined} onClick={() => go(item.key)}>
+                <Icon n={item.icon} /><span>{item.label}</span>{item.count ? <em className="apd-badge">{item.count > 99 ? '99+' : item.count}</em> : null}<i aria-hidden="true">›</i>
+              </button>)}</div>
+            </section>)}
             <div className="apd-sheet-foot"><a href="/" target="_blank" rel="noreferrer">View website ↗</a><button type="button" onClick={() => void logout()}>Sign out</button></div>
           </div>
         </section>

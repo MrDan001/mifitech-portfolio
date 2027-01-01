@@ -319,3 +319,19 @@ a.ad-btn{color:#fff}a.ad-btn.lime{color:#fffefa}a.ad-btn.ghost{color:var(--ink)}
 .wa-contact .wa-assignee b{font-size:13px}
 .wa-contact .wa-assignee small{color:#817970;font-size:11px;line-height:1.5}
 @media(max-width:700px){.wa-new-chat{flex-wrap:wrap}.wa-new-chat input{flex:1 1 100%}.wa-new-chat button{min-height:38px}.wa-live-reply{flex-wrap:wrap}.wa-live-reply select{max-width:120px}.wa-template-note{min-width:100px}.wa-chat{min-height:460px}}
+
+/* Mobile menu: one calm list instead of icon tiles */
+.apd-sheet{max-height:86vh}
+.apd-sheet-head{padding:18px 20px 8px;font-size:18px}
+.apd-sheet-body{padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+.apd-sheet-group .apd-nav-label{margin:16px 4px 8px;color:#8a837b}
+.apd-sheet-list{border:1px solid #e9e1d6;border-radius:14px;overflow:hidden;background:#fff}
+.apd-sheet-row{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:0 14px;border:0;border-bottom:1px solid #f0e9df;background:#fff;color:#1c1d22;font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}
+.apd-sheet-row:last-child{border-bottom:0}
+.apd-sheet-row svg{flex:none;width:20px;height:20px;color:#5f5a54}
+.apd-sheet-row span{flex:1}
+.apd-sheet-row i{font-style:normal;font-size:20px;color:#b9b1a6}
+.apd-sheet-row.is-active{background:#fff4ef;color:#c2410c}
+.apd-sheet-row.is-active svg{color:#c2410c}
+.apd-sheet-row .apd-badge{margin-left:0}
+.apd-sheet-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding:0 4px}
